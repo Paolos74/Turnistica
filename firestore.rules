@@ -1,13 +1,10 @@
 rules_version = '2';
-// Regole di Cloud Firestore per l'app Turni.
-// Entra solo il tuo account: sostituisci INCOLLA_QUI_IL_TUO_UID con l'UID utente di Authentication → Utenti.
+// Turni: ogni utente legge e scrive solo i suoi due documenti users/{suo uid}/turni/state e users/{suo uid}/turni/data.
+// Tutto il resto del database è chiuso. Incolla questo testo in Firebase → Firestore Database → Regole → Pubblica.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null
-                         && request.auth.uid == uid
-                         && uid == "INCOLLA_QUI_IL_TUO_UID";
+    match /users/{uid}/turni/{doc} {
+      allow read, write: if request.auth != null && request.auth.uid == uid && doc in ['state', 'data'];
     }
-    // tutto il resto è chiuso
   }
 }

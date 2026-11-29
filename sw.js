@@ -1,28 +1,58 @@
-// service worker: tiene l'app sul telefono per usarla anche senza rete.
-// Scarica sempre prima la versione nuova; se non c'è rete usa quella salvata.
-const CACHE = "turni-2027.11.27";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./firebase-config.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-64.png"];
-const SDK = "https://www.gstatic.com/firebasejs/";
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+// Turni · service worker. Generato da tools/build-pwa.cjs: non modificarlo a mano.
+// - App (index.html, manifest, icone, firebase-config.js): prima la rete, la copia in cache se manca la rete.
+//   Con internet si apre sempre l'ultima versione pubblicata; senza internet l'ultima vista.
+// - Firebase SDK (…/firebasejs/<versione>/…js): dalla cache dopo il primo download (i file di una versione non cambiano),
+//   così il cloud riparte anche senza rete e manda le modifiche quando torna.
+// - Tutto il resto (Firebase Auth e Firestore, altri siti) non passa di qui.
+const CACHE = "turni-app-2027.11.27-2df211611f";
+const SDK_CACHE = "turni-sdk-v1";
+const FILES = ["index.html","manifest.webmanifest","firebase-config.js","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png"];
+
+self.addEventListener("install", ev => {
+  ev.waitUntil(caches.open(CACHE)
+    .then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", ev => {
+  ev.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith("turni-app-") && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
-self.addEventListener("fetch", e => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  // la libreria Firebase (stessa versione = stesso file): la tengo per usarla anche senza rete
-  if (req.url.startsWith(SDK)) {
-    e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res && res.ok) c.put(req, res.clone()); return res; }))));
-    return;
+
+const isSdk = url => /\/firebasejs\/[^/]+\/[^/]+\.js$/.test(url.pathname);
+
+async function sdkFirst(ev) {
+  const c = await caches.open(SDK_CACHE);
+  const hit = await c.match(ev.request);
+  if (hit) return hit;
+  const r = await fetch(ev.request);
+  if (r.ok) ev.waitUntil(c.put(ev.request, r.clone()));
+  return r;
+}
+
+async function networkFirst(ev, key, ms) {
+  const net = fetch(ev.request).then(r => {
+    if (r.ok) { const copy = r.clone(); ev.waitUntil(caches.open(CACHE).then(c => c.put(key, copy))); }
+    return r;
+  });
+  try {
+    return await (ms ? Promise.race([net, new Promise((_, no) => setTimeout(() => no(new Error("timeout")), ms))]) : net);
+  } catch (e) {
+    const hit = await caches.match(key, { ignoreSearch: true });
+    return hit || net;
   }
-  // i dati del database li gestisce Firebase: qui passo solo i file dell'app
-  if (new URL(req.url).origin !== self.location.origin) return;
-  e.respondWith(
-    fetch(req).then(res => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-      return res;
-    }).catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
-  );
+}
+
+self.addEventListener("fetch", ev => {
+  const req = ev.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (isSdk(url)) { ev.respondWith(sdkFirst(ev)); return; }
+  if (url.origin !== self.location.origin) return;
+  const scope = self.registration.scope, bare = url.href.split(/[?#]/)[0];
+  const isIndex = req.mode === "navigate" && (bare === scope || bare === scope + "index.html");
+  const key = isIndex ? scope + "index.html" : bare;
+  // pagina: aspetto la rete al massimo 4 secondi, poi apro la copia salvata (la rete aggiorna la copia per la prossima volta)
+  ev.respondWith(networkFirst(ev, key, req.mode === "navigate" ? 4000 : 0));
 });

@@ -1,13 +1,12 @@
-// Collegamento al TUO progetto Firebase.
-// Copia qui i valori da: console Firebase → ⚙️ Impostazioni progetto → Le tue app → Configurazione SDK.
-// Lascia le virgolette. Quando aggiorni l'app NON sovrascrivere questo file.
+// ☁️ Configurazione Firebase della tua app Turni (vedi LEGGIMI.md, passo 1).
+// Firebase → Impostazioni progetto → Le tue app → </> Web → copia i valori di "firebaseConfig" qui sotto.
+// Finché apiKey contiene la parola INCOLLA il cloud resta spento: l'app funziona lo stesso, solo su questo dispositivo.
+// Quando pubblichi una nuova versione dell'app, rimetti questo file (il tuo, già compilato) al posto di quello nuovo.
 window.FIREBASE_CONFIG = {
-  apiKey: "INCOLLA_QUI",
-  authDomain: "INCOLLA_QUI",
-  projectId: "INCOLLA_QUI",
-  storageBucket: "INCOLLA_QUI",
-  messagingSenderId: "INCOLLA_QUI",
-  appId: "INCOLLA_QUI"
+  apiKey: "INCOLLA-QUI-LA-TUA-API-KEY",
+  authDomain: "INCOLLA-ID-PROGETTO.firebaseapp.com",
+  projectId: "INCOLLA-ID-PROGETTO",
+  storageBucket: "INCOLLA-ID-PROGETTO.firebasestorage.app",
+  messagingSenderId: "INCOLLA",
+  appId: "INCOLLA"
 };
-// Facoltativo: una versione precisa della libreria Firebase (es. "12.10.0"). Vuoto = l'app ne prova alcune da sola.
-window.FIREBASE_SDK_VERSION = "";
