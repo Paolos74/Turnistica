@@ -4,7 +4,7 @@
 // - Firebase SDK (…/firebasejs/<versione>/…js): dalla cache dopo il primo download (i file di una versione non cambiano),
 //   così il cloud riparte anche senza rete e manda le modifiche quando torna.
 // - Tutto il resto (Firebase Auth e Firestore, altri siti) non passa di qui.
-const CACHE = "turni-app-2027.11.27-9447605599";
+const CACHE = "turni-app-2027.11.27-0229348e3e";
 const SDK_CACHE = "turni-sdk-v1";
 const FILES = ["index.html","manifest.webmanifest","firebase-config.js","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png"];
 

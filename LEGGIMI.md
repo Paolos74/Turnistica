@@ -9,12 +9,19 @@ dei turni dalla cartella condivisa (passo 7).
 | `index.html` | l'app |
 | `sw.js` | la fa funzionare senza rete e porta gli aggiornamenti |
 | `manifest.webmanifest`, `icons/` | nome, colori e icone dell'app installata |
-| `firebase-config.js` | **il tuo** collegamento al cloud (all'inizio è vuoto: cloud spento) |
+| `firebase-config.js` | **il tuo** collegamento al cloud: nello zip preparato per Francesco è già compilato (vuoto = cloud spento) |
 | `firestore.rules` | le regole del database: entra solo il tuo account |
 
 ## 1. Il cloud Firebase (facoltativo, una volta sola)
 
 Senza questo passo l'app va lo stesso, ma il piano resta sul dispositivo dove lo fai.
+
+**Usi un progetto Firebase che serve già a un'altra app?** Va bene: salta 1.1, 1.5 e 1.7 (progetto, database e app web ci
+sono già) e non cambiare le impostazioni che servono all'altra app (il passo 1.4 fallo solo se l'altra app non fa
+registrare gli utenti da soli). Nelle regole (1.6) **non cancellare niente**: aggiungi solo il blocco
+`match /users/{uid}/turni/{doc} { … }` di `firestore.rules` dentro `match /databases/{database}/documents { … }`, accanto
+alle regole che ci sono, poi Pubblica. Le regole si sommano: il blocco apre solo i due documenti di Turni del tuo account e
+non toglie niente all'altra app.
 
 1. Apri <https://console.firebase.google.com> con il tuo account Google e crea un progetto (per esempio `turni`). Google Analytics non serve.
 2. **Authentication** → Inizia → **Metodo di accesso** → **Email/password** → Attiva → Salva.
@@ -23,8 +30,8 @@ Senza questo passo l'app va lo stesso, ma il piano resta sul dispositivo dove lo
 5. **Firestore Database** → Crea database → posizione in Europa (per esempio `europe-west8`, Milano) → modalità di produzione.
 6. Firestore → **Regole**: cancella tutto, incolla il contenuto di `firestore.rules` → **Pubblica**.
 7. ⚙️ **Impostazioni progetto** → Le tue app → icona **`</>`** (Web) → nome `Turni` → Registra (Firebase Hosting non serve).
-8. Copia i valori di `firebaseConfig` (apiKey, authDomain, projectId, …) dentro `firebase-config.js`, al posto delle scritte `INCOLLA…`. Salva il file.
-9. Tieni da parte questo `firebase-config.js`: è tuo, ti servirà a ogni aggiornamento.
+8. Copia i valori di `firebaseConfig` (apiKey, authDomain, projectId, …) dentro `firebase-config.js`, al posto delle scritte `INCOLLA…` (o dei valori che ci sono). Lascia la prima riga `window.FIREBASE_CONFIG = {`: con `const firebaseConfig = {`, come lo scrive Firebase, l'app non lo legge. Salva il file.
+9. Tieni da parte questo `firebase-config.js`: se pubblichi uno `Turni-PWA.zip` con il file vuoto, rimettilo nella cartella nuova (passo 4). Lo zip preparato per Francesco lo ha già compilato.
 
 ## 2. Pubblicare su https (Netlify, gratis)
 
@@ -51,10 +58,10 @@ Va bene anche un altro hosting statico con https (GitHub Pages, Firebase Hosting
 
 **PC (Chrome o Edge)**: icona di installazione a destra nella barra dell'indirizzo → Installa.
 
-## 4. Aggiornare l'app già pubblicata (tenendo il tuo firebase-config.js)
+## 4. Aggiornare l'app già pubblicata
 
 1. Scompatta il nuovo `Turni-PWA.zip`.
-2. Copia il **tuo** `firebase-config.js` (passo 1.9) nella nuova cartella `pwa`, sostituendo quello vuoto.
+2. Apri `firebase-config.js` della nuova cartella `pwa`: se ci sono i tuoi valori (lo zip preparato per Francesco li ha già), lascialo così; se c'è scritto `INCOLLA…`, mettici il tuo (passo 1.9).
 3. Netlify → il tuo sito → **Deploys** → trascina la nuova cartella `pwa` nel riquadro "Need to update your site?".
 4. Fatto: stesso indirizzo, quindi piano e dati restano dove sono.
 
@@ -135,7 +142,7 @@ il tuo piano**: regole, ferie, scambi, «Chi sei», avvisi dei cambi del file.
 L'app va bene per ogni UTR Manager e OPS L3 del file. Ognuno usa la sua copia, sul suo dispositivo, con il suo piano.
 
 **Cosa dargli, a scelta**
-- **Senza cloud**, il modo più semplice: il file `Turni-2027.html`, da aprire con doppio clic, oppure `Turni-PWA.zip` così com'è (il suo `firebase-config.js` è vuoto), da pubblicare su un sito suo (passi 2 e 3). Il suo piano resta sul suo dispositivo.
+- **Senza cloud**, il modo più semplice: il file `Turni-2027.html`, da aprire con doppio clic, oppure l'indirizzo del tuo sito, da installare come al passo 3. L'app gira sul suo dispositivo, con il suo piano. Il ☁ cloud del tuo sito è il tuo progetto: senza un account non può entrarci.
 - **Con un cloud suo**: fa lui i passi 1 e 2 con **il suo** account Google (il suo progetto Firebase, il suo `firebase-config.js`, il suo indirizzo). Così il suo piano, e il file se lo accende, stanno nel suo account e non nel tuo.
 - **Non dargli la tua email e password del cloud.** Con lo stesso account vedrebbe e cambierebbe il tuo piano, e il suo «Chi sei» diventerebbe anche il tuo su tutti i tuoi dispositivi.
 
@@ -249,7 +256,7 @@ andata + ritorno, quindi il doppio. Se il prezzo cambia, ➕ Cambio di prezzo ag
 
 ## Scelte fatte (per chi mantiene l'app)
 
-- **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js`, scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
+- **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
 - **Manifest**: nome "Turni · ferie e ROL", nome breve "Turni", `display: standalone`, `orientation: any` (l'app ha anche la vista PC e tablet), `id` e `start_url` = `./` (vale in qualsiasi cartella del sito), `theme_color` `#ffffff` (la barra di stato finché la pagina non mette il suo colore: `meta theme-color` segue il tema, `#ffffff` chiaro, `#1f1f1d` scuro) e sfondo `#faf9f5`; le icone restano terracotta `#d97757`.
 - **Icone**: calendario bianco su terracotta, 192 e 512 px, 512 px "maskable" per Android, 180 px per iPhone.
 - **Cache**: l'app prima dalla rete e poi dalla cache (aggiornamenti subito, nessun tasto "aggiorna"); `firebase-config.js` sempre prima dalla rete, così una configurazione nuova vale subito. I file del Firebase SDK si salvano in cache al primo uso: il cloud riparte anche offline. Le chiamate a Firebase Auth e Firestore non passano dalla cache.
