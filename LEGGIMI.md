@@ -73,6 +73,14 @@ Se dimentichi il passo 2 il cloud si spegne (l'app mostra "Il cloud non è ancor
 2. Apri l'app con internet: carica subito la versione nuova dal sito e la salva per quando sei senza rete.
 3. Se la rete è molto lenta (più di 4 secondi) apre la copia salvata e prende la nuova versione in sottofondo: la vedi alla prossima apertura.
 4. Senza rete si apre l'ultima versione già vista, con i tuoi dati.
+5. **🔄 Aggiorna**: se l'app è già aperta quando pubblichi una versione nuova, in alto (tra ↩️ ↪️ e ☰) compare il pulsante
+   **🔄 Aggiorna**, con l'avviso «🆕 C'è una nuova versione dell'app». L'app controlla quando la apri, quando ci torni da
+   un'altra app o scheda (di solito compare in pochi secondi) e ogni 30 minuti se resta aperta davanti a te.
+   - Aggiorna ricarica l'app nuova: il piano, le regole e il file restano (sono già salvati sul dispositivo a ogni modifica).
+   - Se non lo tocchi resta lì finché l'app è aperta; alla prossima apertura l'app è già quella nuova.
+   - Senza rete non si controlla; se il pulsante c'è già, Aggiorna funziona anche offline (la versione nuova è già salvata).
+   - Il file `Turni-2027.html` aperto dal disco non ha questo avviso: per aggiornarlo si sostituisce il file.
+   - La prima volta che pubblichi questa versione arriva come prima (alla prossima apertura): l'avviso c'è dalle versioni dopo.
 
 ## 6. Il piano salvato: stesso indirizzo o indirizzo nuovo
 
@@ -328,12 +336,34 @@ Excel (🚚 nella colonna CS della copertura). Se nessuno lo copre: «ℹ️ Nes
 - Il CS **non dà il «!»**: prima nessuna regola lo controllava e non cambia nulla nei numeri, nei consigli e negli avvisi.
 - AM e notti non li copre mai un OTR. Un OPS L3 si confronta solo con gli L3.
 
+## 21. 💶 Spese dei rientri, in grafico
+
+Con un prezzo in ⚙️ Regole, il totale **💶 ≈ 2926 €** sotto i numeri dell'Anno è un pulsante: apre **💶 Spese dei rientri**.
+- Il totale dell'anno e quanti rientri; con il parcheggio una barra 🚌 Bus / 🅿️ Parcheggio (sul file di prova 1840 € / 1086 €).
+- Da quando hai già viaggiato, una seconda barra «Già spesi» / «Da spendere».
+- 12 barre, una per mese (bus sotto, parcheggio sopra), con l'importo; il mese è quello del primo giorno libero del rientro,
+  come «🏠 n» nel calendario. Tieni il dito o il mouse su una barra per il dettaglio.
+- Senza prezzo niente pulsante, niente grafico e nessun €.
+
+## 22. ⏱️ ROL che restano il 31/12
+
+In **💡 Consigli**, sotto le card, il riquadro **⏱️ ROL che restano il 31/12** dice quante ore di ROL ed ex festività ti
+restano a fine anno dopo i consigli e mostra i giorni di ROL che ti danno almeno un giorno a casa in più. Sono una scelta:
+se quest'anno le vuoi farti pagare, lasciale lì.
+- Ogni card ha il suo **Applica**; con due o più card c'è anche **✅ Applica i N giorni di ROL**. Si annulla con ↩.
+- **✅ Applica tutti** (🧭 Tutti insieme) non le prende. Sul file di prova: Applica tutti = 113 giorni a Palermo; poi il
+  riquadro offre 6 giorni di ROL (1 mar, 5 apr, 3 mag, 5 lug, 2 ago, 15 nov) e con tutti e sei arrivi a 119.
+- L'app non tiene ore da parte e non propone di uscire prima: la ROL a ore resta una tua scelta, dal riquadro del giorno
+  (⏱️ Ore di ROL…). Le ore che non fanno un giorno il riquadro le dice soltanto.
+- Da ottobre, nell'Anno, sotto i consigli: «⏱️ Il 31/12 ti restano N h di ROL ed ex festività» con **Vedi in Consigli**.
+- Queste card non hanno 🆕: il segno resta per i consigli che rendono di più.
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
 - **Manifest**: nome "Turni · ferie e ROL", nome breve "Turni", `display: standalone`, `orientation: any` (l'app ha anche la vista PC e tablet), `id` e `start_url` = `./` (vale in qualsiasi cartella del sito), `theme_color` `#ffffff` (la barra di stato finché la pagina non mette il suo colore: `meta theme-color` segue il tema, `#ffffff` chiaro, `#1f1f1d` scuro) e sfondo `#faf9f5`; le icone restano terracotta `#d97757`.
 - **Icone**: calendario bianco su terracotta, 192 e 512 px, 512 px "maskable" per Android, 180 px per iPhone.
-- **Cache**: l'app prima dalla rete e poi dalla cache (aggiornamenti subito, nessun tasto "aggiorna"); `firebase-config.js` sempre prima dalla rete, così una configurazione nuova vale subito. I file del Firebase SDK si salvano in cache al primo uso: il cloud riparte anche offline. Le chiamate a Firebase Auth e Firestore non passano dalla cache.
+- **Cache**: l'app prima dalla rete e poi dalla cache (aggiornamenti all'apertura; la pagina si chiede alla rete come `no-cache`, così non torna una copia vecchia dalla cache del browser); `firebase-config.js` sempre prima dalla rete, così una configurazione nuova vale subito. I file del Firebase SDK si salvano in cache al primo uso: il cloud riparte anche offline. Le chiamate a Firebase Auth e Firestore non passano dalla cache.
 - **Hosting**: Netlify (trascini la cartella, https gratis, aggiornamento sullo stesso indirizzo).
 - **Tasto ☁ Cloud**: ultima voce del menu ☰ (con il pallino di stato), più "Accedi al cloud" nella schermata iniziale di un dispositivo nuovo. Nessun tasto in più sulla schermata principale.
 - **Rete**: l'app contatta solo il Firebase SDK (`www.gstatic.com/firebasejs/`) e i servizi Firebase, e solo con il cloud configurato. La cartella condivisa si legge sul PC, senza rete in più.
@@ -351,3 +381,6 @@ Excel (🚚 nella colonna CS della copertura). Se nessuno lo copre: «ℹ️ Nes
 - **Parcheggio**: `cfg.park = null | { eur, ch }` (la forma di `cfg.fare`), chiave in più nelle regole di sempre; `plan.park = { "AAAA-MM-GG": { from?, to? ("AAAA-MM-GGTHH:MM"), eur? } }` nel piano, con la chiave in un giorno libero del rientro (vale la prima voce dentro il rientro). Periodi = ⌈(to − from) / 24 h⌉, ognuno al prezzo del giorno in cui inizia (o a `eur`). `TurniCore.parkSpan(t)` dà gli orari di base; `tripCosts` dà `parts: { leg, park }` e, solo con il parcheggio, `parkEur`, `periods`, `parkFrom`, `parkTo`, `parkOwn` per rientro. Le copie vecchie tengono le due chiavi (regole e piano si copiano così come sono) e non le contano.
 - **CS lasciato**: `build()` mette `removed: "C"` e `coveredBy` (colleghi in CS, OTR in PM o CS) ma mai `uncovered`; `coverOf` resta solo AM, PM e notte.
 - **Torno a casa segnato**: `plan.home = { "AAAA-MM-GG": true }` nel piano di sempre (senza giorni la chiave non c'è). Un blocco libero con un giorno segnato è un rientro (`trip.manual`) anche sotto `minDays` o dopo un turno non ammesso; `evalMove` fa lo stesso. Le copie vecchie copiano il piano così com'è e tengono `home`.
+- **🔄 Aggiorna**: `build-pwa.cjs` scrive in `index.html` `"build": <impronta>` (le 10 cifre esadecimali alla fine del nome della cache in `sw.js`). L'app chiama `registration.update()` all'apertura, al ritorno (`visibilitychange`, al massimo ogni 10 s) e ogni 30 minuti; il service worker nuovo si installa e prende il controllo da solo (`skipWaiting`, `clients.claim`), poi alla domanda `"turni-build?"` risponde con il nome della sua cache. Se l'impronta non è quella della pagina compare il pulsante; Aggiorna = `location.reload()` (prima manda al cloud il piano se stava per farlo). Nessuna chiave localStorage e nessun campo Firestore nuovo. `#upd=1` mostra il pulsante (solo per prove e foto).
+- **Spese in grafico**: i numeri sono quelli di `TurniCore.tripCosts` (`tot`, `parts`, `spent`/`todo`, `months`); il bus di ogni mese è la somma di `outEur + backEur` dei rientri di quel mese, il parcheggio il resto. Stili suoi (`.cbars`, `.cost-split`), non quelli di Ferie e ROL.
+- **ROL che restano il 31/12**: nessuna regola nuova, nessuna chiave localStorage e nessun campo Firestore nuovo. `TurniCore.rolAdvice(data, plan, cfg, model, oggi)` → `{ now, end, spare, cards, rest, plan }`: `end` = ROL + ex festività il 31/12 dopo i consigli, `spare = end` (niente da parte), le card sono giorni di ROL con resa ≥ 1 e < `minEff`, il primo per data (così si usano man mano che maturano), fuori dai soggiorni delle card dei consigli e solo se non ne cambiano nessuna, una card per rientro; `plan` = tutte applicate («Applica i N giorni di ROL»). `suggestPlan` = solo i consigli. Il `cfg.rolKeep` che la versione c7d09e9 salvava (8 di base) resta nelle regole ma non conta più, anche se scritto a mano: quella versione non è mai uscita e senza il campo non si vedrebbe né cambierebbe.
