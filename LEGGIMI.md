@@ -157,9 +157,14 @@ L'app va bene per ogni UTR Manager e OPS L3 del file. Ognuno usa la sua copia, s
 **La prima volta (per il collega)**
 1. Carica il file dei turni, o collega la cartella condivisa (passo 7).
 2. **👋 Chi sei?** compare una volta sola su quel dispositivo, con due gruppi: **🧑‍💼 UTR Manager** e **🦺 OPS L3**. Scegli il tuo nome.
-3. Si apre ⚙️ Regole. Per chi non è Francesco il rientro a casa è spento e l'app conta i «riposi lunghi» (i blocchi di giorni liberi di fila). Se torni a casa nei giorni liberi, accendilo e scrivi la città.
-4. In 🏖️ Ferie e ROL → «Quanto maturi» controlla ferie, ROL ed ex festività (di base 28 giorni l'anno, ROL 3,33 h ed ex festività 2,67 h al mese).
-5. Persona sbagliata? ⚙️ Regole → **Chi sei**.
+3. Poi compare **🧭 Cosa ti serve?**, anche questa una volta sola. Tre risposte:
+   - **🏠 Torno a casa nei giorni liberi**: scrivi la città e tocca Avanti. Si apre ⚙️ Regole per i turni dopo cui parti e, se vuoi, i prezzi di bus e parcheggio.
+   - **💡 Voglio consigli per allungare i giorni liberi**: l'app conta i «riposi lunghi» e ti dà i 💡 Consigli. Si apre subito 📅 Anno.
+   - **📋 Solo turni, ferie e ROL**: tre schede (Anno, Excel, Ferie e ROL), niente consigli né rientri. Si apre subito 📅 Anno.
+   Fatto: da qui l'app è pronta.
+4. Per cambiare idea: ⚙️ Regole → **🧭 Cosa ti serve** (le caselle «torno a casa nei giorni liberi» e «consigli per avere più giorni liberi di fila»), poi Salva. ↩ annulla la scelta.
+5. In 🏖️ Ferie e ROL → **⚙️ Quanto maturi** controlla ferie, ROL ed ex festività (di base 28 giorni l'anno, ROL 3,33 h ed ex festività 2,67 h al mese). Se in busta paga ROL ed ex festività sono una voce sola, togli la spunta «ex festività separate dalle ROL».
+6. Persona sbagliata? ⚙️ Regole → **👋 Chi sei**.
 
 **Per un OPS L3**
 - I turni si confrontano solo con gli altri OPS L3: il tuo AM o PM è coperto se un altro L3 fa lo stesso turno o CS, la tua notte solo se un altro L3 fa la notte. UTR e OP MGR non contano. Vale per il «!» del turno scoperto e per i consigli.
@@ -185,7 +190,7 @@ al mese / all'anno»; «A fine anno» e «📒 Mese per mese» le mostrano separ
 - Le copie vecchie dell'app mostrano il totale giusto. Se in questa versione scrivi le ex festività di un mese, una copia vecchia può perderle quando salva (il totale del mese resta).
 
 **Il turno scoperto non resta per sempre.** Il «!» di un turno che nessuno copre finisce quando:
-- segni le ferie o la ROL di quel giorno **✅ approvata** (nel riquadro del giorno, in Ferie e ROL o con «✅ Segna approvate» di un viaggio): da lì la copertura la organizza chi approva. «⏳ Da approvare» lo fa tornare;
+- segni le ferie o la ROL di quel giorno **✅ approvata** (nel riquadro del giorno, o in Ferie e ROL con il tasto ⏳/✅ del periodo): da lì la copertura la organizza chi approva. «⏳ Da approvare» lo fa tornare;
 - il giorno è passato: dal giorno dopo non c'è più (se l'app resta aperta, si aggiorna quando ci torni);
 - un collega prende il turno: 🙋 Mi copre, uno scambio, o un file nuovo dove un collega del tuo gruppo fa quel turno.
 
@@ -357,6 +362,23 @@ se quest'anno le vuoi farti pagare, lasciale lì.
   (⏱️ Ore di ROL…). Le ore che non fanno un giorno il riquadro le dice soltanto.
 - Da ottobre, nell'Anno, sotto i consigli: «⏱️ Il 31/12 ti restano N h di ROL ed ex festività» con **Vedi in Consigli**.
 - Queste card non hanno 🆕: il segno resta per i consigli che rendono di più.
+
+## 23. 🏖️ Ferie e ROL più corta, e le finestre sul telefono
+
+**Ferie e ROL**
+- In alto le risposte: quante ferie e ROL ti restano a fine anno e quante sono ancora da approvare.
+- **Le ferie sono messe insieme in periodi**: i giorni di ferie e ROL di fila, senza un giorno di lavoro in mezzo, sono una riga sola, per esempio «4–8 gen · 4 ferie». ROL a ore e ✈ viaggi hanno la loro riga.
+- **Un solo tasto per periodo**: «⏳ Da approvare» segna approvati tutti i giorni del periodo, «✅ Approvate» li rimette da approvare. Se solo una parte è approvata dice «✅ 2 di 4». Un tocco è un solo passo di ↩.
+- Tocca la riga per aprirla e vedere i giorni uno per uno, ognuno con il suo stato, e «📅 Vedi nel calendario».
+- **⚙️ Quanto maturi** è una finestra: ferie, ROL ed ex festività al mese o all'anno. Si salva mentre scrivi; «Fatto» la chiude.
+- 📒 Mese per mese e le chiusure sono chiusi: si aprono con un tocco.
+
+**Le finestre sul telefono**
+- ⚙️ Regole, ⚙️ Quanto maturi, 💶 Spese e ☁ Cloud prendono tutto lo schermo: ✕ sempre in alto, Salva, Fatto o Chiudi sempre in basso, anche quando scorri.
+- **Il tasto indietro del telefono chiude la finestra** (o il riquadro del giorno, il ☰ menu, il mese ingrandito) e resti nell'app. Prima usciva dall'app.
+- Mentre una finestra è aperta la pagina sotto non si muove. Quando scrivi, il campo resta sopra la tastiera.
+- ⚙️ Regole è divisa in riquadri: 👋 Chi sei, 🧭 Cosa ti serve, 🏠 Rientro a casa e 🚌 Viaggio e parcheggio (solo se torni a casa), 📂 Cartella condivisa e 🧹 Valori iniziali (chiusi, si aprono con un tocco).
+- Sul computer le finestre restano al centro, come prima.
 
 ## Scelte fatte (per chi mantiene l'app)
 
