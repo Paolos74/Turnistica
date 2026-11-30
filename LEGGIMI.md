@@ -254,6 +254,80 @@ andata + ritorno, quindi il doppio. Se il prezzo cambia, ➕ Cambio di prezzo ag
 - Senza città o con «torno a casa» spento (per esempio un collega OPS L3) il prezzo non si usa e non compare nessun costo. Il prezzo resta salvato per quando lo riaccendi.
 - **Copie vecchie dell'app** (anche una PWA vecchia sul telefono con il cloud): non mostrano il costo e non danno errori. Quando salvano, tengono i prezzi. Eccezione: «Regole iniziali» della primissima versione li toglie.
 
+## 16. 🚚 Copertura OTR
+
+Se il file dei turni ha il gruppo degli OTR, l'app lo legge da sola e ti dice se un OTR copre il tuo pomeriggio.
+- **Come lo trova**: nella riga 2 del foglio (quella con «UTR MANAGER», «OPS SUPERVISOR L3», «OP MGR») un'intestazione con
+  **OTR** (per esempio «OTR MANAGER», «OTR», «OTRs») o «On the road». I nomi sono nella riga 3, come per gli altri gruppi.
+  Se l'intestazione non c'è, l'app fa tutto come prima. Se nel tuo file si chiama in un altro modo, scrivilo e si aggiunge.
+- **Cosa conta**: se lasci un **PM** (ferie, ROL, viaggio, scambio) e c'è un OTR in PM o CS quel giorno, il turno è coperto:
+  niente «!», niente «⚠️ turno scoperto», e nel riquadro del giorno «✅ Coperto da 🚚 OTR Romano (PM)». AM e notti restano
+  coperti solo dagli UTR. Se non c'è né un UTR né un OTR, il «!» resta come prima.
+- **Dove lo vedi**: riquadro del giorno; «👥 Con te» (la riga 🚚 OTR, in tutti i turni); 🏖️ Ferie e ROL (colonna Copertura);
+  Excel (le colonne OTR da vedere e 🚚 nella colonna PM della copertura, con i nomi tenendoci sopra il mouse); CSV (colonna
+  «Copertura OTR» nei giorni del tuo PM). L'avviso del file nuovo dice «✅ ora sei coperto» anche quando ti copre un OTR.
+- **Consigli**: seguono la stessa regola, quindi possono proporre ferie su un PM coperto da un OTR.
+- **OPS L3**: per un L3 gli OTR non coprono (si confronta con gli altri L3); li vede solo in «👥 Con te». Gli OTR non si
+  scelgono in «Chi sei».
+
+## 17. 🏠 «Torno a Palermo» su giorni scelti da te
+
+L'app conta un rientro quando hai almeno i giorni liberi della regola e parti dopo un turno ammesso (⚙️ Regole). Per i
+giorni liberi che la regola non conta (un giorno solo, o dopo un PM) il riquadro del giorno ha **🏠 Torno a Palermo**.
+- Tocca il giorno (o più giorni con ↔️ Più giorni / Maiusc+clic) e poi 🏠 Torno a Palermo. Tutto il blocco di giorni liberi
+  di quel giorno diventa un rientro: numeri in alto, 🏠 del mese, costo, consigli e CSV lo contano. I giorni di lavoro della
+  selezione restano come sono. Serve un turno prima e uno dopo.
+- Nel riquadro: «🏠 A Palermo: rientro di 1 giorno … · segnato da te» e **↩️ Non torno** per toglierlo. Il giorno ha il
+  pallino «modificato». Si annulla anche con ↩️, «↩️ Come nel file» o 🧹 Togli tutte le modifiche.
+- Se aggiungi ferie accanto, il rientro segnato si allunga. Se il file nuovo mette un turno su un giorno segnato, l'avviso
+  del file dice «✏️ c'è una tua modifica» e quel giorno non conta più.
+- Solo con il rientro a casa acceso (con i «riposi lunghi» non c'è il pulsante). Il contrario è al punto 18.
+- Copie vecchie dell'app: non lo contano e non danno errori; tengono i segni nel piano salvato.
+
+## 18. 🚫 «Qui non torno»
+
+Su un rientro che la regola conta, ma in cui resti a Catania, il riquadro del giorno ha **🚫 Qui non torno** (anche con più
+giorni selezionati).
+- Tutto il blocco di giorni liberi smette di essere un rientro: numeri in alto (−1 rientro, −N giorni), 🏠 del mese, costo,
+  consigli e CSV non lo contano più. I giorni restano riposo o ferie «a Catania», con il pallino «modificato».
+- Nel riquadro: «· 🚫 non torni, segnato da te» e **🏠 Torno a Palermo**, che toglie i segni di tutto il blocco e lo rifà
+  rientro. Si annulla anche con ↩️, «↩️ Come nel file» (solo quel giorno) o 🧹 Togli tutte le modifiche.
+- I consigli non propongono ferie che allungano un blocco segnato così (non diventerebbe un rientro).
+- Se nello stesso blocco ci sono sia «🏠 Torno» sia «🚫 Qui non torno» (per esempio dopo aver aggiunto ferie tra due blocchi),
+  vince «🚫 Qui non torno».
+- Se il file nuovo mette un turno su un giorno segnato, l'avviso del file dice «✏️ c'è una tua modifica».
+- Solo con il rientro a casa acceso. Copie vecchie dell'app: contano ancora il rientro, non danno errori e tengono il segno
+  quando salvano.
+
+## 19. 🚌 Bus e 🅿️ parcheggio
+
+I costi di un rientro sono due: il **biglietto del bus** (il «prezzo di un viaggio» del punto 15, uguale ogni volta) e il
+**parcheggio**, che si paga a 24 ore.
+- In ⚙️ Regole, sotto il prezzo del viaggio: **🅿️ Parcheggio ogni 24 ore [ ] €**. Conta ogni 24 ore iniziate da quando lasci
+  l'auto: se la lasci venerdì alle 8, alle 8:01 di sabato inizia il secondo giorno.
+- **Quando lasci e riprendi l'auto**, se non lo scrivi tu: alla fine dell'ultimo turno (dopo un PM, che finisce alle 22:30, alle
+  8 del primo giorno libero) e all'inizio del turno dopo (la notte inizia alle 23 del giorno prima). È una stima per eccesso.
+- **Cambi di prezzo**: ➕ Cambio di prezzo, poi nella tendina **bus** o **parcheggio**. Vale «dal giorno scritto, compreso»:
+  ogni periodo di 24 ore prende il prezzo del giorno in cui inizia.
+- **Un rientro con orari veri o uno sconto**: tocca un giorno del rientro, ⋯ Altro, **🅿️ Parcheggio di questo rientro**:
+  «Lasci l'auto», «La riprendi» e «€ ogni 24 ore» (vuoto = il prezzo delle regole). Il riquadro scrive «🅿️ ven 13 ago 08:00 →
+  dom 15 ago 08:01 · 3 × 24 h a 6 € · segnato da te»; **↩️ Come da regole** toglie i tuoi valori. Si annulla anche con ↩️.
+  Se il rientro si allunga (ferie accanto), i tuoi valori restano.
+- **Dove lo vedi**: nel riquadro del giorno «💶 ≈ 78 € · andata …, ritorno … · 🅿️ 18 €» e la riga con gli orari; in ⚙️ Regole e
+  nel suggerimento della riga dei numeri le due parti («bus 1840 €, parcheggio 1086 €»); altrove (numeri in alto, mese,
+  consigli, Tutti insieme, CSV) il totale.
+- Esempio sul file di prova: bus 25 → 35 €, parcheggio 8 → 10 €, tutti e due dal 14 agosto: 1840 + 1086 = **2926 €**.
+- Basta uno dei due per avere la stima. Con il solo bus i totali sono quelli di prima.
+- Copie vecchie dell'app: contano solo il bus (o nessun costo, se manca) e tengono il parcheggio e i tuoi valori quando salvano.
+
+## 20. 🚚 OTR anche sul CS
+
+Se lasci un **CS** l'app ora dice chi lo copre: un collega del tuo gruppo in CS, o (per un UTR) un OTR in PM o CS. Il
+riquadro scrive «✅ Coperto da 🚚 OTR Romano (PM), Gallo (PM)», e lo stesso in Ferie e ROL, nel CSV («Copertura OTR») e in
+Excel (🚚 nella colonna CS della copertura). Se nessuno lo copre: «ℹ️ Nessun altro fa il tuo CS · per il CS nessun avviso».
+- Il CS **non dà il «!»**: prima nessuna regola lo controllava e non cambia nulla nei numeri, nei consigli e negli avvisi.
+- AM e notti non li copre mai un OTR. Un OPS L3 si confronta solo con gli L3.
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
@@ -272,3 +346,8 @@ andata + ritorno, quindi il doppio. Se il prezzo cambia, ➕ Cambio di prezzo ag
 - **ROL a ore**: `plan.rolh[giorno] = { h, at?, why? }` nel piano di sempre (dentro lo stato): `h` a passi di 0,5 da 0,5 al turno meno 0,5, `at: "s"` = a inizio turno, `why` ≤ 40 caratteri. L'approvazione è `plan.appr[giorno]`, come per le ferie. Nessuna chiave localStorage e nessun campo Firestore nuovo; le copie vecchie copiano il piano così com'è e tengono `rolh`.
 - **Consigli in ordine di mese**: `TurniCore.byMonth(cards)` ordina per il primo giorno di ferie/ROL; `advise(data, plan, cfg, model, oggi)` e `suggestPlan(data, plan, cfg, oggi)` saltano le mosse da oggi in giù (senza `oggi` tutto l'anno, come prima). Il segno 🆕 vive solo in memoria (`ADV` nell'app): nessuna chiave localStorage e nessun campo Firestore nuovo.
 - **Costo dei rientri**: `cfg.fare = null | { eur, ch: [{ d: "AAAA-MM-GG", eur }] }` nelle regole di sempre (anche nel cloud): nessuna chiave localStorage e nessun campo Firestore nuovo. `migrateCfg` lo pulisce (prezzi 0–9999 €, un cambio per giorno, al massimo 50, in ordine di data). Calcoli in centesimi: `TurniCore.tripCosts(model, cfg, oggi)` e `moveFare` per i consigli.
+- **OTR**: il parser mette il gruppo nei `data.groups` (`{ id: "otr", label: "OTR", people }`, codici in `days[].x`, come L3 e OP MGR). `build()` aggiunge a `coveredBy` del PM lasciato gli OTR in PM o CS (`{ name, code, otr: true }`), solo per un UTR; `coverOf` (consigli) usa la stessa regola. I dati salvati di prima non hanno il gruppo: nessun cambio. Nessuna chiave localStorage e nessun campo Firestore nuovo.
+- **Qui non torno**: `plan.stay = { "AAAA-MM-GG": true }` nel piano di sempre (senza giorni la chiave non c'è). Un blocco libero con un giorno segnato non è un rientro (`r.stayed`), vince su `plan.home`; `evalMove` e `fileDiff` fanno lo stesso. Le copie vecchie copiano il piano così com'è e tengono `stay`.
+- **Parcheggio**: `cfg.park = null | { eur, ch }` (la forma di `cfg.fare`), chiave in più nelle regole di sempre; `plan.park = { "AAAA-MM-GG": { from?, to? ("AAAA-MM-GGTHH:MM"), eur? } }` nel piano, con la chiave in un giorno libero del rientro (vale la prima voce dentro il rientro). Periodi = ⌈(to − from) / 24 h⌉, ognuno al prezzo del giorno in cui inizia (o a `eur`). `TurniCore.parkSpan(t)` dà gli orari di base; `tripCosts` dà `parts: { leg, park }` e, solo con il parcheggio, `parkEur`, `periods`, `parkFrom`, `parkTo`, `parkOwn` per rientro. Le copie vecchie tengono le due chiavi (regole e piano si copiano così come sono) e non le contano.
+- **CS lasciato**: `build()` mette `removed: "C"` e `coveredBy` (colleghi in CS, OTR in PM o CS) ma mai `uncovered`; `coverOf` resta solo AM, PM e notte.
+- **Torno a casa segnato**: `plan.home = { "AAAA-MM-GG": true }` nel piano di sempre (senza giorni la chiave non c'è). Un blocco libero con un giorno segnato è un rientro (`trip.manual`) anche sotto `minDays` o dopo un turno non ammesso; `evalMove` fa lo stesso. Le copie vecchie copiano il piano così com'è e tengono `home`.

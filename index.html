@@ -1554,6 +1554,17 @@
   /* ---------- 💶 costo dei rientri (⚙️ Regole, sotto il rientro a casa) ---------- */
   .fare-box [hidden] { display: none !important; }
   .fare-line, .fare-row { display: flex; align-items: center; gap: 6px; }
+  .fare-more { flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+  .fare-pair { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .fare-pair label { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  .fare-row { flex-wrap: wrap; }
+  .more-box .park-box { grid-column: 1 / -1; }
+  .park-box { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; min-width: 0; }
+  .park-t { flex: 1 1 100%; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+  .park-f { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--text-muted); min-width: 0; flex: 1 1 15em; }
+  .park-f .form-input { width: 100%; min-width: 0; }
+  .park-f .fare-eur { width: 6.5em; }
+  .fare-row select.fare-k { width: auto; flex: 0 1 auto; min-width: 0; }
   .fare-box .fare-eur { width: 6.5em; flex: 0 0 auto; }
   .fare-row .fare-eur { width: 4.5em; }
   .fare-row { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
@@ -1870,6 +1881,9 @@
     <div class="form-group fare-box" id="fareBox">
       <label for="fareEur">💶 Prezzo di un viaggio (solo andata o solo ritorno)</label>
       <div class="fare-line"><input type="text" inputmode="decimal" id="fareEur" class="form-input fare-eur" placeholder="nessuno" autocomplete="off"><span>€</span></div>
+      <div class="fare-line fare-more">
+        <span class="fare-pair" title="Ogni 24 ore iniziate da quando lasci l'auto: parti venerdì alle 8, alle 8:01 di sabato inizia il secondo giorno"><label for="parkEur">🅿️ Parcheggio ogni 24 ore</label><input type="text" inputmode="decimal" id="parkEur" class="form-input fare-eur" placeholder="nessuno" autocomplete="off"><span>€</span></span>
+      </div>
       <div id="fareList"></div>
       <button type="button" class="btn" id="fareAdd">➕ Cambio di prezzo</button>
       <div class="form-hint" id="fareHint">Il nuovo prezzo vale dal giorno scritto, compreso: i viaggi di prima restano al prezzo di prima.</div>
@@ -1944,7 +1958,8 @@
     ferieUnit: "giorni",  // come scrivere le ferie maturate: "giorni" o "ore"
     closed: {},           // festività: { id: true = si sta chiusi, false = aperti }; se manca decide il file
     extraClosed: [],      // altre chiusure: { id, name, d: "AAAA-MM-GG", yearly }
-    fare: null            // 💶 costo dei rientri: null = nessun prezzo (niente costi), o { eur, ch: [{ d, eur }] } (vedi tripCosts)
+    fare: null,           // 💶 costo dei rientri: null = nessun prezzo (niente costi), o { eur, ch: [{ d, eur }] } a viaggio (vedi tripCosts)
+    park: null            // 🅿️ parcheggio ogni 24 ore iniziate, stessa forma (null = niente)
   };
 
   const DAYMS = 86400000;
@@ -2135,7 +2150,9 @@
       }
       return out;
     };
-    const others = [["l3", "OPS L3", groupCols(/ops\s*supervisor/i)], ["op", "Operation Manager", groupCols(/^op\.?\s*mgr|operation\s*manager/i)]]
+    // 🚚 OTR (On The Road): il gruppo con "OTR" o "On the road" nell'intestazione della riga 2 (es. "OTR MANAGER"); senza, niente OTR
+    const others = [["l3", "OPS L3", groupCols(/ops\s*supervisor/i)], ["op", "Operation Manager", groupCols(/^op\.?\s*mgr|operation\s*manager/i)],
+      ["otr", "OTR", groupCols(/\botrs?\b|on\s*the\s*road/i)]]
       .filter(g => g[2].length);
     const seen = new Set(), days = [];
     Object.keys(rows).map(Number).sort((a, b) => a - b).forEach(r => {
@@ -2284,6 +2301,11 @@
 
   // chi può usare l'app: gli UTR Manager (data.people, codici in days[].u) e gli OPS L3 (data.groups "l3", codici in days[].x).
   // Anche i file salvati dalle versioni di prima hanno il gruppo L3: non serve ricaricare il file
+  // 🚚 gli OTR del file (data.groups "otr", codici in days[].x): non si scelgono in "Chi sei"; i file di prima non li hanno
+  function otrPeople(data) {
+    const g = ((data && data.groups) || []).find(x => x && x.id === "otr" && Array.isArray(x.people));
+    return g ? g.people.filter(p => typeof p === "string" && p) : [];
+  }
   function teams(data) {
     const utr = (data && data.people) || [];
     const out = [{ id: "utr", label: "UTR Manager", people: utr }];
@@ -2316,6 +2338,14 @@
     delete c.trip;
     return c;
   }
+
+  // turni che si controllano quando li lasci (copertura) e chi li copre: AM e PM un collega nello stesso turno o in CS, CS un collega
+  // in CS, notte una notte. Gli OTR (in PM o CS) coprono solo il tuo PM e il tuo CS. Il "!" (turno scoperto) solo per AM, PM e notte:
+  // il CS si controlla solo per dire chi lo copre
+  const COVERED = new Set(["A", "P", "C", "N"]), ALARM = new Set(["A", "P", "N"]), OTR_COVERED = new Set(["P", "C"]);
+  const peerCovers = (bf, cf) => cf === bf || (bf !== "N" && cf === "C");
+  // 🏠 i giorni segnati "Qui torno" valgono solo con il rientro a casa acceso e una città (come i costi)
+  function homeMarksOn(cfg) { return !!cfg && cfg.homeOn !== false && !!String(cfg.homeName || "").trim(); }
 
   // raw = true: turnistica dell'Excel così com'è, senza viaggio e senza modifiche
   // today = "AAAA-MM-GG" di oggi: nei giorni prima l'avviso di turno scoperto è finito (senza today nessun giorno è passato)
@@ -2359,8 +2389,14 @@
       if (closedOn[D[i].d]) return "CH";
       const c = col[D[i].d]; return c && c[p] !== undefined ? clean(c[p]) : clean(data.days[i].u[p]);
     };
+    // 🚚 OTR: solo per un UTR (un L3 si confronta con gli L3). Un OTR in PM o CS copre il tuo PM o il tuo CS; AM e notti no
+    const otr = data.gid ? [] : otrPeople(data).filter(p => !data.people.includes(p));
+    const otrPM = i => (closedOn[D[i].d] ? [] : otr.map(p => ({ name: p, code: clean((data.days[i].x || {})[p]), otr: true }))
+      .filter(x => fam(x.code) === "P" || fam(x.code) === "C"));
 
-    // copertura: se il mio turno originale (AM, PM, notte) non lo faccio più io, c'è qualcun altro? (nei giorni di chiusura non serve)
+    // copertura: se il mio turno originale (AM, PM, CS, notte) non lo faccio più io, c'è qualcun altro? (nei giorni di chiusura non serve)
+    // AM e PM: un collega del tuo gruppo nello stesso turno o in CS; CS: un collega in CS; notte: una notte. OTR: solo PM e CS (otrPM).
+    // Il CS è solo da sapere (chi lo copre, anche gli OTR): nessun "!" e i consigli non cambiano
     // Se no è scoperto (r.uncovered, il "!") finché un collega lo prende (🙋 Mi copre, uno scambio, un file nuovo) o finché
     // l'avviso finisce (r.uncEnd): "ok" = le ferie o il ROL di quel giorno sono approvati (la copertura la organizza chi
     // approva), "past" = il giorno è passato. I consigli non cambiano: non propongono mai un turno che nessuno copre
@@ -2368,11 +2404,11 @@
     const okOf = r => (appr[r.d] !== undefined ? !!appr[r.d] : r.src === "base");
     const past = d => typeof today === "string" && !!today && d < today;
     D.forEach(r => {
-      if (r.closed || !(r.bf === "A" || r.bf === "P" || r.bf === "N") || r.f === r.bf) return;
+      if (r.closed || !COVERED.has(r.bf) || r.f === r.bf) return;
       r.removed = r.bf;
-      r.coveredBy = others.filter(p => { const cf = fam(colCode(r.i, p)); return cf === r.bf || (r.bf !== "N" && cf === "C"); })
-        .map(p => ({ name: p, code: colCode(r.i, p) }));
-      if (r.coveredBy.length) return;
+      r.coveredBy = others.filter(p => peerCovers(r.bf, fam(colCode(r.i, p))))
+        .map(p => ({ name: p, code: colCode(r.i, p) })).concat(OTR_COVERED.has(r.bf) ? otrPM(r.i) : []);
+      if (r.coveredBy.length || !ALARM.has(r.bf)) return;
       r.uncEnd = (r.f === "F" || r.f === "R") && okOf(r) ? "ok" : past(r.d) ? "past" : null;
       r.uncovered = !r.uncEnd;
     });
@@ -2429,6 +2465,12 @@
     // rientri: almeno minDays giorni liberi di fila, parto dopo un turno ammesso, poi si torna a lavorare
     // (senza rientro a casa conta ogni blocco lungo di riposo: "riposi lunghi")
     const dep = cfg.homeOn === false ? { A: true, P: true, C: true, N: true, W: true } : (cfg.depart || {});
+    // 🏠 "Qui torno" (plan.home = { giorno: true }): un blocco di giorni liberi con un giorno segnato è un rientro anche se è più corto
+    // di minDays o se parti dopo un turno che la regola non ammette (serve un turno prima e dopo). Solo con il rientro a casa
+    const pinOn = homeMarksOn(cfg), pins = !raw && pinOn ? (plan && plan.home) || {} : {};
+    // 🚫 "Qui non torno" (plan.stay = { giorno: true }): un blocco di giorni liberi con un giorno segnato non è un rientro, anche se la
+    // regola lo conta (resti in sede). Vince sui segni "Qui torno" dello stesso blocco. Solo con il rientro a casa, come i segni 🏠
+    const stays = !raw && pinOn ? (plan && plan.stay) || {} : {};
     const trips = [], quasi = [];
     let i = 0;
     while (i < D.length) {
@@ -2437,12 +2479,20 @@
       let j = i;
       while (j + 1 < D.length && OFF.has(D[j + 1].f) && !D[j + 1].away) j++;
       const L = j - i + 1, prev = D[i - 1], next = D[j + 1];
-      if (L >= cfg.minDays && prev && next && r.inYear && WORK.has(next.f) && WORK.has(prev.f) && !prev.away) {
+      if (prev && next && r.inYear && WORK.has(next.f) && WORK.has(prev.f) && !prev.away) {
         const t = { start: r.d, end: D[j].d, days: L, depCode: prev.code, depF: prev.f, depDate: prev.d,
           retCode: next.code, retDate: next.d, i, j, fe: 0, rol: 0, we: false };
-        for (let q = i; q <= j; q++) { if (D[q].f === "F") t.fe++; if (D[q].f === "R") t.rol++; if (D[q].wd === 5 && q < j) t.we = true; }
-        if (dep[prev.f]) { t.id = trips.length + 1; trips.push(t); for (let q = i; q <= j; q++) D[q].trip = t.id; }
-        else quasi.push(t);
+        let pin = false, no = false;
+        for (let q = i; q <= j; q++) { if (D[q].f === "F") t.fe++; if (D[q].f === "R") t.rol++; if (D[q].wd === 5 && q < j) t.we = true; if (pins[D[q].d]) pin = true; if (stays[D[q].d]) no = true; }
+        const rule = L >= cfg.minDays && !!dep[prev.f];
+        // 🚫 segnato da te (r.stayed): resti in sede, il blocco non è un rientro
+        if (no && (rule || pin)) { for (let q = i; q <= j; q++) D[q].stayed = true; }
+        // 🏠 segnato da te (t.manual): un rientro che la regola non conta
+        else if (rule || pin) { t.id = trips.length + 1; if (!rule) t.manual = true; trips.push(t); for (let q = i; q <= j; q++) { D[q].trip = t.id; if (!rule) D[q].pinned = true; } }
+        else {
+          if (L >= cfg.minDays) quasi.push(t);
+          if (pinOn) for (let q = i; q <= j; q++) D[q].pinOk = true;   // qui si può segnare "🏠 Torno"
+        }
       }
       i = j + 1;
     }
@@ -2465,7 +2515,7 @@
 
     const byDate = {};
     for (const r of D) byDate[r.d] = r;
-    return { me, year, days: D, byDate, k, trips, quasi, others, colCode, gid: data.gid || "utr", people: data.people, group: data.group,
+    return { me, year, days: D, byDate, k, trips, quasi, others, colCode, otr, otrPM, pins, stays, parks: raw ? {} : (plan && plan.park) || {}, gid: data.gid || "utr", people: data.people, group: data.group,
       labels: L, travels, cal, palDays: trips.reduce((a, t) => a + t.days, 0), accrued };
   }
 
@@ -2520,33 +2570,79 @@
     const df = t.depF || fam(t.depCode), rf = t.retF || fam(t.retCode);
     return { out: df === "P" ? t.start : t.depDate, back: rf === "P" ? t.retDate : t.end };
   }
-  const fareOn = cfg => (cfg && cfg.homeOn !== false && String(cfg.homeName || "").trim() ? cleanFare(cfg.fare) : null);
-  // stima dell'anno del modello: null senza prezzo o senza rientro a casa (i "riposi lunghi" non sono viaggi). Ogni rientro conta
+  // 🅿️ parcheggio (cfg.park = null | { eur, ch }, come cfg.fare): un prezzo per ogni 24 ore iniziate da quando lasci l'auto
+  // (parti venerdì alle 8: alle 8:01 di sabato inizia il secondo periodo). Ogni periodo prende il prezzo del giorno in cui
+  // inizia («dal giorno X» vale dai periodi che iniziano quel giorno). Il biglietto (cfg.fare) e il parcheggio sono indipendenti:
+  // la stima c'è se almeno uno ha un prezzo
+  const fareOn = cfg => {
+    if (!(cfg && cfg.homeOn !== false && String(cfg.homeName || "").trim())) return null;
+    const leg = cleanFare(cfg.fare), park = cleanFare(cfg.park);
+    return leg || park ? { leg, park } : null;
+  };
+  // date e ore "AAAA-MM-GGTHH:MM" (ora locale, senza fuso: si contano solo le differenze) ↔ minuti
+  const dtOk = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) && isIsoDate(v.slice(0, 10)) && +v.slice(11, 13) < 24 && +v.slice(14, 16) < 60;
+  const dtMin = v => Date.UTC(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8, 10)) / 60000 + (+v.slice(11, 13)) * 60 + (+v.slice(14, 16));
+  const minDt = m => new Date(m * 60000).toISOString().slice(0, 16);
+  const hm = h => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+  // quando lasci e riprendi l'auto, se non lo scrivi tu: alla fine dell'ultimo turno (dopo un PM, che finisce alle 22:30, alle 08
+  // del primo giorno libero, come il biglietto) e all'inizio del turno dopo (la notte inizia alle 23 del giorno prima)
+  function parkSpan(t) {
+    const df = t.depF || fam(t.depCode), a = shiftTimes(t.depCode), b = shiftTimes(t.retCode);
+    const from = df === "P" ? t.start + "T08:00" : minDt(dtMin(t.depDate + "T00:00") + Math.round((a ? a[1] : 14) * 60));
+    const to = minDt(dtMin(t.retDate + "T00:00") + Math.round((b ? b[0] : 6) * 60));
+    return { from, to };
+  }
+  // il parcheggio scritto da te per un rientro (plan.park): la voce con il giorno dentro il rientro (la prima per data)
+  const parkOf = (parks, t) => { const k = Object.keys(parks || {}).sort().find(d => d >= t.start && d <= t.end); return k ? { key: k, ...parks[k] } : null; };
+  // costo di un rientro t ({ start, end, depF/depCode, depDate, retF/retCode, retDate }) in centesimi: a andata, b ritorno,
+  // p parcheggio (n periodi di 24 ore, from → to, eur = il tuo prezzo per questo rientro); s = la parte già spesa (prima di today)
+  function tripCost(P, t, past, parks) {
+    const l = fareLegs(t), a = P.leg ? fareAt(P.leg, l.out) : 0, b = P.leg ? fareAt(P.leg, l.back) : 0;
+    let p = 0, n = 0, s = (past(l.out) ? a : 0) + (past(l.back) ? b : 0), span = null, own = null;
+    if (P.park) {
+      own = parkOf(parks, t);
+      const d = parkSpan(t);
+      span = { from: own && own.from ? own.from : d.from, to: own && own.to ? own.to : d.to };
+      const m0 = dtMin(span.from), len = dtMin(span.to) - m0;
+      n = len > 0 ? Math.min(400, Math.ceil(len / 1440)) : 0;
+      for (let k = 0; k < n; k++) {
+        const day = minDt(m0 + k * 1440).slice(0, 10), v = own && isNum(own.eur) ? Math.round(own.eur * 100) : fareAt(P.park, day);
+        p += v; if (past(day)) s += v;
+      }
+    }
+    return { out: l.out, back: l.back, a, b, p, n, s, span, own, tot: a + b + p };
+  }
+  // stima dell'anno del modello: null senza prezzi o senza rientro a casa (i "riposi lunghi" non sono viaggi). Ogni rientro conta
   // nel mese e nell'anno del suo primo giorno libero (come 🏠 n nel mese), anche se un viaggio cade nell'anno prima o dopo.
-  // Già speso = i viaggi dei giorni prima di today ("AAAA-MM-GG"; senza today niente è passato, come in build). Somme in centesimi
-  //   → { trips: [{ id, out, back, outEur, backEur, eur }] (trips[id − 1]), tot, spent, todo, months: [12 totali], legs }
+  // Già speso = i viaggi dei giorni prima di today e i periodi di parcheggio iniziati prima ("AAAA-MM-GG"; senza today niente è passato,
+  // come in build). Somme in centesimi
+  //   → { trips: [{ id, out, back, outEur, backEur, eur (+ con il parcheggio: parkEur, periods, parkFrom, parkTo, parkOwn) }] (trips[id − 1]),
+  //       tot, spent, todo, months: [12 totali], legs, parts: { leg, park } }
   function tripCosts(model, cfg, today) {
-    const f = fareOn(cfg);
-    if (!f || !model || !model.trips) return null;
+    const P = fareOn(cfg);
+    if (!P || !model || !model.trips) return null;
     const past = d => typeof today === "string" && !!today && d < today;
-    const months = new Array(12).fill(0);
+    const months = new Array(12).fill(0), parts = { leg: 0, park: 0 };
     let tot = 0, spent = 0;
     const trips = model.trips.map(t => {
-      const l = fareLegs(t), a = fareAt(f, l.out), b = fareAt(f, l.back), m = +t.start.slice(5, 7) - 1;
-      months[m] += a + b; tot += a + b;
-      if (past(l.out)) spent += a;
-      if (past(l.back)) spent += b;
-      return { id: t.id, out: l.out, back: l.back, outEur: a / 100, backEur: b / 100, eur: (a + b) / 100 };
+      const c = tripCost(P, t, past, model.parks), m = +t.start.slice(5, 7) - 1;
+      months[m] += c.tot; tot += c.tot; spent += c.s;
+      parts.leg += c.a + c.b; parts.park += c.p;
+      const o = { id: t.id, out: c.out, back: c.back, outEur: c.a / 100, backEur: c.b / 100, eur: c.tot / 100 };
+      if (P.park) Object.assign(o, { parkEur: c.p / 100, periods: c.n, parkFrom: c.span.from, parkTo: c.span.to, parkOwn: c.own });
+      return o;
     });
-    return { trips, tot: tot / 100, spent: spent / 100, todo: (tot - spent) / 100, months: months.map(x => x / 100), legs: 2 * trips.length };
+    return { trips, tot: tot / 100, spent: spent / 100, todo: (tot - spent) / 100, months: months.map(x => x / 100), legs: 2 * trips.length,
+      parts: { leg: parts.leg / 100, park: parts.park / 100 } };
   }
   // Δ costo di una mossa dei consigli (advise / adviceCards, con stay): il soggiorno nuovo meno i rientri che ci sono già dentro
   // (uguale alla differenza di tripCosts prima e dopo applyAction); null senza prezzo o senza soggiorno
   function moveFare(model, cfg, mv) {
-    const f = fareOn(cfg);
-    if (!f || !mv || !mv.stay) return null;
-    const s = mv.stay, cost = t => { const l = fareLegs(t); return fareAt(f, l.out) + fareAt(f, l.back); };
-    let c = cost({ depF: model.byDate[s.dep].f, depDate: s.dep, start: s.start, end: s.end, retF: model.byDate[s.ret].f, retDate: s.ret });
+    const P = fareOn(cfg);
+    if (!P || !mv || !mv.stay) return null;
+    const s = mv.stay, no = () => false, cost = t => tripCost(P, t, no, model.parks).tot;
+    let c = cost({ depF: model.byDate[s.dep].f, depCode: model.byDate[s.dep].code, depDate: s.dep, start: s.start, end: s.end,
+      retF: model.byDate[s.ret].f, retCode: model.byDate[s.ret].code, retDate: s.ret });
     model.trips.forEach(t => { if (t.start >= s.start && t.end <= s.end) c -= cost(t); });
     return c / 100;
   }
@@ -2627,8 +2723,11 @@
     const fl = c.fileLink;
     out.fileLink = fl && typeof fl === "object" && isNum(fl.at) ? { dir: str(fl.dir, 80), at: fl.at, dev: str(fl.dev, 20), chk: cnt(fl.chk) } : null;
     // 💶 prezzi dei rientri: le regole di prima non li hanno (null, nessun costo); un prezzo non valido toglie tutto, un cambio non valido solo sé
-    out.fare = cleanFare(c.fare);
-    if (c.fare != null && (!out.fare || out.fare.ch.length !== (Array.isArray(c.fare.ch) ? c.fare.ch.length : 0))) dropped++;
+    // 🅿️ parcheggio: la stessa forma; le regole di prima non l'hanno (null). Le copie di prima lo tengono quando salvano
+    ["fare", "park"].forEach(k => {
+      out[k] = cleanFare(c[k]);
+      if (c[k] != null && (!out[k] || out[k].ch.length !== (Array.isArray(c[k].ch) ? c[k].ch.length : 0))) dropped++;
+    });
     if (dropped) console.warn("migrateCfg: voci non valide ignorate", dropped);
     return out;
   }
@@ -2655,7 +2754,7 @@
       if (!r.inYear || !r0 || !x0 || !x1) return;
       const own = r0.base !== r.base, peers = Object.keys((p.col && p.col[r.d]) || {});
       let f = "";
-      if ((has(p.edits, r.d) || has(p.rolh, r.d) || has(p.cover, r.d) || has(p.tag, r.d) || peers.length) && (own || peers.some(n => codeIn(x0, n) !== codeIn(x1, n)))) f += "e";
+      if ((has(p.edits, r.d) || has(p.rolh, r.d) || has(p.cover, r.d) || has(p.tag, r.d) || has(p.home, r.d) || has(p.stay, r.d) || has(p.park, r.d) || peers.length) && (own || peers.some(n => codeIn(x0, n) !== codeIn(x1, n)))) f += "e";
       if (r.uncovered && !r0.uncovered) f += "u";
       else if (r0.uncovered && !r.uncovered && r.coveredBy.length) f += "c";
       if (own || f) ch.push([r.d, r0.base, r.base, f]);
@@ -2717,6 +2816,35 @@
       });
       if (Object.keys(out).length) c.rolh = out; else delete c.rolh;
     }
+    // 🏠 "Qui torno": { giorno: true }; senza giorni la chiave non c'è (i piani di prima restano uguali)
+    if (c.home !== undefined) {
+      const src = c.home && typeof c.home === "object" && !Array.isArray(c.home) ? c.home : {}, out = {};
+      if (src !== c.home) dropped++;
+      Object.keys(src).forEach(k => { if (isIsoDate(k) && src[k] === true) out[k] = true; else dropped++; });
+      if (Object.keys(out).length) c.home = out; else delete c.home;
+    }
+    // 🚫 "Qui non torno": { giorno: true }, come home; senza giorni la chiave non c'è
+    if (c.stay !== undefined) {
+      const src = c.stay && typeof c.stay === "object" && !Array.isArray(c.stay) ? c.stay : {}, out = {};
+      if (src !== c.stay) dropped++;
+      Object.keys(src).forEach(k => { if (isIsoDate(k) && src[k] === true) out[k] = true; else dropped++; });
+      if (Object.keys(out).length) c.stay = out; else delete c.stay;
+    }
+    // 🅿️ parcheggio di un rientro: { giorno: { from?, to? ("AAAA-MM-GGTHH:MM"), eur? } }; to dopo from; senza voci la chiave non c'è
+    if (c.park !== undefined) {
+      const src = c.park && typeof c.park === "object" && !Array.isArray(c.park) ? c.park : {}, out = {};
+      if (src !== c.park) dropped++;
+      Object.keys(src).forEach(k => {
+        const e = src[k], n = {};
+        if (!isIsoDate(k) || !e || typeof e !== "object") { dropped++; return; }
+        if (dtOk(e.from)) n.from = e.from;
+        if (dtOk(e.to)) n.to = e.to;
+        if (n.from && n.to && dtMin(n.to) <= dtMin(n.from)) { delete n.from; delete n.to; dropped++; }
+        if (eurOk(e.eur)) n.eur = round2(e.eur);
+        if (Object.keys(n).length) out[k] = n; else dropped++;
+      });
+      if (Object.keys(out).length) c.park = out; else delete c.park;
+    }
     if (dropped) console.warn("migratePlan: voci non valide ignorate", dropped);
     return c;
   }
@@ -2763,13 +2891,14 @@
     }
     return out;
   }
-  // copertura per giorno: se prendo ferie/ROL sul mio turno base (AM, PM, notte) c'è un altro UTR che lo copre?
+  // copertura per giorno: se prendo ferie/ROL sul mio turno base (AM, PM, notte) c'è un altro UTR che lo copre? (il CS non dà "!": sempre ok)
   // (stessa regola di build(); indipendente dalla mossa, quindi si calcola una volta sola e si mette in cache sul modello)
   function coverOf(model) {
     if (model._cover) return model._cover;
     const cov = model.days.map(r => {
-      if (!(r.bf === "A" || r.bf === "P" || r.bf === "N")) return true;
-      return model.others.some(p => { const cf = fam(model.colCode(r.i, p)); return cf === r.bf || (r.bf !== "N" && cf === "C"); });
+      if (!ALARM.has(r.bf)) return true;
+      return model.others.some(p => peerCovers(r.bf, fam(model.colCode(r.i, p))))
+        || (OTR_COVERED.has(r.bf) && !!model.otrPM && model.otrPM(r.i).length > 0);   // 🚚 un OTR in PM o CS
     });
     try { Object.defineProperty(model, "_cover", { value: cov, enumerable: false, configurable: true }); } catch (e) { model._cover = cov; }
     return cov;
@@ -2785,7 +2914,9 @@
     while (hi + 1 < n && freeAt(hi + 1)) hi++;
     const dep = cfg.homeOn === false ? { A: 1, P: 1, C: 1, N: 1, W: 1 } : (cfg.depart || {});
     const prev = D[lo - 1], next = D[hi + 1], L = hi - lo + 1;
-    const isTrip = L >= cfg.minDays && !!prev && !!next && D[lo].inYear && WORK.has(next.f) && WORK.has(prev.f) && !prev.away && !!dep[prev.f];
+    let pin = false, no = false;   // 🏠 un giorno segnato "Qui torno" e 🚫 uno segnato "Qui non torno" nel blocco (come in build)
+    for (let q = lo; q <= hi; q++) { if (model.pins && model.pins[D[q].d]) pin = true; if (model.stays && model.stays[D[q].d]) no = true; }
+    const isTrip = !no && !!prev && !!next && D[lo].inYear && WORK.has(next.f) && WORK.has(prev.f) && !prev.away && ((L >= cfg.minDays && !!dep[prev.f]) || pin);
     let oldDays = 0, oldTrips = 0;
     const seen = new Set();
     for (const x of [lo < a ? lo : -1, hi > b ? b + 1 : -1]) if (x >= 0 && D[x].trip && !seen.has(D[x].trip)) { seen.add(D[x].trip); oldTrips++; oldDays += model.trips[D[x].trip - 1].days; }
@@ -2817,9 +2948,10 @@
   // elenco di chi copre il mio turno base nel giorno iso (per la card): "Cognome (CODICE)", come la vecchia evaluate()
   function coverStr(model, iso) {
     const r = model.byDate[iso];
-    if (!r || !(r.bf === "A" || r.bf === "P" || r.bf === "N")) return "";
-    return model.others.filter(p => { const cf = fam(model.colCode(r.i, p)); return cf === r.bf || (r.bf !== "N" && cf === "C"); })
-      .map(p => lastWord(p) + " (" + model.colCode(r.i, p) + ")").join(", ");
+    if (!r || !COVERED.has(r.bf)) return "";
+    return model.others.filter(p => peerCovers(r.bf, fam(model.colCode(r.i, p))))
+      .map(p => lastWord(p) + " (" + model.colCode(r.i, p) + ")")
+      .concat(OTR_COVERED.has(r.bf) && model.otrPM ? model.otrPM(r.i).map(x => "🚚 " + lastWord(x.name) + " (" + x.code + ")") : []).join(", ");
   }
   function moveOf(model, cfg, c, pay, e) {
     const L = c.days.length;
@@ -2921,8 +3053,8 @@
 
   const api = { DEFAULT_CFG, WORK, OFF, easter, holidays, calendar, monthly, withMe, FAM_LABEL, clean, fam, hoursOf, shiftTimes, partH, partTimes, leaveH, ROLH_STEP, underlying, addDays, wdOf,
     parseXlsx, guessMe, clonePlan, build, score, applyAction, advise, suggestPlan, restIssues, lastWord,
-    ferieRate, exfRate, roRate, ledger, migrateCfg, migratePlan, candidates, evalMove, adviceCards, byMonth, coverOf, closedByOther, teams, viewFor,
-    fileKey, fileDiff, versionId, mergeLog, LOG_MAX, LOG_DAYS, cleanFare, fareAt, fareLegs, tripCosts, moveFare, FARE_MAX };
+    ferieRate, exfRate, roRate, ledger, migrateCfg, migratePlan, candidates, evalMove, adviceCards, byMonth, coverOf, closedByOther, teams, viewFor, otrPeople, homeMarksOn,
+    fileKey, fileDiff, versionId, mergeLog, LOG_MAX, LOG_DAYS, cleanFare, fareAt, fareLegs, tripCosts, moveFare, parkSpan, FARE_MAX };
   root.TurniCore = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -3158,8 +3290,65 @@
   function closeSheet() { document.body.classList.remove("sheet-open"); }
   const isWork = d => { const r = M.byDate[d]; return r && r.inYear && !r.away && C.WORK.has(r.f); };
   const isLeave = d => { const r = M.byDate[d]; return r && r.inYear && (r.f === "F" || r.f === "R" || !!r.rh); };
-  const isEdited = d => !!(S.plan.edits[d] || (S.plan.rolh && S.plan.rolh[d]) || S.plan.cover[d] || S.plan.appr[d] !== undefined || S.plan.tag[d]);
-  function resetDay(iso) { clearEdit(iso); dropPart(iso); delete S.plan.tag[iso]; }
+  const isEdited = d => !!(S.plan.edits[d] || (S.plan.rolh && S.plan.rolh[d]) || S.plan.cover[d] || S.plan.appr[d] !== undefined || S.plan.tag[d] || (S.plan.home && S.plan.home[d]) || (S.plan.stay && S.plan.stay[d]) || (S.plan.park && S.plan.park[d]));
+  function resetDay(iso) { clearEdit(iso); dropPart(iso); delete S.plan.tag[iso]; unpin([iso]); unstay([iso]); unpark([iso]); }
+  // 🅿️ parcheggio di un rientro scritto da te: plan.park[primo giorno libero] = { from?, to?, eur? } (vedi parkOf nel core)
+  function unpark(list) {
+    if (!S.plan.park) return;
+    list.forEach(d => { delete S.plan.park[d]; });
+    if (!Object.keys(S.plan.park).length) delete S.plan.park;
+  }
+  const parkKeys = t => Object.keys(S.plan.park || {}).filter(k => k >= t.start && k <= t.end);
+  function parkBox(r) {
+    const cs = r.trip ? costsOf() : null, c = cs && cs.trips[r.trip - 1];
+    if (!c || c.parkEur === undefined) return "";
+    const own = c.parkOwn, def = C.fareAt(C.cleanFare(S.cfg.park), c.parkFrom.slice(0, 10)) / 100;
+    const f = (k, lbl, input) => `<label class="park-f"><span>${lbl}</span>${input}</label>`;
+    return `<div class="park-box" role="group" aria-label="Parcheggio di questo rientro"><div class="park-t">🅿️ Parcheggio di questo rientro</div>`
+      + f("from", "Lasci l'auto", `<input type="datetime-local" class="form-input" data-park="from" value="${esc(c.parkFrom)}">`)
+      + f("to", "La riprendi", `<input type="datetime-local" class="form-input" data-park="to" value="${esc(c.parkTo)}">`)
+      + f("eur", "€ ogni 24 ore", `<input type="text" inputmode="decimal" class="form-input fare-eur" data-park="eur" value="${own && own.eur !== undefined ? numIn(own.eur) : ""}" placeholder="${numIn(def)}" autocomplete="off">`)
+      + (own ? actBtn("PARKRESET", "↩️ Come da regole") : "") + "</div>";
+  }
+  function parkEdit(el) {
+    const r = S.sel && M.byDate[S.sel], t = r && r.trip ? M.trips[r.trip - 1] : null, box = el.closest(".park-box");
+    if (!t || !box) return;
+    const def = C.parkSpan(t), keys = parkKeys(t), cur = keys.length ? S.plan.park[keys[0]] : {};
+    const val = k => box.querySelector(`[data-park="${k}"]`).value.trim(), n = {};
+    const from = val("from") || def.from, to = val("to") || def.to;
+    if (from !== def.from) n.from = from;
+    if (to !== def.to) n.to = to;
+    const e = parseNum(val("eur"));
+    if (e !== null && isFinite(e) && e >= 0 && e <= C.FARE_MAX) n.eur = round2(e);
+    else if (e !== null && cur.eur !== undefined) n.eur = cur.eur;
+    if (Date.parse(to + "Z") <= Date.parse(from + "Z")) { toast("⚠️ L'auto si riprende dopo averla lasciata"); rerenderSelection(); return; }
+    change(() => { S.plan.park = { ...(S.plan.park || {}) }; unpark(keys); if (Object.keys(n).length) S.plan.park = { ...(S.plan.park || {}), [t.start]: n }; if (S.plan.park && !Object.keys(S.plan.park).length) delete S.plan.park; },
+      `🅿️ Parcheggio del rientro ${fmt(t.start)}`);
+  }
+  // 🏠 "Torno a …": plan.home = { giorno: true } sui giorni liberi che la regola non conta (r.pinOk); senza giorni la chiave non c'è
+  const pinList = list => list.filter(d => { const r = M.byDate[d]; return !!r && r.inYear && !!r.pinOk; });
+  function pin(list) { if (!list.length) return; S.plan.home = { ...(S.plan.home || {}) }; list.forEach(d => { S.plan.home[d] = true; }); }
+  function unpin(list) {
+    if (!S.plan.home) return;
+    list.forEach(d => { delete S.plan.home[d]; });
+    if (!Object.keys(S.plan.home).length) delete S.plan.home;
+  }
+  // ↩️ Non torno: toglie i segni di tutto il rientro segnato da te che contiene questi giorni
+  const pinnedDays = list => [...new Set(list.flatMap(d => { const r = M.byDate[d], t = r && r.pinned ? M.trips[r.trip - 1] : null;
+    return t ? M.days.slice(t.i, t.j + 1).map(x => x.d) : []; }))];
+  // 🚫 "Qui non torno": plan.stay = { giorno: true } sui giorni di un rientro che conta la regola (non segnato da te con 🏠); il blocco
+  // non è più un rientro. 🏠 Torno a … sul blocco toglie i segni di tutto il blocco. Senza giorni la chiave non c'è
+  const stayList = list => list.filter(d => { const r = M.byDate[d]; return !!r && r.inYear && !!r.trip && !M.trips[r.trip - 1].manual; });
+  function stay(list) { if (!list.length) return; S.plan.stay = { ...(S.plan.stay || {}) }; list.forEach(d => { S.plan.stay[d] = true; }); }
+  function unstay(list) {
+    if (!S.plan.stay) return;
+    list.forEach(d => { delete S.plan.stay[d]; });
+    if (!Object.keys(S.plan.stay).length) delete S.plan.stay;
+  }
+  // i giorni del blocco libero di questi giorni segnati 🚫 (per toglierli tutti)
+  const stayedDays = list => [...new Set(list.flatMap(d => { const r = M.byDate[d]; if (!r || !r.stayed) return [];
+    let i = r.i, j = r.i; while (i > 0 && M.days[i - 1].stayed) i--; while (j + 1 < M.days.length && M.days[j + 1].stayed) j++;
+    return M.days.slice(i, j + 1).map(x => x.d); }))];
   // ---------- viaggi e motivi ----------
   const labelOf = id => S.plan.labels.find(l => l.id === id) || null;
   const labelName = id => { const l = labelOf(id); return l ? l.name : "viaggio"; };
@@ -3491,10 +3680,17 @@
   const eurTot = v => `${Math.round(v).toLocaleString("it-IT")} €`;   // stime: all'euro
   const eurSgn = v => `${v < 0 ? "−" : "+"}${eurTot(Math.abs(v))}`;
   const costsOf = m => C.tripCosts(m || M, S.cfg, todayIso());
+  // le parti della stima, con il parcheggio: "bus 1840 €, parcheggio 582 €"
+  const partsTxt = p => `bus ${eurTot(p.leg)}, parcheggio ${eurTot(p.park)}`;
+  // 🅿️ "AAAA-MM-GGTHH:MM" → "ven 13 ago 07:00"
+  const dtTxt = v => `${fmt(v.slice(0, 10))} ${v.slice(11, 16)}`;
+  // "🏠 A Palermo: rientro di 3 giorni, … → …" (· segnato da te, se l'hai segnato tu con 🏠 Torno a …)
+  const tripTxt = t => `${home() ? `🏠 A ${esc(home())}: rientro` : "😴 Riposo lungo"} di ${t.days} ${t.days === 1 ? "giorno" : "giorni"}, ${fmt(t.start)} → ${fmt(t.end)}${t.manual ? " · segnato da te" : ""}`;
   function catText(r) {
     if (r.away) return `✈️ In ${esc(labelName(r.tag))}`;
-    if (r.trip) { const t = M.trips[r.trip - 1]; return `${home() ? `🏠 A ${esc(home())}: rientro` : "😴 Riposo lungo"} di ${t.days} giorni, ${fmt(t.start)} → ${fmt(t.end)}`; }
-    return { "ferie-ct": `🏖️ ${cap(LBL.feOther())}`, rol: "⏱️ ROL", catania: `⬜ ${cap(LBL.restShort())}`, chiuso: "🔒 Chiuso per festività", swap: "🔁 Turno cambiato", lavoro: r.f === "N" ? "🌙 Notte" : "💼 Lavoro" }[r.cat] || "";
+    if (r.trip) return tripTxt(M.trips[r.trip - 1]);
+    return ({ "ferie-ct": `🏖️ ${cap(LBL.feOther())}`, rol: "⏱️ ROL", catania: `⬜ ${cap(LBL.restShort())}`, chiuso: "🔒 Chiuso per festività", swap: "🔁 Turno cambiato", lavoro: r.f === "N" ? "🌙 Notte" : "💼 Lavoro" }[r.cat] || "")
+      + (r.stayed ? " · 🚫 non torni, segnato da te" : "");
   }
   const leaveState = r => (r.f === "F" || r.f === "R" || r.rh ? (r.ok ? "✅ approvata" : "⏳ da approvare") : "");
   // ⏱️ ROL a ore: "esci alle 19:30" / "entri alle 08", e la riga breve "ROL 3 h, esci alle 19:30"
@@ -3504,7 +3700,7 @@
   function cellClasses(r, sel, kind) {
     const work = C.WORK.has(r.f);
     return [kind || "day-cell", "cell", "cat-" + r.cat, r.away ? "tc" + r.tc : "", work ? "sh-" + r.f : "", r.inYear && r.trip ? "home" : "", sel.has(r.d) ? "selected" : "",
-      r.src === "edit" || r.src === "swap" ? "edited" : "", (r.f === "F" || r.f === "R" || r.rh) && !r.ok ? "pending" : "", r.uncovered ? "uncovered" : "",
+      r.src === "edit" || r.src === "swap" || r.pinned || r.stayed ? "edited" : "", (r.f === "F" || r.f === "R" || r.rh) && !r.ok ? "pending" : "", r.uncovered ? "uncovered" : "",
       r.closed ? "closed" : "", r.rh ? "rolh" : ""].filter(Boolean).join(" ");
   }
   // ⏱️ la parte del turno lasciata con le ROL: barretta in basso, lunga come le ore (a destra = esci prima, a sinistra = entri dopo)
@@ -3531,7 +3727,7 @@
     $("kpiAwayLbl").textContent = awayLabel();
     const cs = costsOf();
     $("kpiLine").textContent = `${k.N} notti · ${k.weFree} weekend liberi` + (cs ? ` · 💶 ≈ ${eurTot(cs.tot)}` : "");
-    $("kpiLine").title = cs ? `Rientri ${M.year}: ≈ ${eurTot(cs.tot)}` + (cs.spent > 0 ? ` · già spesi ${eurTot(cs.spent)}, da spendere ${eurTot(cs.todo)}` : "") : "";
+    $("kpiLine").title = cs ? `Rientri ${M.year}: ≈ ${eurTot(cs.tot)}` + (S.cfg.park ? ` (${partsTxt(cs.parts)})` : "") + (cs.spent > 0 ? ` · già spesi ${eurTot(cs.spent)}, da spendere ${eurTot(cs.todo)}` : "") : "";
     renderWarn();
   }
   // avvisi solo quando servono: sono pulsanti che portano dove si sistemano (poi quelli della 📂 cartella condivisa)
@@ -3568,14 +3764,14 @@
     if (has(r => r.rh)) out.push(it("rolh", "lg-rolh", "ROL a ore"));
     if (has(r => (r.f === "F" || r.f === "R" || r.rh) && !r.ok)) out.push(it("pending", "lg-pending", "da approvare"));
     if (has(r => r.uncovered)) out.push(it("uncovered", "lg-unc", "scoperto"));
-    if (has(r => r.src === "edit" || r.src === "swap")) out.push(it("edited", "lg-ed", "modificato"));
+    if (has(r => r.src === "edit" || r.src === "swap" || r.pinned || r.stayed)) out.push(it("edited", "lg-ed", "modificato"));
     $("legendBar").innerHTML = out.join("");
   }
   // descrizione breve della casella: data · turno · nota · stato
   function cellTip(r) {
     const code = r.code !== r.base ? `${short(r.base)} → ${short(r.code)}` : short(r.code);
     const note = r.closed || r.hol || (r.note || "").trim() || (r.tag ? labelName(r.tag) : "");
-    const state = [leaveState(r), r.uncovered ? "⚠️ scoperto" : "", r.closed ? "🔒 chiuso" : ""].filter(Boolean).join(", ");
+    const state = [leaveState(r), r.uncovered ? "⚠️ scoperto" : "", r.closed ? "🔒 chiuso" : "", r.pinned ? "🏠 segnato da te" : "", r.stayed ? "🚫 non torni, segnato da te" : ""].filter(Boolean).join(", ");
     return [fmt(r.d), code, r.rh ? "⏱️ " + partLine(r) : "", note || r.rw, state].filter(Boolean).join(" · ");
   }
 
@@ -3757,7 +3953,10 @@
   const nick = n => { const w = String(n || "").trim().split(/\s+/), p = (w[w.length - 2] || "").toLowerCase();
     return ["di", "de", "la", "lo", "li", "le", "del", "della", "dei", "da", "dal", "dalla", "d'"].includes(p) ? w.slice(-2).join(" ") : w[w.length - 1]; };
   const hhmm = h => { const x = ((h % 24) + 24) % 24, m = Math.round((x % 1) * 60); return `${String(Math.floor(x)).padStart(2, "0")}${m ? ":" + String(m).padStart(2, "0") : ""}`; };
-  const G_ICON = { utr: "🧑‍💼", l3: "🦺", op: "👔" };
+  const G_ICON = { utr: "🧑‍💼", l3: "🦺", op: "👔", otr: "🚚" };
+  // chi copre il turno che lasci: i colleghi del tuo gruppo, poi gli OTR ("Russo (PM) · 🚚 OTR Romano (PM)")
+  const coverTxt = (list, f) => { const u = list.filter(c => !c.otr), o = list.filter(c => c.otr);
+    return [u.map(f).join(", "), o.length ? `🚚 OTR ${o.map(f).join(", ")}` : ""].filter(Boolean).join(" · "); };
   function withMeHTML(r) {
     const w = C.withMe(data, M, r.i);
     if (!w) return whoLine(r);
@@ -3835,16 +4034,18 @@
     if (r.away) l.push(`✈️ In ${esc(labelName(r.tag))}`);
     else if (r.trip) {
       const t = M.trips[r.trip - 1], cs = costsOf(), c = cs && cs.trips[r.trip - 1];
-      l.push(`${home() ? `🏠 A ${esc(home())}: rientro` : "😴 Riposo lungo"} di ${t.days} giorni, ${fmt(t.start)} → ${fmt(t.end)}`);
-      if (c) l.push(`💶 ≈ ${eurTot(c.eur)} · andata ${fmt(c.out)} ${eurTot(c.outEur)}, ritorno ${fmt(c.back)} ${eurTot(c.backEur)}`);
+      l.push(tripTxt(t));
+      if (c) l.push(`💶 ≈ ${eurTot(c.eur)}${S.cfg.fare ? ` · andata ${fmt(c.out)} ${eurTot(c.outEur)}, ritorno ${fmt(c.back)} ${eurTot(c.backEur)}` : ""}${c.parkEur !== undefined ? ` · 🅿️ ${eurTot(c.parkEur)}` : ""}`);
+      if (c && c.parkEur !== undefined) l.push(`🅿️ ${dtTxt(c.parkFrom)} → ${dtTxt(c.parkTo)} · ${c.periods} × 24 h${c.parkOwn && c.parkOwn.eur !== undefined ? ` a ${num(c.parkOwn.eur)} €` : ""}${c.parkOwn ? " · segnato da te" : ""}`);
     }
     if (r.closed) l.push(`🔒 Chiuso: ${esc(r.closed)} · libero senza ferie${C.WORK.has(r.bf) ? ` · nel file: ${esc(r.base)}` : ""}`);
     else if (r.f === "N" && r.part) l.push(r.part[0] < 0 ? `🌙 Notte · da ${fmt(C.addDays(r.d, -1))} alle ${hhmm(r.part[0])} a ${fmt(r.d)} alle ${hhmm(r.part[1])}` : `🌙 Notte · ${fmt(r.d)} ${hhmm(r.part[0])}–${hhmm(r.part[1])}`);
     else if (r.f === "N") l.push(`🌙 Notte · da ${fmt(C.addDays(r.d, -1))} alle 23 a ${fmt(r.d)} alle 7`);
     else if (C.WORK.has(r.f)) l.push(`💼 ${esc(short(r.code))}${r.part ? ` · ${hhmm(r.part[0])}–${hhmm(r.part[1])}` : TIME_TXT[r.f] ? ` · ${TIME_TXT[r.f]}` : ""}`);
     if (r.rh) l.push(`⏱️ ${esc(partLine(r))}${r.rw ? ` · ${esc(r.rw)}` : ""} · ${r.ok ? "✅ approvata" : "⏳ da approvare"}`);
-    else if (!r.trip && !r.away && r.f === "X") l.push(`⬜ ${esc(cap(LBL.restShort()))}`);
-    else if (!r.trip && !r.away && r.f === "F") l.push(`🏖️ ${esc(cap(LBL.feOther()))}`);
+    else if (!r.trip && !r.away && r.f === "X") l.push(`⬜ ${esc(cap(LBL.restShort()))}${r.stayed ? " · 🚫 non torni, segnato da te" : ""}`);
+    else if (!r.trip && !r.away && r.f === "F") l.push(`🏖️ ${esc(cap(LBL.feOther()))}${r.stayed ? " · 🚫 non torni, segnato da te" : ""}`);
+    else if (r.stayed) l.push(`🚫 Non torni a ${esc(home())} · segnato da te`);
     if (!r.closed && r.code !== r.base) l.push(`🔁 Nel file: ${esc(r.base)}`);
     if (r.src === "trip" && r.why && r.why !== r.tag) l.push(`✈️ Ferie per ${esc(labelName(r.why))}: la notte parte la sera di ${fmt(C.addDays(r.d, -1))}`);
     const note = r.hol || (r.note || "").trim();
@@ -3859,7 +4060,8 @@
       // avviso finito (r.uncEnd): ferie o ROL approvati, o giorno passato; resta solo come informazione
       h += r.uncovered
         ? `<div class="coverage-box cov-danger">⚠️ Nessun altro copre ${yours(r.removed)} <button type="button" class="btn" data-act="SWAPS" style="margin-top:6px">🙋 Trova chi ti copre</button></div>`
-        : r.coveredBy.length ? `<div class="coverage-box cov-ok">✅ Coperto da ${esc(r.coveredBy.map(c => `${nick(c.name)} (${short(c.code)})`).join(", "))}${S.plan.cover[r.d] ? " · prova" : ""}</div>`
+        : r.coveredBy.length ? `<div class="coverage-box cov-ok">✅ Coperto da ${esc(coverTxt(r.coveredBy, c => `${nick(c.name)} (${short(c.code)})`))}${S.plan.cover[r.d] ? " · prova" : ""}</div>`
+        : r.removed === "C" ? '<div class="coverage-box cov-info">ℹ️ Nessun altro fa il tuo CS · per il CS nessun avviso</div>'
         : `<div class="coverage-box cov-info">ℹ️ Nel file nessun altro ${r.uncEnd === "past" ? `faceva ${yours(r.removed)} · giorno passato` : `fa ${yours(r.removed)} · approvata`}, avviso chiuso</div>`;
       if (r.removed === "N") {
         const om = opOn(r);
@@ -3895,6 +4097,11 @@
       if (hol && !hol.closed) row += actBtn("HOLTOGGLE", "🔒 Chiuso");
       else if ((work && !r.rh) || rest) row += actBtn("CLOSE", "🔒 Chiuso…");
     }
+    // 🏠 un giorno libero che la regola non conta come rientro: lo segni tu (e lo togli)
+    if (home() && r.pinned) row += actBtn("UNHOME", "↩️ Non torno");
+    else if (home() && r.stayed) row += actBtn("UNSTAY", `🏠 Torno a ${esc(home())}`);
+    else if (home() && r.pinOk) row += actBtn("HOME", `🏠 Torno a ${esc(home())}`);
+    else if (home() && stayList([r.d]).length) row += actBtn("STAY", "🚫 Qui non torno");
     let box = work && !own && !r.closed ? rolhRow(r) : "";
     if (S.closing) box += closeForm();
     if (S.more) {
@@ -3903,6 +4110,8 @@
       items.push(S.newTag ? newTagForm() : tagSelect([r.d]));
       if (!r.closed) items.push(`<button type="button" class="action-btn${S.swaps ? " btn-pill-active" : ""}" data-act="SWAPS" aria-expanded="${S.swaps}">🤝 Scambi e coperture</button>`);
       items.push(actBtn("RANGE", "↔️ Più giorni"));
+      const pb = parkBox(r);
+      if (pb) items.push(pb);
       if (isEdited(r.d) && !(leave && r.src === "edit")) items.push(actBtn("RESET", "↩️ Come nel file"));
       box += `<div class="more-box">${items.join("")}</div>`;
     } else if (S.newTag) box += `<div class="more-box">${newTagForm()}</div>`;
@@ -3946,7 +4155,8 @@
     const night = nr && nr.inYear && nr.f === "N" && !S.selSet.includes(next) && !nr.edit && list.some(d => M.byDate[d].f !== "X");
     let h = `<div class="inspector-header panel-head"><span class="inspector-date">${list.length} giorni · ${fmt(list[0])} → ${fmt(last)}</span>${closeBtns()}</div>`
       + `<div class="chips">${chips}</div>`
-      + `<div class="action-row">${actBtn("FE", `🏖️ Ferie (${w.length})`, "", !w.length)}${actBtn("ROL", `⏱️ ROL (${w.length})`, "", !w.length)}${actBtn("CLOSE", "🔒 Chiusi…")}${moreBtn()}</div>`
+      + `<div class="action-row">${actBtn("FE", `🏖️ Ferie (${w.length})`, "", !w.length)}${actBtn("ROL", `⏱️ ROL (${w.length})`, "", !w.length)}${actBtn("CLOSE", "🔒 Chiusi…")}`
+      + `${home() && pinList(list).length ? actBtn("HOME", `🏠 Torno a ${esc(home())}`) : ""}${home() && stayList(list).length ? actBtn("STAY", "🚫 Qui non torno") : ""}${moreBtn()}</div>`
       + (S.closing ? closeForm() : "")
       + (S.newTag ? newTagForm() : tagSelect(list, "✈️ Viaggio…"));
     if (S.more) {
@@ -3983,10 +4193,13 @@
   function renderExcel() {
     const ppl = M.people || data.people, me = M.me, sel = new Set(S.selSet), fk = focusKey(), team = M.gid === "l3" ? "L3" : "UTR";
     const ops = ((data.groups || []).find(g => g.id === "op") || { people: [] }).people;
+    // 🚚 OTR: le loro colonne da vedere; per un UTR il segno 🚚 nella colonna PM della copertura quando un OTR copre il pomeriggio
+    const otrs = C.otrPeople(data).filter(p => !ppl.includes(p));
     $("xlHead").innerHTML = `<tr><th colspan="4" class="grp2">${esc(data.sheet || "Turnistica")}</th><th colspan="${ppl.length}" class="grp">${esc(M.group || data.group || "UTR MANAGERs")}</th>`
-      + `${ops.length ? `<th colspan="${ops.length}" class="grp grp-op">OP MGR</th>` : ""}<th colspan="4" class="grp2">Copertura ${team}</th></tr>`
+      + `${ops.length ? `<th colspan="${ops.length}" class="grp grp-op">OP MGR</th>` : ""}${otrs.length ? `<th colspan="${otrs.length}" class="grp grp-op">OTR</th>` : ""}<th colspan="4" class="grp2">Copertura ${team}</th></tr>`
       + `<tr><th>Week</th><th>W Day</th><th>Date</th><th>Note</th>${ppl.map(p => `<th class="person${p === me ? " me" : ""}" title="${esc(p)}">${esc(p)}${p === me ? " (tu)" : ""}</th>`).join("")}`
-      + `${ops.map(p => `<th class="person op" title="Operation Manager: solo da vedere">👔 ${esc(p)}</th>`).join("")}<th>NS</th><th>AM</th><th>CS</th><th>PM</th></tr>`;
+      + `${ops.map(p => `<th class="person op" title="Operation Manager: solo da vedere">👔 ${esc(p)}</th>`).join("")}`
+      + `${otrs.map(p => `<th class="person op" title="OTR: solo da vedere">🚚 ${esc(p)}</th>`).join("")}<th>NS</th><th>AM</th><th>CS</th><th>PM</th></tr>`;
     let html = "";
     M.days.forEach(r => {
       const hol = !!(r.note || r.hol), sun = r.wd === 6;
@@ -4002,13 +4215,17 @@
         return `<td class="${cls}" data-xd="${r.d}" data-xp="${esc(p)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(code === "X" && !mine ? "X" : code)}${mine && r.rh ? `<small class="xl-rolh">⏱${num(r.rh)}</small>` : ""}</td>`;
       }).join("");
       const opCells = ops.map(p => { const c = r.closed ? "CH" : C.clean((data.days[r.i].x || {})[p]); return `<td class="code ro ${xlClass(c)}" title="Operation Manager · solo da vedere">${esc(c)}</td>`; }).join("");
+      const otrCells = otrs.map(p => { const c = r.closed ? "CH" : C.clean((data.days[r.i].x || {})[p]); return `<td class="code ro ${xlClass(c)}" title="OTR · solo da vedere">${esc(c)}</td>`; }).join("");
       const omN = ops.some(p => !r.closed && C.fam((data.days[r.i].x || {})[p]) === "N");
-      const cov = ["N", "A", "C", "P"].map(f => `<td class="cov${cnt[f] === 0 && r.inYear && f === "N" && !hol && !r.closed ? " zero" : ""}"${f === "N" ? ` title="${team} di notte: ${cnt.N}${omN ? " · c'è anche l'Operation Manager" : ""}"` : ""}>${cnt[f]}${f === "N" && omN ? '<span class="om-dot">👔</span>' : ""}</td>`).join("");
+      const oPM = M.otrPM ? M.otrPM(r.i) : [];
+      const covTip = f => (f === "N" ? ` title="${team} di notte: ${cnt.N}${omN ? " · c'è anche l'Operation Manager" : ""}"`
+        : (f === "P" || f === "C") && oPM.length ? ` title="${esc(`${team} ${f === "P" ? "di pomeriggio" : "in CS"}: ${cnt[f]} · 🚚 OTR: ${oPM.map(x => `${C.lastWord(x.name)} (${x.code})`).join(", ")}`)}"` : "");
+      const cov = ["N", "A", "C", "P"].map(f => `<td class="cov${cnt[f] === 0 && r.inYear && f === "N" && !hol && !r.closed ? " zero" : ""}"${covTip(f)}>${cnt[f]}${f === "N" && omN ? '<span class="om-dot">👔</span>' : ""}${(f === "P" || f === "C") && oPM.length ? '<span class="om-dot otr-dot">🚚</span>' : ""}</td>`).join("");
       const wrongNote = r.note && !r.hol && M.cal.wrong.some(w => w.d === r.d && w.should);
       html += `<tr data-m="${r.inYear ? r.m : 0}" data-row="${r.d}" class="${[r.inYear ? "" : "out", sel.has(r.d) ? "sel" : "", r.day === 1 ? "monthstart" : "", r.closed ? "closedrow" : ""].filter(Boolean).join(" ")}">`
         + `<td class="wk">${esc(data.days[r.i].wk || "")}</td><td class="${sun || hol ? "hol" : ""}">${DOW[r.wd]}</td>`
         + `<td class="dt${hol ? " hol" : ""}" data-xd="${r.d}">${r.d.slice(8, 10)}/${r.d.slice(5, 7)}/${r.d.slice(0, 4)}</td>`
-        + `<td class="nt${hol ? " hol" : ""}" title="${esc(wrongNote ? "Nel file, ma non è il giorno giusto" : r.hol || r.note)}">${r.closed ? "🔒 " : ""}${esc(r.hol || r.note)}${wrongNote ? " ⚠️" : ""}</td>${cells}${opCells}${cov}</tr>`;
+        + `<td class="nt${hol ? " hol" : ""}" title="${esc(wrongNote ? "Nel file, ma non è il giorno giusto" : r.hol || r.note)}">${r.closed ? "🔒 " : ""}${esc(r.hol || r.note)}${wrongNote ? " ⚠️" : ""}</td>${cells}${opCells}${otrCells}${cov}</tr>`;
     });
     $("xlBody").innerHTML = html;
     $("inspector2").innerHTML = inspectorHTML(true);
@@ -4083,8 +4300,8 @@
       + rows.map(r => `<tr><td data-goday="${r.d}" style="cursor:pointer"><b>${fmt(r.d)}</b></td><td>${r.rh ? `<span class="tag tag-amber">ROL ${num(r.rh)} h</span>` : r.f === "R" ? '<span class="tag tag-amber">ROL</span>' : '<span class="tag tag-teal">FE</span>'}</td>`
         + `<td>${r.rh ? `${esc(short(r.code))}, ${esc(partTxt(r))}${r.rw ? ` · ${esc(r.rw)}` : ""}` : src(r)}</td>`
         + `<td><button class="btn" data-appr="${r.d}" title="Clicca per cambiare">${r.ok ? "✅ approvata" : "⏳ da approvare"}</button></td>`
-        + `<td>${r.rh ? stayOf(r) : r.removed ? (r.uncovered ? '<span class="tag tag-red">⚠️ non coperto da nessun altro</span>' : r.coveredBy.length ? `<span class="tag tag-green">✅ ${esc(r.coveredBy.map(c => C.lastWord(c.name)).join(", "))}</span>`
-          : '<span class="tag">nessun altro · avviso chiuso</span>') : "—"}</td>`
+        + `<td>${r.rh ? stayOf(r) : r.removed ? (r.uncovered ? '<span class="tag tag-red">⚠️ non coperto da nessun altro</span>' : r.coveredBy.length ? `<span class="tag tag-green">✅ ${esc(coverTxt(r.coveredBy, c => C.lastWord(c.name)))}</span>`
+          : r.removed === "C" ? '<span class="tag">nessun altro in CS</span>' : '<span class="tag">nessun altro · avviso chiuso</span>') : "—"}</td>`
         + `<td>${r.rh ? `<button class="btn" data-rolhdel="${r.d}" title="Togli le ore di ROL">✕</button>` : r.src === "edit" ? `<button class="btn" data-reset="${r.d}" title="Togli">✕</button>` : ""}</td></tr>`).join("")
       + "</tbody></table>";
 
@@ -4378,6 +4595,11 @@
       const w = list.filter(isWork);
       change(() => w.forEach(d => setLeave(d, a)), (a === "ROL" ? "⏱️ ROL" : "🏖️ Ferie") + (one ? ` su ${what(M.byDate[one].code, one)}` : ` su ${w.length} turni`) + " (da approvare)");
     } else if (a === "RESET") change(() => list.filter(isEdited).forEach(resetDay), `↩️ Ripristinato come nel file${n}`);
+    else if (a === "HOME") { const p = pinList(list); change(() => pin(p), `🏠 Torno a ${home()}${p.length > 1 ? ` (${p.length} giorni)` : ""}`); }
+    else if (a === "UNHOME") { const p = pinnedDays(list); change(() => unpin(p), "↩️ Non torno"); }
+    else if (a === "STAY") { const p = stayList(list); change(() => stay(p), `🚫 Qui non torno${p.length > 1 ? ` (${p.length} giorni)` : ""}`); }
+    else if (a === "PARKRESET") { const r = M.byDate[one], t = r && r.trip ? M.trips[r.trip - 1] : null; if (t) change(() => unpark(parkKeys(t)), "↩️ Parcheggio come da regole"); }
+    else if (a === "UNSTAY") { const p = stayedDays(list); change(() => unstay(p), `🏠 Torno a ${home()}`); }
     else if (a === "APPR") { const r = M.byDate[one]; change(() => { S.plan.appr[one] = !r.ok; }, r.ok ? `⏳ ${fmt(one)} da approvare` : `✅ ${fmt(one)} approvata`); }
     else if (a === "APPR1" || a === "APPR0") change(() => list.filter(isLeave).forEach(d => { S.plan.appr[d] = a === "APPR1"; }), a === "APPR1" ? `✅ Segnate approvate${n}` : `⏳ Segnate da approvare${n}`);
     else if (a === "ADDNIGHT") { const next = C.addDays(list[list.length - 1], 1); S.selSet = [...list, next]; rerenderSelection(); }
@@ -4533,7 +4755,8 @@
         const at = v[0], h = +v.slice(2), tm = C.partTimes(r.code, h, at);
         change(() => setPart(iso, h, at), `⏱️ ROL ${num(h)} h su ${what(r.code, iso)}${tm ? `: ${at === "s" ? `entri alle ${hhmm(tm[0])}` : `esci alle ${hhmm(tm[1])}`}` : ""} (da approvare)`);
       }
-    } else if (t.matches("input[data-rolwhy]")) {
+    } else if (t.matches("input[data-park]")) parkEdit(t);
+    else if (t.matches("input[data-rolwhy]")) {
       const iso = t.dataset.rolwhy, v = t.value.trim().slice(0, 40), e = (S.plan.rolh || {})[iso];
       if (e) change(() => { const n = { ...e }; if (v) n.why = v; else delete n.why; S.plan.rolh = { ...S.plan.rolh, [iso]: n }; }, v ? `✏️ Motivo: ${v}` : "✏️ Motivo tolto");
     } else if (t.matches("select[data-act='TAG']") && t.value) {
@@ -4667,7 +4890,7 @@
     $("cfgHours").value = c.shiftHours; $("cfgMin").value = c.minDays;
     $("homeOn").checked = c.homeOn !== false; $("homeName").value = c.homeName || "";
     ["A", "N", "P", "C"].forEach(x => { $("dep" + x).checked = !!c.depart[x]; });
-    fareFill(c.fare);
+    fareFill(c);
     homeFields();
     renderLinkBox();
     openModal("settingsModal");
@@ -4680,21 +4903,29 @@
   function homeFields() {
     const on = $("homeOn").checked;
     ["homeName", "depA", "depN", "depP", "depC"].forEach(id => { $(id).disabled = !on; }); $("departBox").style.opacity = on ? 1 : 0.5;
-    $("fareBox").querySelectorAll("input, button").forEach(el => { el.disabled = !on; }); $("fareBox").style.opacity = on ? 1 : 0.5;
+    $("fareBox").querySelectorAll("input, button, select").forEach(el => { el.disabled = !on; }); $("fareBox").style.opacity = on ? 1 : 0.5;
     fareView();
   }
   $("homeOn").addEventListener("change", homeFields);
 
-  // 💶 costo dei rientri: un prezzo per viaggio e i cambi «dal giorno», scritti qui e salvati con Salva (↩️ li riporta indietro)
-  const fareRow = (d, v) => `<div class="fare-row"><span>dal</span><input type="date" class="form-input" data-fare-d value="${esc(d || "")}" aria-label="Nuovo prezzo dal giorno (compreso)">`
-    + `<input type="text" inputmode="decimal" class="form-input fare-eur" data-fare-eur value="${v == null ? "" : numIn(v)}" autocomplete="off" aria-label="Nuovo prezzo di un viaggio, in euro"><span>€</span>`
+  // 💶 costo dei rientri: il prezzo di un viaggio in bus, 🅿️ il parcheggio ogni 24 ore, e i cambi «dal giorno» di ognuno (la
+  // tendina della riga dice di quale: si vede solo con il parcheggio), scritti qui e salvati con Salva
+  const FARE_K = [["", "bus"], ["park", "parcheggio"]];
+  const fareRow = (d, v, k) => `<div class="fare-row"><span>dal</span><input type="date" class="form-input" data-fare-d value="${esc(d || "")}" aria-label="Nuovo prezzo dal giorno (compreso)">`
+    + `<select class="form-input fare-k" data-fare-k aria-label="Quale prezzo cambia">${FARE_K.map(([x, t]) => `<option value="${x}"${x === (k || "") ? " selected" : ""}>${t}</option>`).join("")}</select>`
+    + `<input type="text" inputmode="decimal" class="form-input fare-eur" data-fare-eur value="${v == null ? "" : numIn(v)}" autocomplete="off" aria-label="Nuovo prezzo, in euro"><span>€</span>`
     + `<button type="button" class="btn icon" data-fare-del aria-label="Togli questo cambio di prezzo" title="Togli">✕</button></div>`;
-  function fareFill(f) {
+  function fareFill(c) {
+    const f = c.fare, g = c.park;
     $("fareEur").value = f ? numIn(f.eur) : "";
-    $("fareList").innerHTML = f ? f.ch.map(x => fareRow(x.d, x.eur)).join("") : "";
+    $("parkEur").value = g && (g.eur || !g.ch.length) ? numIn(g.eur) : "";
+    $("fareList").innerHTML = [[f, ""], [g, "park"]].flatMap(([p, k]) => (p ? p.ch.map(y => ({ ...y, k })) : []))
+      .sort((p, q) => (p.d < q.d ? -1 : p.d > q.d ? 1 : 0)).map(y => fareRow(y.d, y.eur, y.k)).join("");
   }
-  // i campi → { fare, fixed }: senza prezzo fare = null (i cambi vanno via con lui); fixed = sistemato un numero non valido o fuori
-  // da 0–9999 €, un cambio a metà (senza giorno o senza prezzo) o due cambi nello stesso giorno (vale l'ultimo)
+  // i campi → { fare, park, fixed }: senza nessun prezzo tutti e due null (i cambi vanno via con loro); senza il prezzo del bus
+  // fare = null (come prima); il parcheggio vuoto con un suo cambio vale 0 € fino al cambio.
+  // fixed = sistemato un numero non valido o fuori da 0–9999 €, un cambio a metà (senza giorno o senza prezzo) o due cambi dello
+  // stesso prezzo nello stesso giorno (vale l'ultimo)
   function fareRead() {
     let fixed = false;
     const price = s => {
@@ -4705,33 +4936,44 @@
       if (c !== v) fixed = true;
       return c;
     };
-    let base = price($("fareEur").value);
-    if (base === undefined) base = S.cfg.fare ? S.cfg.fare.eur : null;
-    if (base === null) return { fare: null, fixed };
-    const ch = [];
+    const old = { "": S.cfg.fare, park: S.cfg.park };
+    const base = { "": price($("fareEur").value), park: price($("parkEur").value) };
+    Object.keys(base).forEach(k => { if (base[k] === undefined) base[k] = old[k] ? old[k].eur : null; });
+    if (base[""] === null && base.park === null) return { fare: null, park: null, fixed };
+    const ch = { "": [], park: [] };
     $("fareList").querySelectorAll(".fare-row").forEach(row => {
-      const d = row.querySelector("[data-fare-d]").value, v = price(row.querySelector("[data-fare-eur]").value);
+      const d = row.querySelector("[data-fare-d]").value, v = price(row.querySelector("[data-fare-eur]").value), k = row.querySelector("[data-fare-k]").value;
       if (!d && v === null) return;
-      if (!d || v == null) { fixed = true; return; }
-      ch.push({ d, eur: v });
+      if (!d || v == null || !ch[k]) { fixed = true; return; }
+      ch[k].push({ d, eur: v });
     });
-    const fare = C.cleanFare({ eur: base, ch });
-    if (fare.ch.length !== ch.length) fixed = true;
-    return { fare, fixed };
+    const out = { fixed };
+    [["fare", ""], ["park", "park"]].forEach(([key, k]) => {
+      const b = base[k] !== null ? base[k] : k && ch[k].length ? 0 : null;
+      if (b === null) { if (ch[k].length) out.fixed = true; out[key] = null; return; }
+      out[key] = C.cleanFare({ eur: b, ch: ch[k] });
+      if (out[key].ch.length !== ch[k].length) out.fixed = true;
+    });
+    return out;
   }
   // i cambi e la regola solo con un prezzo; la stima dell'anno con i rientri delle regole salvate (nessuna senza rientro a casa)
   function fareView() {
-    const has = $("fareEur").value.trim() !== "", n = $("fareList").children.length;
+    const val = id => $(id).value.trim() !== "", rows = [...$("fareList").children];
+    const has = val("fareEur") || val("parkEur"), n = rows.length;
+    const multi = val("parkEur") || rows.some(r => r.querySelector("[data-fare-k]").value);
+    rows.forEach(r => { r.querySelector("[data-fare-k]").hidden = !multi; });
     $("fareList").hidden = $("fareAdd").hidden = !has;
     $("fareHint").hidden = !has || !n;
-    const c = M && $("homeOn").checked ? C.tripCosts(M, { ...S.cfg, fare: fareRead().fare }, todayIso()) : null;
+    const fr = fareRead(), cfg = { ...S.cfg, fare: fr.fare, park: fr.park };
+    const c = M && $("homeOn").checked ? C.tripCosts(M, cfg, todayIso()) : null;
     $("fareSum").textContent = !c ? "" : `💶 ${M.year}: ≈ ${eurTot(c.tot)} per ${M.trips.length} ${M.trips.length === 1 ? LBL.one() : LBL.many()}`
+      + (fr.park ? ` (${partsTxt(c.parts)})` : "")
       + (c.spent > 0 && c.todo > 0 ? ` · già spesi ${eurTot(c.spent)}, da spendere ${eurTot(c.todo)}` : "");
   }
   $("fareBox").addEventListener("input", fareView);
   $("fareBox").addEventListener("click", ev => {
     if (ev.target.closest("#fareAdd")) {
-      $("fareList").insertAdjacentHTML("beforeend", fareRow("", null));
+      $("fareList").insertAdjacentHTML("beforeend", fareRow("", null, ""));
       fareView();
       $("fareList").lastElementChild.querySelector("[data-fare-d]").focus();
     } else if (ev.target.closest("[data-fare-del]")) {
@@ -4756,7 +4998,7 @@
     const fr = fareRead();
     if (fr.fixed) fixed = true;
     const cfg = { ...S.cfg, me: $("cfgMe").value || S.cfg.me, meOk: S.cfg.meOk || !!data, shiftHours: clamp("cfgHours", 4, 12, S.cfg.shiftHours), minDays: clamp("cfgMin", 1, 7, S.cfg.minDays, true),
-      homeOn: $("homeOn").checked && !!name, homeName: name, fare: fr.fare,
+      homeOn: $("homeOn").checked && !!name, homeName: name, fare: fr.fare, park: fr.park,
       depart: { A: $("depA").checked, N: $("depN").checked, P: $("depP").checked, C: $("depC").checked } };
     closeModal("settingsModal");
     const meChanged = cfg.me !== S.cfg.me;
@@ -4795,10 +5037,12 @@
     const m = C.build(data, S.plan, S.cfg, false, todayIso()), q = s => `"${String(s).replace(/"/g, '""')}"`;
     // 💶 solo con un prezzo: il costo di andata e ritorno sul primo giorno libero del rientro (come i totali del mese)
     const cs = costsOf(m), tripEur = r => (r.trip && m.trips[r.trip - 1].start === r.d ? String(cs.trips[r.trip - 1].eur).replace(".", ",") : "");
-    const lines = ["Data;Giorno;Festività;Chiuso;Turno Excel;Il mio piano;Dove;Viaggio o motivo;Ferie/ROL;Blocco libero;Non coperto" + (cs ? ";Costo rientro €" : "")];
+    // 🚚 solo se il file ha gli OTR (e sei un UTR): nei giorni del tuo PM o CS nel file, gli OTR in PM o CS
+    const otrCol = m.otr && m.otr.length > 0, otrTxt = r => { const n = r.bf === "P" || r.bf === "C" ? m.otrPM(r.i).map(x => `${C.lastWord(x.name)} (${x.code})`).join(", ") : ""; return n ? q(n) : ""; };
+    const lines = ["Data;Giorno;Festività;Chiuso;Turno Excel;Il mio piano;Dove;Viaggio o motivo;Ferie/ROL;Blocco libero;Non coperto" + (otrCol ? ";Copertura OTR" : "") + (cs ? ";Costo rientro €" : "")];
     m.days.filter(r => r.inYear).forEach(r => lines.push([r.d, G3[r.wd], q(r.hol || r.note), r.closed ? "SI" : "", r.base, r.code, q(catText(r).replace(/<[^>]+>/g, "")),
       q(r.why || r.tag ? labelName(r.why || r.tag) : r.rw), r.f === "F" || r.f === "R" ? (r.ok ? "approvata" : "da approvare") : r.rh ? q(`${partLine(r)} · ${r.ok ? "approvata" : "da approvare"}`) : "",
-      r.trip || "", r.uncovered ? "SI" : ""].concat(cs ? [tripEur(r)] : []).join(";")));
+      r.trip || "", r.uncovered ? "SI" : ""].concat(otrCol ? [otrTxt(r)] : [], cs ? [tripEur(r)] : []).join(";")));
     download(`Calendario_${m.year}_${C.lastWord(m.me)}.csv`, "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
   });
   $("jsonInput").addEventListener("change", ev => {
