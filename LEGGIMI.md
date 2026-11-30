@@ -178,10 +178,79 @@ Finché c'è si vede dove si vedeva: il «!» sul giorno, il riquadro del giorno
 il CSV. Dopo, il riquadro del giorno scrive «… approvata, avviso chiuso» o «… giorno passato, avviso chiuso». Le copie
 vecchie dell'app mostrano ancora il «!» sui giorni approvati.
 
+## 11. ⏱️ Ore di ROL in un turno (uscire prima)
+
+Nel riquadro del giorno di un turno di lavoro c'è la tendina **«⏱️ Ore di ROL…»**. Scegli quante ore, a passi di mezz'ora:
+- **Esci prima**: «3 h · esci alle 19:30» su un PM 14:30–22:30;
+- **Entri dopo**: «2 h · entri alle 16:30»;
+- **tutto il turno**: diventa un giorno di ROL, come «⏱️ ROL 8 h».
+
+Il giorno resta un giorno di lavoro con il suo turno, più corto. Lo vedi:
+- con una barretta arancione in basso sul giorno, lunga come le ore;
+- con l'orario nuovo nel riquadro del giorno, nel mese ingrandito e in Excel («PM⏱3»);
+- nella lista di 🏖️ Ferie e ROL.
+
+Le ore contano come un giorno di ROL: prima le ex festività, poi le ROL. Le trovi in 📒 Mese per mese, in «A fine anno», nel
+riquadro «ROL + ex fest. da usare» e nell'avviso «ROL prima di maturarle».
+- Il **motivo** è facoltativo: si scrive sotto la tendina e finisce anche nel CSV.
+- Le ore sono **⏳ da approvare** finché non le segni ✅, come una ROL. Se cambi le ore tornano da approvare.
+- Il turno resta tuo e non diventa «scoperto». «👥 Con te» dice chi del tuo gruppo c'è nelle ore che lasci, o «⚠️ nessun altro».
+- I consigli non toccano un giorno con ore di ROL. Il rientro a casa segue la regola di sempre: conta il turno, non l'ora in cui esci.
+- Si toglie con «✖ Togli le ore di ROL» nella tendina, con ✕ nella lista di Ferie e ROL, o con «↩️ Come nel file». Si annulla con ↩️.
+- **Copie vecchie dell'app** (anche una PWA vecchia sul telefono con il cloud): vedono quel giorno come un turno intero, senza
+  contare le ore. Non danno errori e, quando salvano, tengono le ore. Aggiornale per vedere i conti giusti.
+
+## 12. Schermi diversi e testo grande
+
+I mesi non si accavallano più (iPad in orizzontale, portatile 1280 px) e la pagina non è più larga dello schermo del
+telefono, anche con il testo di sistema più grande.
+- Il numero di mesi per riga dipende dallo spazio del calendario: 4 sul computer largo, 3 su iPad in orizzontale e portatile 1280 px, 1 sul telefono (vedi sotto).
+- Con «🏷 Codici nei giorni» acceso, il codice che in una casella non sta intero non si mostra: il turno resta nel colore, nel riquadro del giorno e nel mese ingrandito. Lo stesso per ☾, 🔒 e il punto della festa quando coprirebbero il numero.
+- Nel mese ingrandito su uno schermo stretto «Riposo», «Libero», «Ferie» e «Chiuso» diventano «Rip.», «Lib.», «FE», «CH».
+
+## 13. Sul telefono
+
+- **Un mese per riga**, con caselle grandi da toccare (almeno 44 px). L'anno si scorre dall'alto in basso; il nome del mese apre il mese ingrandito come prima.
+- **I numeri in alto** stanno in una riga sola (4, o 5 con un viaggio). Se non c'è posto, per esempio con il testo di sistema grande, vanno su due righe (2 + 2 o 3 + 2), mai uno da solo.
+- **Il consiglio sopra il calendario** è più basso: «Applica» sta a destra. Così sul primo schermo si vede tutto gennaio.
+- **Parole per il dito**: sul telefono e sul tablet l'app dice «Tocca» invece di «Clicca». Per scegliere più giorni usa «↔ Più giorni» nel riquadro del giorno, poi tocca l'ultimo giorno.
+- **📊 Excel**: la griglia parte dalla tua colonna, e la data resta ferma a sinistra quando scorri di lato.
+- **La barra di stato** (l'orario e la batteria in alto) ha il colore della barra dell'app: bianca nel tema chiaro, scura nel tema scuro. Prima era arancione anche nel tema scuro.
+  - Android: cambia subito, anche quando scegli ☰ → 🌙 Tema scuro. All'apertura dell'app installata, per un attimo, può essere ancora chiara.
+  - iPhone e iPad con l'app installata: iOS colora la barra di stato con il tema del sistema (chiaro o scuro), non con quello scelto nell'app. Per averla scura usa il tema scuro anche in Impostazioni → Schermo e luminosità.
+- **Tacca e angoli arrotondati**: barra in alto, margini, foglio del giorno e menu restano dentro la zona sicura dello schermo, anche in orizzontale.
+
+## 14. 💡 Consigli in ordine di mese, e quelli nuovi
+
+- **Da gennaio a dicembre**: in 💡 Consigli ci sono tutti i consigli, divisi per mese (il nome del mese sopra), in ordine di data dentro il mese. Un mese senza consigli non compare.
+- **Sull'Anno** ci sono i prossimi 3 da domani (sul telefono il primo). I giorni passati e oggi non si propongono più: le ferie non si chiedono per ieri.
+- **Si ricalcolano da soli** ogni volta che cambiano i turni: un file nuovo (dalla cartella condivisa, caricato a mano o dal ☁ cloud), uno scambio, un turno cambiato, una chiusura o una festa aperta.
+- **🆕 Nuovo**: se il cambio crea un'occasione che prima non c'era (o la stessa con più giorni a casa), la card ha il segno «🆕 Nuovo», entra tra i 3 dell'Anno (sul telefono è quella che vedi) e l'avviso in basso la dice, per esempio «💡 Nuovo consiglio: 4 ferie → 9 giorni, 17–20 ago».
+  - Il segno resta finché tieni aperta l'app; si toglie da solo quando applichi il consiglio o quando l'occasione non c'è più.
+  - Ferie e ROL che metti tu, viaggi, regole, ↩️ e ↪️ non fanno comparire il segno: non sono cambi dei turni.
+- 🧭 Tutti insieme e «✅ Applica tutti» usano gli stessi consigli: anche loro partono da domani.
+
+## 15. 💶 Quanto costano i rientri
+
+In ⚙️ Regole, sotto il rientro a casa, scrivi il **prezzo di un viaggio** (solo andata o solo ritorno). Un rientro costa
+andata + ritorno, quindi il doppio. Se il prezzo cambia, ➕ Cambio di prezzo aggiunge una riga «dal [giorno] [€]».
+- **Il nuovo prezzo vale dal giorno scritto, compreso.** I viaggi di prima restano al prezzo di prima. Esempio: 25 € e «dal 14 agosto 35 €». L'andata del 13 agosto costa 25 €, il ritorno del 15 agosto 35 €.
+- Puoi mettere più cambi nell'anno. Correggi giorno o prezzo nella riga, ✕ la toglie, Salva li salva tutti; ↩️ torna indietro.
+- **Quale giorno conta**: l'andata è il giorno dell'ultimo turno (dopo un PM, che finisce alle 22:30, il primo giorno libero); il ritorno è l'ultimo giorno libero, la sera prima del turno (prima di un PM, che inizia alle 14:30, la mattina del turno).
+- **Dove lo vedi** (solo con un prezzo):
+  - in fondo alla riga sotto i numeri, «💶 ≈ 1840 €»; tenendoci sopra il mouse, quanto è già speso e quanto resta da spendere;
+  - nel riquadro di un giorno a casa, il costo del rientro con andata e ritorno;
+  - nel mese ingrandito, il totale del mese (anche nel suggerimento sul nome del mese);
+  - sui consigli, «+1 rientro · +50 €», e in 🧭 Tutti insieme;
+  - in ⚙️ Regole, la stima dell'anno; nel CSV, la colonna «Costo rientro €».
+- Sono stime arrotondate all'euro («≈»). I consigli non cambiano ordine per il costo.
+- Senza città o con «torno a casa» spento (per esempio un collega OPS L3) il prezzo non si usa e non compare nessun costo. Il prezzo resta salvato per quando lo riaccendi.
+- **Copie vecchie dell'app** (anche una PWA vecchia sul telefono con il cloud): non mostrano il costo e non danno errori. Quando salvano, tengono i prezzi. Eccezione: «Regole iniziali» della primissima versione li toglie.
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js`, scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
-- **Manifest**: nome "Turni · ferie e ROL", nome breve "Turni", `display: standalone`, `orientation: any` (l'app ha anche la vista PC e tablet), `id` e `start_url` = `./` (vale in qualsiasi cartella del sito), colore `#d97757` e sfondo `#faf9f5` come l'app.
+- **Manifest**: nome "Turni · ferie e ROL", nome breve "Turni", `display: standalone`, `orientation: any` (l'app ha anche la vista PC e tablet), `id` e `start_url` = `./` (vale in qualsiasi cartella del sito), `theme_color` `#ffffff` (la barra di stato finché la pagina non mette il suo colore: `meta theme-color` segue il tema, `#ffffff` chiaro, `#1f1f1d` scuro) e sfondo `#faf9f5`; le icone restano terracotta `#d97757`.
 - **Icone**: calendario bianco su terracotta, 192 e 512 px, 512 px "maskable" per Android, 180 px per iPhone.
 - **Cache**: l'app prima dalla rete e poi dalla cache (aggiornamenti subito, nessun tasto "aggiorna"); `firebase-config.js` sempre prima dalla rete, così una configurazione nuova vale subito. I file del Firebase SDK si salvano in cache al primo uso: il cloud riparte anche offline. Le chiamate a Firebase Auth e Firestore non passano dalla cache.
 - **Hosting**: Netlify (trascini la cartella, https gratis, aggiornamento sullo stesso indirizzo).
@@ -193,3 +262,6 @@ vecchie dell'app mostrano ancora il «!» sui giorni approvati.
 - **File nel cloud**: `cfg.cloudData` spento di base per chi installa adesso; una scelta già salvata resta.
 - **ROL ed ex festività**: `cfg.rolMonth` resta ROL + ex festività (il vecchio valore unico) e `cfg.exfMonth` è la parte di ex festività; un mese della busta paga è `{ rol, exf }`, con `exf` solo se scritto. Così le copie vecchie leggono il totale giusto.
 - **Turno scoperto**: `TurniCore.build(data, plan, cfg, raw, oggi)`; l'avviso finisce con l'approvazione (`plan.appr`, il campo di sempre) o dal giorno dopo.
+- **ROL a ore**: `plan.rolh[giorno] = { h, at?, why? }` nel piano di sempre (dentro lo stato): `h` a passi di 0,5 da 0,5 al turno meno 0,5, `at: "s"` = a inizio turno, `why` ≤ 40 caratteri. L'approvazione è `plan.appr[giorno]`, come per le ferie. Nessuna chiave localStorage e nessun campo Firestore nuovo; le copie vecchie copiano il piano così com'è e tengono `rolh`.
+- **Consigli in ordine di mese**: `TurniCore.byMonth(cards)` ordina per il primo giorno di ferie/ROL; `advise(data, plan, cfg, model, oggi)` e `suggestPlan(data, plan, cfg, oggi)` saltano le mosse da oggi in giù (senza `oggi` tutto l'anno, come prima). Il segno 🆕 vive solo in memoria (`ADV` nell'app): nessuna chiave localStorage e nessun campo Firestore nuovo.
+- **Costo dei rientri**: `cfg.fare = null | { eur, ch: [{ d: "AAAA-MM-GG", eur }] }` nelle regole di sempre (anche nel cloud): nessuna chiave localStorage e nessun campo Firestore nuovo. `migrateCfg` lo pulisce (prezzi 0–9999 €, un cambio per giorno, al massimo 50, in ordine di data). Calcoli in centesimi: `TurniCore.tripCosts(model, cfg, oggi)` e `moveFare` per i consigli.

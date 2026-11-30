@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Turni · Francesco Paolo Schiavo</title>
-<meta name="theme-color" content="#d97757">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -399,9 +399,10 @@
     color: var(--text-faint);
   }
 
+  /* minmax(0, 1fr): le 7 colonne restano dentro il mese anche quando il mese è stretto */
   .dow-row {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 3px;
     margin-bottom: 3px;
   }
@@ -416,13 +417,15 @@
 
   .days-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 3px;
   }
 
   .day-cell {
     aspect-ratio: 1.15 / 1;
     min-height: 25px;
+    min-width: 0;
+    line-height: 1;
     border-radius: 4px;
     display: flex;
     flex-direction: column;
@@ -559,12 +562,13 @@
     gap: 12px;
   }
 
-  /* riquadri dei numeri: 2 × 2 sul desktop */
+  /* riquadri dei numeri: 2 × 2 sul desktop; il 5° (un viaggio) prende tutta la riga */
   .kpi-tiles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
+  .kpi-tiles.five > .kpi-tile:last-child { grid-column: 1 / -1; }
 
   /* una sola scheda: raggio 12, bordo 1 px, ombra leggera, 16 px dentro (riquadri, numeri, ☰ menu) */
   .kpi-tile {
@@ -1103,6 +1107,14 @@
   .cell.selected { outline: 2.5px solid var(--text-main); outline-offset: 1px; z-index: 6; }
   .fake-bar { position: absolute; left: 3px; right: 3px; bottom: 2px; height: 3px; border-radius: 2px; background: var(--c-night-strong); opacity: 0.85; }
   .moon { position: absolute; bottom: 1px; right: 2px; font-size: 8px; line-height: 1; opacity: 0.8; }
+  /* ⏱️ ROL a ore: barretta ambra in basso lunga come le ore lasciate (a destra esci prima, a sinistra entri dopo) */
+  .rolh-bar { position: absolute; right: 3px; bottom: 2px; height: 4px; border-radius: 2px; background: var(--c-rol); box-shadow: 0 0 0 1px rgba(255,255,255,0.7); }
+  .rolh-bar.s { right: auto; left: 3px; }
+  .legend-swatch.lg-rolh { background: var(--c-lavoro); }
+  .legend-swatch.lg-rolh::after { content: ""; position: absolute; right: 1px; bottom: 1px; width: 6px; height: 3px; border-radius: 2px; background: var(--c-rol); }
+  .rolh-row { display: flex; flex-direction: column; gap: 6px; }
+  .xl-rolh { font-size: 9px; font-weight: 800; margin-left: 2px; }
+  .wm-left { font-size: 11px; color: var(--text-main); margin-top: 4px; }
 
   /* numeri verdi e rossi */
   .kpi-delta { font-size: 11px; font-weight: 800; margin-left: 4px; letter-spacing: 0; vertical-align: super; }
@@ -1150,6 +1162,12 @@
   .adv-sq.new::after { content: "+"; color: #ffffff; font-size: 14px; font-weight: 800; }
   .adv-sq.more { background: transparent; color: var(--text-muted); }
   .adv-card.full { --sq: 30px; }
+  /* 🆕 consiglio nato da un cambio dei turni; nome del mese sopra i consigli di Consigli */
+  .adv-card.fresh { border-color: var(--ink-palermo); }
+  .adv-new { display: inline-block; padding: 0 6px; margin-right: 2px; border: 1.5px solid var(--ink-palermo); border-radius: 999px; color: var(--ink-palermo); font-size: 11.5px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+  .adv-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .adv-cell > .adv-card { flex: 1; }
+  .adv-month { margin: 0; font-size: 13px; font-weight: 800; color: var(--text-main); }
   .adv-strip.full { display: grid; grid-template-columns: repeat(var(--n), minmax(0, var(--sq))); gap: 2px 3px; }
   .adv-strip.full .adv-sq { font-size: 12px; }
   .adv-strip.full .adv-sq.new::after { position: absolute; top: 0; right: 2px; font-size: 9px; line-height: 1; }
@@ -1314,7 +1332,7 @@
   .mz-num { font-size: 16px; font-weight: 800; line-height: 1.1; }
   .mz-icons { font-size: 11px; line-height: 1; display: flex; gap: 3px; }
   .mz-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-  .mz-code { font-size: 19px; font-weight: 800; text-align: center; line-height: 1.1; letter-spacing: -0.01em; }
+  .mz-code { font-size: 19px; font-weight: 800; text-align: center; line-height: 1.1; letter-spacing: -0.01em; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mz-time { font-size: 10.5px; font-weight: 600; text-align: center; opacity: 0.85; }
   .mz-note { font-size: 10.5px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.95; min-height: 13px; }
   .mz-cell.out { opacity: 0.35; }
@@ -1415,6 +1433,7 @@
   @media (max-width: 1120px) {
     .summary-sidebar { order: -1; }
     .kpi-tiles { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+    .kpi-tiles.five > .kpi-tile:last-child { grid-column: auto; }
     #adviceMini .adv-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .excel-side { position: static; }
     .panel-x.x-desel { display: none; }
@@ -1442,26 +1461,40 @@
     .container { padding: 12px 10px 96px; }
     .section-header h2 { font-size: 20px; }
     .summary-sidebar { padding: 10px; gap: 10px; border-radius: 14px; }
-    .kpi-tiles { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
-    .kpi-tile { padding: 8px; }
-    .kpi-number { font-size: 22px; }
-    .kpi-label { font-size: 11px; line-height: 1.25; }
+    /* riquadri: 2 righe senza un riquadro da solo (2 + 2, o 3 + 2 con un viaggio); in una riga sola quando c'è posto (qui sotto) */
+    .kpi-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+    .kpi-tiles > .kpi-tile { grid-column: span 3; }
+    .kpi-tiles.five > .kpi-tile:nth-child(-n+3) { grid-column: span 2; }
+    .kpi-tiles.five > .kpi-tile:nth-child(n+4) { grid-column: span 3; }
+    .kpi-tile { padding: 7px 6px; }
+    .kpi-number { font-size: 19px; }
+    .kpi-delta { font-size: 10px; margin-left: 2px; }
+    .kpi-label { font-size: 10.5px; line-height: 1.2; padding-bottom: 4px; }
+    .kpi-bar { margin-top: auto; }
     #adviceMini .adv-list { display: flex; flex-direction: column; }
     /* telefono: un solo consiglio sopra il calendario (le altre due card restano nel DOM, nascoste) */
-    #adviceMini .adv-card:nth-child(n+2) { display: none; }
+    #adviceMini .adv-card:not(.lead) { display: none; }
     .adv-card { --sq: 24px; }
     .adv-card.full { --sq: 30px; }
     .consigli-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .plan-box { position: static; }
-    .months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    /* un mese per riga: caselle da un dito (almeno 44 px) */
+    .months-grid { grid-template-columns: minmax(0, 1fr); gap: 14px 12px; }
     .days-grid, .dow-row { gap: 2px; }
-    .day-cell { min-height: 0; aspect-ratio: 1 / 1; font-size: 10.5px; border-radius: 4px; }
-    .day-cell .moon, .day-cell .lock { font-size: 6.5px; }
-    .dow-cell { font-size: 8px; }
-    .month-title { font-size: 14px; }
+    .day-cell { min-height: 44px; aspect-ratio: auto; font-size: 14px; border-radius: 6px; }
+    .day-cell .day-shift-mini { font-size: 10px; margin-top: 2px; }
+    .day-cell .moon, .day-cell .lock { font-size: 9px; }
+    .dow-cell { font-size: 10px; }
+    .month-title { font-size: 16px; }
+    .month-meta { font-size: 12px; }
     .legend-bar { gap: 6px 12px; }
     .legend-item { font-size: 11px; }
     .excel-wrap { max-height: 70vh; }
+    /* la data resta ferma a sinistra quando la griglia scorre di lato */
+    .xl td.dt { position: sticky; left: 0; z-index: 2; background: var(--bg-elevated); }
+    .xl td.dt.hol { background: var(--c-hol); }
+    .xl tr.out td.dt { opacity: 1; color: var(--text-muted); }
+    .xl thead tr:nth-child(2) th:nth-child(3) { position: sticky; left: 0; z-index: 4; }
     body.sheet-open #inspector, body.sheet-open #inspector2 { bottom: calc(56px + env(safe-area-inset-bottom)); max-height: calc(76vh - 56px); padding-bottom: 14px; }
     .menu-panel { position: fixed; left: 0; right: 0; top: auto; bottom: calc(56px + env(safe-area-inset-bottom)); width: auto; max-height: 72vh;
       border-radius: 18px 18px 0 0; padding: 8px 8px 12px; box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.3); }
@@ -1518,6 +1551,17 @@
   .fl-when { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
   @media (pointer: coarse) { .fn-item { min-height: 44px; } .file-log > summary { padding: 12px 0; } }
 
+  /* ---------- 💶 costo dei rientri (⚙️ Regole, sotto il rientro a casa) ---------- */
+  .fare-box [hidden] { display: none !important; }
+  .fare-line, .fare-row { display: flex; align-items: center; gap: 6px; }
+  .fare-box .fare-eur { width: 6.5em; flex: 0 0 auto; }
+  .fare-row .fare-eur { width: 4.5em; }
+  .fare-row { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+  .fare-row input[type="date"] { width: auto; flex: 1 1 9em; min-width: 0; }
+  #fareAdd { margin-top: 8px; }
+  .fare-sum { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--text-main); }
+  .fare-sum:empty { display: none; }
+
   /* ---------- fuoco, anteprime, tocco ---------- */
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; z-index: 7; }
@@ -1536,6 +1580,71 @@
       background: var(--border-strong); margin: -6px 0 -2px; }
     .panel-x.x-sheet { min-width: 44px; min-height: 44px; }
   }
+
+  /* ---------- mesi per riga secondo lo spazio del calendario (non della finestra) ----------
+     Il riquadro dei mesi sceglie 4, 3, 2 o 1 mese per riga in modo che ogni giorno resti largo almeno 2,15 volte il testo
+     (1,6 sul telefono): con il testo di sistema più grande i mesi per riga calano da soli. Le soglie in em seguono la
+     dimensione del testo. I browser senza container query tengono le regole per larghezza della finestra qui sopra
+     (colonne minmax(0, 1fr): niente sovrapposizioni). */
+  .months-box { container: months / inline-size; }
+  @container months (min-width: 0) { .months-grid { grid-template-columns: minmax(0, 1fr); } }
+  @container months (min-width: 34.5em) { .months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container months (min-width: 52.7em) { .months-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @container months (min-width: 70.9em) { .months-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* telefono: un mese per riga; due solo se ogni giorno resta largo almeno 44 px e 1,6 volte il testo */
+  @media (max-width: 760px) {
+    @container months (min-width: 0) { .months-grid { grid-template-columns: minmax(0, 1fr); } }
+    @container months (min-width: 700px) and (min-width: 34.5em) { .months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  }
+  /* telefono: i riquadri dei numeri in una riga sola quando ci stanno (soglie in em: con il testo grande vanno su due righe) */
+  @media (max-width: 760px) {
+    .kpi-box { container: kpis / inline-size; }
+    @container kpis (min-width: 18.5em) {
+      .kpi-tiles:not(.five) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+      .kpi-tiles:not(.five) > .kpi-tile { grid-column: auto; }
+    }
+    @container kpis (min-width: 25em) {
+      .kpi-tiles.five { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+      .kpi-tiles.five > .kpi-tile:nth-child(n) { grid-column: auto; }
+    }
+  }
+  /* codice o simbolo che non sta intero nella casella, o copre il numero: non si mostra (fitCells) */
+  .day-cell .fit-off { display: none; }
+
+  /* dito (telefono, tablet): quello che si tocca è almeno 44 × 44 px */
+  @media (pointer: coarse) {
+    .nav-tab, .menu-item, .warn-chip, .form-input, .mini-input, .tag-away, .hol-add .tag-away, .form-group .check-row label { min-height: 44px; }
+    .btn, .form-group .check-row label { min-width: 44px; }
+    .month-title.zoomable { min-height: 44px; margin-bottom: 2px; }
+  }
+  /* tablet a dito: giorni alti almeno 30 px (sul telefono 44, sopra) */
+  @media (pointer: coarse) and (min-width: 761px) { .day-cell { min-height: 30px; aspect-ratio: auto; } }
+
+  /* telefono: il consiglio sopra il calendario in tre righe strette, Applica a destra */
+  @media (max-width: 760px) {
+    #adviceMini { padding: 10px 12px; gap: 6px; }
+    #adviceMini .adv-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 4px; align-items: center; padding: 8px 10px; }
+    #adviceMini .adv-head { grid-column: 1; grid-row: 1; }
+    #adviceMini .adv-strip { grid-column: 1; grid-row: 2; }
+    #adviceMini .adv-foot { display: contents; }
+    #adviceMini .adv-cap { grid-column: 1; grid-row: 3; }
+    #adviceMini .adv-btns { grid-column: 2; grid-row: 1 / span 3; }
+  }
+
+  /* bordi dello schermo (tacca, angoli, barra dei gesti) sui telefoni e tablet con viewport-fit=cover */
+  @media (max-width: 1120px) {
+    .topbar { padding-top: max(8px, env(safe-area-inset-top)); padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+    .container { padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+    body.sheet-open #inspector, body.sheet-open #inspector2 { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  }
+  @media (max-width: 760px) {
+    .topbar { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .container { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .month-zoom { padding-top: max(12px, env(safe-area-inset-top)); padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    .menu-panel { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  }
+  /* telefono stretto (320 px): nel mese ingrandito le 7 caselle restano larghe almeno 40 px */
+  @media (max-width: 340px) { .mz-grid, .mz-dow { gap: 3px; } }
 </style>
 </head>
 <body>
@@ -1575,8 +1684,8 @@
       <p class="section-sub" id="welcomeSub" style="margin-top:14px;font-size:14px">Carica il file dei turni (.xlsx). Resta sul tuo dispositivo.</p>
       <label class="drop-zone" id="dropZone">
         <div style="font-size:46px">📂</div>
-        <div style="font-size:19px;font-weight:800;margin-top:6px">Trascina qui il file .xlsx</div>
-        <div class="section-sub">oppure tocca per sceglierlo</div>
+        <div style="font-size:19px;font-weight:800;margin-top:6px" id="dropMain">Trascina qui il file .xlsx</div>
+        <div class="section-sub" id="dropOr">oppure tocca per sceglierlo</div>
         <input type="file" id="xlsxInput2" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
       </label>
       <button type="button" class="btn welcome-link" id="welcomeLink" data-act="LINK" title="L'app prende da sola il file nuovo dalla cartella dove lo salvano i colleghi" hidden>🔗 Collega la cartella condivisa</button>
@@ -1599,20 +1708,20 @@
     <div class="overview-layout">
       <div class="calendar-col">
         <div class="months-wrap" id="monthsWrap">
-          <div class="months-grid" id="monthsGrid"></div>
+          <div class="months-box"><div class="months-grid" id="monthsGrid"></div></div>
           <div class="month-zoom" id="monthZoom" hidden></div>
         </div>
         <div class="legend-bar" id="legendBar"></div>
       </div>
 
       <aside class="summary-sidebar">
-        <div class="kpi-tiles">
+        <div class="kpi-box"><div class="kpi-tiles">
           <div class="kpi-tile"><div class="kpi-number c-green"><span id="kpiRientri">0</span><span class="kpi-delta" id="dRientri"></span></div><div class="kpi-label" id="kpiRientriLbl">rientri</div></div>
           <div class="kpi-tile"><div class="kpi-number c-green"><span id="kpiGiorni">0</span><span class="kpi-delta" id="dGiorni"></span></div><div class="kpi-label" id="kpiGiorniLbl">giorni a casa</div></div>
           <div class="kpi-tile" id="kpiFerieTile"><div class="kpi-number c-teal" id="kpiFerie">0</div><div class="kpi-label">ferie da usare</div><div class="kpi-bar"><div class="kpi-bar-fill" id="barFerie" style="background:var(--c-ferie)"></div></div></div>
           <div class="kpi-tile" id="kpiRolTile"><div class="kpi-number c-amber" id="kpiRol">0 h</div><div class="kpi-label">ROL + ex fest. da usare</div><div class="kpi-bar"><div class="kpi-bar-fill" id="barRol" style="background:var(--c-rol)"></div></div></div>
           <div class="kpi-tile" id="kpiAwayTile" hidden><div class="kpi-number c-red" id="kpiAway">0</div><div class="kpi-label" id="kpiAwayLbl">giorni in viaggio</div></div>
-        </div>
+        </div></div>
         <div class="kpi-line" id="kpiLine"></div>
         <div class="kpi-warn" id="kpiWarn" hidden></div>
         <div class="inspector-card file-news" id="fileNews" role="region" aria-labelledby="fileNewsTitle" hidden></div>
@@ -1627,7 +1736,7 @@
     <div class="section-header">
       <div>
         <h2>📊 Excel</h2>
-        <div class="section-sub">Clicca una tua casella per cambiarla, quella di un collega per provare uno scambio.</div>
+        <div class="section-sub" id="excelSub">Clicca una tua casella per cambiarla, quella di un collega per provare uno scambio.</div>
       </div>
       <label class="xl-month" for="xlMonth">Vai al mese
         <select id="xlMonth" class="inline-select">
@@ -1758,6 +1867,14 @@
       </div>
       <div class="form-hint">Senza rientro a casa l'app conta i "riposi lunghi": tutti i blocchi di giorni liberi di fila.</div>
     </div>
+    <div class="form-group fare-box" id="fareBox">
+      <label for="fareEur">💶 Prezzo di un viaggio (solo andata o solo ritorno)</label>
+      <div class="fare-line"><input type="text" inputmode="decimal" id="fareEur" class="form-input fare-eur" placeholder="nessuno" autocomplete="off"><span>€</span></div>
+      <div id="fareList"></div>
+      <button type="button" class="btn" id="fareAdd">➕ Cambio di prezzo</button>
+      <div class="form-hint" id="fareHint">Il nuovo prezzo vale dal giorno scritto, compreso: i viaggi di prima restano al prezzo di prima.</div>
+      <div class="fare-sum" id="fareSum" title="Andata il giorno dell'ultimo turno (dopo un PM il giorno dopo), ritorno l'ultimo giorno libero (prima di un PM la mattina del turno)"></div>
+    </div>
 
     <div class="form-section" id="linkTitle">📂 Cartella condivisa</div>
     <div class="link-box" id="linkBox"></div>
@@ -1826,7 +1943,8 @@
     monthly: {},          // maturato mese per mese scritto dall'utente (busta paga)
     ferieUnit: "giorni",  // come scrivere le ferie maturate: "giorni" o "ore"
     closed: {},           // festività: { id: true = si sta chiusi, false = aperti }; se manca decide il file
-    extraClosed: []       // altre chiusure: { id, name, d: "AAAA-MM-GG", yearly }
+    extraClosed: [],      // altre chiusure: { id, name, d: "AAAA-MM-GG", yearly }
+    fare: null            // 💶 costo dei rientri: null = nessun prezzo (niente costi), o { eur, ch: [{ d, eur }] } (vedi tripCosts)
   };
 
   const DAYMS = 86400000;
@@ -1867,6 +1985,25 @@
     return /7$/.test(clean(code)) ? 7 : (cfg && cfg.shiftHours) || 8;
   }
   function shiftTimes(code) { const c = clean(code); return TIMES[c] || FAM_TIMES[fam(c)] || null; }
+  // ⏱️ ROL a ore: plan.rolh[giorno] = { h: ore (passo 0,5), at: "s" = a inizio turno (entri dopo; senza = esci prima), why: motivo }.
+  // Ore valide in un turno di lavoro: da 0,5 a tutto il turno meno 0,5 (tutto il turno è un giorno di ROL)
+  const ROLH_STEP = 0.5;
+  function partH(p, code, cfg) {
+    if (!p || !isNum(p.h) || !WORK.has(fam(code))) return 0;
+    const h = Math.min(Math.round(p.h / ROLH_STEP) * ROLH_STEP, hoursOf(code, cfg) - ROLH_STEP);
+    return h >= ROLH_STEP ? h : 0;
+  }
+  // orario del turno più corto [inizio, fine], nelle ore del giorno del codice (la notte come in shiftTimes)
+  function partTimes(code, h, at) {
+    const t = shiftTimes(code);
+    if (!t) return null;
+    return at === "s" ? [t[0] + h, t[1]] : [t[0], t[1] - h];
+  }
+  // ore di ROL + ex festività di un giorno del modello: un giorno di ROL tutto il turno, un giorno di lavoro le ore di ROL a ore
+  function leaveH(r, cfg) {
+    if (r.f === "R") return (r.edit && r.edit.h) || hoursOf(r.base, cfg) || cfg.shiftHours;
+    return r.rh || 0;
+  }
   function underlying(code) { const c = clean(code); return /^FE/i.test(c) ? (c.replace(/^FE-?/i, "") || "X") : c; }
 
   // ---------------- lettura .xlsx (zip + xml, tutto locale) ----------------
@@ -2193,6 +2330,7 @@
     const tags = raw ? {} : (plan && plan.tag) || {};
     const tagOf = iso => L[tags[iso]] || null;
     const edits = raw ? {} : (plan && plan.edits) || {};
+    const rolh = raw ? {} : (plan && plan.rolh) || {};
     const col = raw ? {} : (plan && plan.col) || {};
     const cal = calendarCached(data, cfg);
     const closedOn = raw ? {} : cal.closed;   // nei giorni di chiusura tutti liberi, senza ferie
@@ -2208,8 +2346,12 @@
       const closed = closedOn[x.d] || null;
       if (closed) { code = "CH"; src = "closed"; why = null; }
       const y = +x.d.slice(0, 4);
+      // ⏱️ ore di ROL in un giorno di lavoro (plan.rolh): il turno resta, più corto. Valgono solo se quel giorno lavori
+      // (non in ferie, ROL, chiusura o viaggio) e al massimo fino a mezz'ora prima di tutto il turno
+      const ph = partH(rolh[x.d], code, cfg), pt = ph ? partTimes(code, ph, rolh[x.d].at) : null;
       return { i, d: x.d, y, m: +x.d.slice(5, 7), day: +x.d.slice(8, 10), wd: wdOf(x.d), note: x.note || "", hol: cal.hol[x.d] || "", closed,
         base, bf, code, f: fam(code), src, edit: e, tag: tg ? tg.id : null, why, away: !!(tg && tg.away), tc: tg ? tg.idx % 4 : 0,
+        rh: ph, ra: ph && rolh[x.d].at === "s" ? "s" : ph ? "e" : "", rw: ph ? rolh[x.d].why || "" : "", part: pt,
         inYear: y === year, cat: "lavoro", trip: 0, fake: false, removed: null, coveredBy: [], uncovered: false, uncEnd: null, rolLate: false };
     });
     const others = data.people.filter(p => p !== me);
@@ -2236,13 +2378,14 @@
     });
 
     const k = { N: 0, A: 0, P: 0, C: 0, W: 0, X: 0, F: 0, R: 0, H: 0, hours: 0, worked: 0, fake: 0, pmN: 0, weFree: 0, weLost: 0,
-      sunMonN: 0, rolH: 0, away: 0, uncovered: 0, rolLate: [] };
+      sunMonN: 0, rolH: 0, rolP: 0, away: 0, uncovered: 0, rolLate: [] };
     let lastWork = null;
     D.forEach((r, i) => {
       if (!r.inYear) return;
-      if (WORK.has(r.f)) { if (r.f === "N" && lastWork === "P") k.pmN++; lastWork = r.f; k.worked++; k.hours += hoursOf(r.code, cfg); }
+      if (WORK.has(r.f)) { if (r.f === "N" && lastWork === "P") k.pmN++; lastWork = r.f; k.worked++; k.hours += hoursOf(r.code, cfg) - r.rh; }
       k[r.f]++;
-      if (r.f === "R") k.rolH += (r.edit && r.edit.h) || hoursOf(r.base, cfg) || cfg.shiftHours;
+      k.rolH += leaveH(r, cfg);
+      if (r.rh) k.rolP++;
       if (r.away) k.away++;
       if (r.uncovered) k.uncovered++;
       const nx = D[i + 1];
@@ -2262,8 +2405,9 @@
     const accrued = iso => rolCum[Math.max(0, Math.min(12, (+iso.slice(0, 4) - year) * 12 + (+iso.slice(5, 7)) - 1))];
     let cum = 0;
     D.forEach(r => {
-      if (!r.inYear || r.f !== "R") return;
-      cum += (r.edit && r.edit.h) || hoursOf(r.base, cfg) || cfg.shiftHours;
+      const h = r.inYear ? leaveH(r, cfg) : 0;
+      if (!h) return;
+      cum += h;
       if (cum > accrued(r.d) + 1e-9) { r.rolLate = true; k.rolLate.push(r.d); }
     });
     k.rolTot = Math.round(rolCum[12] * 100) / 100;
@@ -2274,6 +2418,8 @@
     // approvazione: le ferie già nel file sono approvate; quelle aggiunte o del viaggio no, finché non le segni
     k.okF = k.pendF = k.okR = k.pendR = 0;
     D.forEach(r => {
+      // ⏱️ ROL a ore: da approvare finché non le segni (come le ROL aggiunte da te)
+      if (r.rh) { r.ok = appr[r.d] !== undefined ? !!appr[r.d] : false; return; }
       if (r.f !== "F" && r.f !== "R") return;
       r.ok = okOf(r);
       if (!r.inYear) return;
@@ -2334,7 +2480,7 @@
     mon.forEach((x, i) => {
       const days = model.days.filter(r => r.inYear && r.m === i + 1);
       const feU = days.filter(r => r.f === "F").length;
-      const rolU = days.filter(r => r.f === "R").reduce((h, r) => h + ((r.edit && r.edit.h) || hoursOf(r.base, cfg) || sh), 0);
+      const rolU = days.reduce((h, r) => h + leaveH(r, cfg), 0);
       feAcc += x.fe; feUsed += feU; rolAcc = round4(rolAcc + x.rol); rolUsed += rolU; roAcc += x.ro; exfAcc += x.exf;
       const cum = Math.min(rolUsed, exfYear), exfU = cum - exfCum;
       exfCum = cum;
@@ -2347,6 +2493,62 @@
     const last = rows[11];
     return { rows, ferieYear, ferieTot, ferieEnd: last.feBal, rolTot, rolEnd: last.rolBal, roTot: round2(roAcc), roEnd: last.roBal, exfTot: round2(exfYear), exfEnd: last.exfBal,
       negMonths: rows.filter(r => r.feBal < -1e-9).map(r => r.m), rolLate: model.k.rolLate };
+  }
+
+  // ---------------- 💶 costo dei rientri (stima) ----------------
+  // cfg.fare = null (nessun prezzo: l'app non mostra costi) o { eur, ch: [{ d: "AAAA-MM-GG", eur }] }: eur = prezzo di un viaggio
+  // (solo andata o solo ritorno, un rientro = due viaggi); dal giorno d (compreso) vale il prezzo nuovo, i viaggi di prima restano
+  // al prezzo di prima. Euro con due decimali, da 0 a FARE_MAX; cambi in ordine di data, uno per giorno, al massimo FARE_CH
+  const FARE_MAX = 9999, FARE_CH = 50;
+  const eurOk = v => isNum(v) && v >= 0 && v <= FARE_MAX;
+  function cleanFare(f) {
+    if (!f || typeof f !== "object" || !eurOk(f.eur)) return null;
+    const at = {};
+    (Array.isArray(f.ch) ? f.ch : []).forEach(x => { if (x && isIsoDate(x.d) && eurOk(x.eur)) at[x.d] = round2(x.eur); });
+    return { eur: round2(f.eur), ch: Object.keys(at).sort().slice(0, FARE_CH).map(d => ({ d, eur: at[d] })) };
+  }
+  // prezzo (in centesimi) di un viaggio fatto il giorno iso: l'ultimo cambio con d ≤ iso, prima del primo cambio il prezzo base
+  function fareAt(f, iso) {
+    let v = f.eur;
+    for (const x of f.ch) { if (x.d <= iso) v = x.eur; else break; }
+    return Math.round(v * 100);
+  }
+  // giorni dei due viaggi di un rientro. Andata: il giorno dell'ultimo turno (dopo AM, notte o CS parti nel pomeriggio o la sera);
+  // dopo un PM, che finisce alle 22:30, il primo giorno libero. Ritorno: l'ultimo giorno libero, la sera prima del turno (AM alle
+  // 06, CS alle 09, la notte parte alle 23 di quel giorno); prima di un PM, che inizia alle 14:30, la mattina del turno
+  function fareLegs(t) {
+    const df = t.depF || fam(t.depCode), rf = t.retF || fam(t.retCode);
+    return { out: df === "P" ? t.start : t.depDate, back: rf === "P" ? t.retDate : t.end };
+  }
+  const fareOn = cfg => (cfg && cfg.homeOn !== false && String(cfg.homeName || "").trim() ? cleanFare(cfg.fare) : null);
+  // stima dell'anno del modello: null senza prezzo o senza rientro a casa (i "riposi lunghi" non sono viaggi). Ogni rientro conta
+  // nel mese e nell'anno del suo primo giorno libero (come 🏠 n nel mese), anche se un viaggio cade nell'anno prima o dopo.
+  // Già speso = i viaggi dei giorni prima di today ("AAAA-MM-GG"; senza today niente è passato, come in build). Somme in centesimi
+  //   → { trips: [{ id, out, back, outEur, backEur, eur }] (trips[id − 1]), tot, spent, todo, months: [12 totali], legs }
+  function tripCosts(model, cfg, today) {
+    const f = fareOn(cfg);
+    if (!f || !model || !model.trips) return null;
+    const past = d => typeof today === "string" && !!today && d < today;
+    const months = new Array(12).fill(0);
+    let tot = 0, spent = 0;
+    const trips = model.trips.map(t => {
+      const l = fareLegs(t), a = fareAt(f, l.out), b = fareAt(f, l.back), m = +t.start.slice(5, 7) - 1;
+      months[m] += a + b; tot += a + b;
+      if (past(l.out)) spent += a;
+      if (past(l.back)) spent += b;
+      return { id: t.id, out: l.out, back: l.back, outEur: a / 100, backEur: b / 100, eur: (a + b) / 100 };
+    });
+    return { trips, tot: tot / 100, spent: spent / 100, todo: (tot - spent) / 100, months: months.map(x => x / 100), legs: 2 * trips.length };
+  }
+  // Δ costo di una mossa dei consigli (advise / adviceCards, con stay): il soggiorno nuovo meno i rientri che ci sono già dentro
+  // (uguale alla differenza di tripCosts prima e dopo applyAction); null senza prezzo o senza soggiorno
+  function moveFare(model, cfg, mv) {
+    const f = fareOn(cfg);
+    if (!f || !mv || !mv.stay) return null;
+    const s = mv.stay, cost = t => { const l = fareLegs(t); return fareAt(f, l.out) + fareAt(f, l.back); };
+    let c = cost({ depF: model.byDate[s.dep].f, depDate: s.dep, start: s.start, end: s.end, retF: model.byDate[s.ret].f, retDate: s.ret });
+    model.trips.forEach(t => { if (t.start >= s.start && t.end <= s.end) c -= cost(t); });
+    return c / 100;
   }
 
   // ---------------- compatibilità: migrazione di regole e piani salvati (pura, idempotente) ----------------
@@ -2424,6 +2626,9 @@
       more: cnt(e.more), ack: cnt(e.ack) })));
     const fl = c.fileLink;
     out.fileLink = fl && typeof fl === "object" && isNum(fl.at) ? { dir: str(fl.dir, 80), at: fl.at, dev: str(fl.dev, 20), chk: cnt(fl.chk) } : null;
+    // 💶 prezzi dei rientri: le regole di prima non li hanno (null, nessun costo); un prezzo non valido toglie tutto, un cambio non valido solo sé
+    out.fare = cleanFare(c.fare);
+    if (c.fare != null && (!out.fare || out.fare.ch.length !== (Array.isArray(c.fare.ch) ? c.fare.ch.length : 0))) dropped++;
     if (dropped) console.warn("migrateCfg: voci non valide ignorate", dropped);
     return out;
   }
@@ -2450,7 +2655,7 @@
       if (!r.inYear || !r0 || !x0 || !x1) return;
       const own = r0.base !== r.base, peers = Object.keys((p.col && p.col[r.d]) || {});
       let f = "";
-      if ((has(p.edits, r.d) || has(p.cover, r.d) || has(p.tag, r.d) || peers.length) && (own || peers.some(n => codeIn(x0, n) !== codeIn(x1, n)))) f += "e";
+      if ((has(p.edits, r.d) || has(p.rolh, r.d) || has(p.cover, r.d) || has(p.tag, r.d) || peers.length) && (own || peers.some(n => codeIn(x0, n) !== codeIn(x1, n)))) f += "e";
       if (r.uncovered && !r0.uncovered) f += "u";
       else if (r0.uncovered && !r.uncovered && r.coveredBy.length) f += "c";
       if (own || f) ch.push([r.d, r0.base, r.base, f]);
@@ -2498,6 +2703,20 @@
     Object.keys(c.edits).forEach(k => { if (!isIsoDate(k) || !c.edits[k] || typeof c.edits[k].code !== "string") { delete c.edits[k]; dropped++; } });
     ["col", "cover", "appr", "tag"].forEach(map => Object.keys(c[map]).forEach(k => { if (!isIsoDate(k)) { delete c[map][k]; dropped++; } }));
     c.labels = c.labels.filter(l => { const ok = l && typeof l.id === "string" && typeof l.name === "string"; if (!ok) dropped++; return ok; });
+    // ⏱️ ROL a ore: { giorno: { h, at?, why? } }, ore a passi di 0,5; senza voci valide la chiave non c'è (i piani di prima restano uguali)
+    if (c.rolh !== undefined) {
+      const src = c.rolh && typeof c.rolh === "object" && !Array.isArray(c.rolh) ? c.rolh : {}, out = {};
+      if (src !== c.rolh) dropped++;
+      Object.keys(src).forEach(k => {
+        const e = src[k], h = e && isNum(e.h) ? Math.round(e.h / ROLH_STEP) * ROLH_STEP : 0;
+        if (!isIsoDate(k) || !(h >= ROLH_STEP && h < 24)) { dropped++; return; }
+        const n = { h };
+        if (e.at === "s") n.at = "s";
+        if (typeof e.why === "string" && e.why.trim()) n.why = e.why.trim().slice(0, 40);
+        out[k] = n;
+      });
+      if (Object.keys(out).length) c.rolh = out; else delete c.rolh;
+    }
     if (dropped) console.warn("migratePlan: voci non valide ignorate", dropped);
     return c;
   }
@@ -2520,7 +2739,7 @@
   // mosse possibili: ponte su un blocco corto di lavoro tra due riposi, oppure gli ultimi/primi k turni attaccati a un riposo
   function candidates(model, cfg) {
     const D = model.days, out = [], seen = new Set(), maxBridge = cfg.maxBridge;
-    const ok = r => r && r.inYear && !r.away && !r.edit && WORK.has(r.f);
+    const ok = r => r && r.inYear && !r.away && !r.edit && !r.rh && WORK.has(r.f);   // i giorni con ROL a ore restano tuoi
     const push = (s, e, type) => {
       const key = s + ":" + e;
       if (seen.has(key)) return;
@@ -2588,7 +2807,7 @@
     return { gain, trips, we, nights, unc, stay, uses, hours };
   }
   function rolList(model, cfg) {
-    return model.days.filter(r => r.inYear && r.f === "R").map(r => ({ d: r.d, h: (r.edit && r.edit.h) || hoursOf(r.base, cfg) || cfg.shiftHours }));
+    return model.days.filter(r => r.inYear && (r.f === "R" || r.rh)).map(r => ({ d: r.d, h: leaveH(r, cfg) }));
   }
   function rolLate(list, model) {
     let cum = 0, n = 0;
@@ -2609,13 +2828,16 @@
       codes: c.days.map(d => model.byDate[d].code), cover: c.days.map(d => coverStr(model, d)), unc: false };
   }
   const adviceOrder = (x, y) => y.resa - x.resa || y.gain - x.gain || (x.pay === y.pay ? 0 : x.pay === "ROL" ? -1 : 1) || (x.days[0] < y.days[0] ? -1 : 1);
-  // mosse sensate: coperte, che guadagnano giorni a casa e con resa (giorni a casa in più ÷ giorni di ferie/ROL) ≥ cfg.minEff
-  function advise(data, plan, cfg, model) {
+  // mosse sensate: coperte, che guadagnano giorni a casa e con resa (giorni a casa in più ÷ giorni di ferie/ROL) ≥ cfg.minEff.
+  // today = "AAAA-MM-GG": solo le mosse da domani in poi (oggi e i giorni passati non si chiedono più); senza today tutto l'anno
+  function advise(data, plan, cfg, model, today) {
     model = model || build(data, plan, cfg);
     const left = model.k.ferieTot - model.k.F;
     const base = rolList(model, cfg), baseLate = rolLate(base, model).n, out = [];
+    const from = typeof today === "string" && today ? today : "";
     candidates(model, cfg).forEach(c => {
       const L = c.days.length;
+      if (from && c.days[0] <= from) return;
       ["FE", "ROL"].forEach(pay => {
         if (pay === "ROL" && L !== 1) return;
         if (pay === "FE" && L > left) return;
@@ -2642,13 +2864,15 @@
     });
     return kept.sort(showOrder);
   }
-  // piano consigliato = applica la card migliore finché ce ne sono (così "tutti insieme" resta coerente con la lista)
-  function suggestPlan(data, plan, cfg) {
+  // le card in ordine di mese, da gennaio a dicembre: per il primo giorno di ferie/ROL (a parità, la resa più alta prima)
+  const byMonth = cards => cards.slice().sort((x, y) => (x.days[0] < y.days[0] ? -1 : x.days[0] > y.days[0] ? 1 : y.resa - x.resa));
+  // piano consigliato = applica la card migliore finché ce ne sono (così "tutti insieme" resta coerente con la lista); today come advise
+  function suggestPlan(data, plan, cfg, today) {
     let p = clonePlan(plan);
     const picks = [];
     for (let it = 0; it < 80; it++) {
       const model = build(data, p, cfg);
-      const cards = adviceCards(advise(data, p, cfg, model));
+      const cards = adviceCards(advise(data, p, cfg, model, today));
       if (!cards.length) break;
       p = applyAction(p, cards[0], model, cfg);
       picks.push(cards[0]);
@@ -2662,8 +2886,11 @@
   function withMe(data, model, i) {
     const r = model.days[i];
     const iv = (code, k) => { const c = clean(code); if (!WORK.has(fam(c))) return null; const t = shiftTimes(c); return t ? [k * 24 + t[0], k * 24 + t[1]] : null; };
-    const mine = r && !r.closed ? iv(r.code, i) : null;
-    if (!mine) return null;
+    const full = r && !r.closed ? iv(r.code, i) : null;
+    if (!full) return null;
+    // ⏱️ ROL a ore: con te nelle ore che fai; left = le ore che lasci, stay = chi del tuo gruppo c'è in quelle ore
+    const mine = r.part ? [i * 24 + r.part[0], i * 24 + r.part[1]] : full;
+    const left = r.part ? (r.ra === "s" ? [full[0], mine[0]] : [mine[1], full[1]]) : null, stay = [];
     const groups = data.groups || [{ id: "utr", label: "UTR Manager", people: data.people }];
     const own = model.gid || "utr", list = [];
     groups.forEach(g => g.people.forEach(p => {
@@ -2673,12 +2900,13 @@
         const code = g.id === own ? model.colCode(k, p) : g.id === "utr" ? clean(data.days[k].u[p]) : clean((data.days[k].x || {})[p]);
         const b = iv(code, k);
         if (!b) continue;
+        if (left && g.id === own && Math.min(left[1], b[1]) - Math.max(left[0], b[0]) > 0) stay.push({ name: p, code });
         const ov = Math.min(mine[1], b[1]) - Math.max(mine[0], b[0]);
         if (ov > 0) list.push({ group: g.id, label: g.label, name: p, code, ov, same: k === i && fam(code) === fam(r.code),
           from: Math.max(mine[0], b[0]) - i * 24, to: Math.min(mine[1], b[1]) - i * 24 });
       }
     }));
-    return { mine: [mine[0] - i * 24, mine[1] - i * 24], list, groups };
+    return { mine: [mine[0] - i * 24, mine[1] - i * 24], list, groups, left: left ? [left[0] - i * 24, left[1] - i * 24] : null, stay };
   }
 
   // stacchi < 11 h attorno al giorno i per una sequenza di codici (un codice per giorno)
@@ -2691,10 +2919,10 @@
     return out;
   }
 
-  const api = { DEFAULT_CFG, WORK, OFF, easter, holidays, calendar, monthly, withMe, FAM_LABEL, clean, fam, hoursOf, shiftTimes, underlying, addDays, wdOf,
+  const api = { DEFAULT_CFG, WORK, OFF, easter, holidays, calendar, monthly, withMe, FAM_LABEL, clean, fam, hoursOf, shiftTimes, partH, partTimes, leaveH, ROLH_STEP, underlying, addDays, wdOf,
     parseXlsx, guessMe, clonePlan, build, score, applyAction, advise, suggestPlan, restIssues, lastWord,
-    ferieRate, exfRate, roRate, ledger, migrateCfg, migratePlan, candidates, evalMove, adviceCards, coverOf, closedByOther, teams, viewFor,
-    fileKey, fileDiff, versionId, mergeLog, LOG_MAX, LOG_DAYS };
+    ferieRate, exfRate, roRate, ledger, migrateCfg, migratePlan, candidates, evalMove, adviceCards, byMonth, coverOf, closedByOther, teams, viewFor,
+    fileKey, fileDiff, versionId, mergeLog, LOG_MAX, LOG_DAYS, cleanFare, fareAt, fareLegs, tripCosts, moveFare, FARE_MAX };
   root.TurniCore = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -2743,6 +2971,9 @@
     swaps: false, more: false, welcome: false, newTag: false, closing: false, ledgerOpen: false, stateTime: 0, cfg: C.migrateCfg({}, DEF_CFG()), plan: EMPTY_PLAN() };
   let undoStack = [], redoStack = [], M = null, B = null, xlScrolled = false;
   const memo = { adv: { sig: null, list: [] }, cards: { sig: null, list: [] }, plan: { sig: null, res: null, after: null }, file: { key: null, m: null } };
+  // 🆕 consigli nati da un cambio dei turni (trackAdvice): chi sei, turni e card dell'ultimo disegno (mossa → giorni a casa),
+  // card nuove, frase per l'avviso, quiet = ↩️ ↪️ (tornano a un piano già visto: niente da segnalare)
+  const ADV = { who: null, shifts: null, keys: null, fresh: new Set(), note: "", quiet: false };
   const TABS = ["overview", "consigli", "excel", "ferie"];
 
   // ---------- nomi che dipendono dalle regole (rientro a casa o riposi lunghi) ----------
@@ -2835,8 +3066,8 @@
     if (m1.k.F > m1.k.ferieTot) s += " · ⚠️ ferie oltre il totale";
     return s;
   }
-  function undo() { if (!undoStack.length) return; redoStack.push(snap()); restore(undoStack.pop()); save(); renderAll(); toast("↩️ Modifica annullata"); }
-  function redo() { if (!redoStack.length) return; undoStack.push(snap()); restore(redoStack.pop()); save(); renderAll(); toast("↪️ Modifica ripetuta"); }
+  function undo() { if (!undoStack.length) return; redoStack.push(snap()); restore(undoStack.pop()); save(); ADV.quiet = true; renderAll(); toast("↩️ Modifica annullata"); }
+  function redo() { if (!redoStack.length) return; undoStack.push(snap()); restore(redoStack.pop()); save(); ADV.quiet = true; renderAll(); toast("↪️ Modifica ripetuta"); }
   function dropCol(iso, name) { if (S.plan.col[iso]) { delete S.plan.col[iso][name]; if (!Object.keys(S.plan.col[iso]).length) delete S.plan.col[iso]; } }
   function clearCover(iso) { if (S.plan.cover[iso]) { dropCol(iso, S.plan.cover[iso]); delete S.plan.cover[iso]; } }
   function clearEdit(iso) {
@@ -2849,7 +3080,22 @@
   function setLeave(iso, pay) {
     const r = M.byDate[iso];
     clearEdit(iso);
+    dropPart(iso);
     S.plan.edits[iso] = pay === "ROL" ? { kind: "ROL", code: "ROL", h: C.hoursOf(r.code, S.cfg) } : { kind: "FE", code: "FE-" + C.underlying(r.code) };
+  }
+  // ⏱️ ROL a ore (plan.rolh): ore a passi di 0,5, "s" = a inizio turno; il motivo resta. Ore nuove = da approvare di nuovo
+  function setPart(iso, h, at) {
+    const old = (S.plan.rolh || {})[iso], e = { h };
+    if (at === "s") e.at = "s";
+    if (old && old.why) e.why = old.why;
+    S.plan.rolh = { ...(S.plan.rolh || {}), [iso]: e };
+    delete S.plan.appr[iso];
+  }
+  function dropPart(iso) {
+    if (!S.plan.rolh || !S.plan.rolh[iso]) return;
+    delete S.plan.rolh[iso];
+    if (!Object.keys(S.plan.rolh).length) delete S.plan.rolh;
+    if (!S.plan.edits[iso] || !/^(FE|ROL)$/.test(S.plan.edits[iso].kind)) delete S.plan.appr[iso];
   }
   function setShift(iso, code) {
     const r = M.byDate[iso];
@@ -2859,6 +3105,7 @@
 
   // avviso in basso; dopo ogni modifica con il pulsante ↩️ Annulla
   function toast(msg, undoable) {
+    if (ADV.note) { msg = msg ? `${msg} · ${ADV.note}` : ADV.note; ADV.note = ""; }
     const el = $("toast"), txt = document.createElement("span");
     txt.textContent = msg;
     el.textContent = "";
@@ -2905,12 +3152,14 @@
   function clearSel() { S.sel = null; S.selSet = []; S.more = false; S.swaps = false; S.rangeAnchor = null; S.newTag = false; S.closing = false; S.peer = null; }
   // fino a 1120 px il riquadro del giorno sale dal basso
   const narrow = () => !!(window.matchMedia && matchMedia("(max-width: 1120px)").matches);
+  // dito: il puntatore principale è il tocco (telefono, tablet senza mouse)
+  const touchUI = () => !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
   function openSheet() { if (narrow()) document.body.classList.add("sheet-open"); }
   function closeSheet() { document.body.classList.remove("sheet-open"); }
   const isWork = d => { const r = M.byDate[d]; return r && r.inYear && !r.away && C.WORK.has(r.f); };
-  const isLeave = d => { const r = M.byDate[d]; return r && r.inYear && (r.f === "F" || r.f === "R"); };
-  const isEdited = d => !!(S.plan.edits[d] || S.plan.cover[d] || S.plan.appr[d] !== undefined || S.plan.tag[d]);
-  function resetDay(iso) { clearEdit(iso); delete S.plan.tag[iso]; }
+  const isLeave = d => { const r = M.byDate[d]; return r && r.inYear && (r.f === "F" || r.f === "R" || !!r.rh); };
+  const isEdited = d => !!(S.plan.edits[d] || (S.plan.rolh && S.plan.rolh[d]) || S.plan.cover[d] || S.plan.appr[d] !== undefined || S.plan.tag[d]);
+  function resetDay(iso) { clearEdit(iso); dropPart(iso); delete S.plan.tag[iso]; }
   // ---------- viaggi e motivi ----------
   const labelOf = id => S.plan.labels.find(l => l.id === id) || null;
   const labelName = id => { const l = labelOf(id); return l ? l.name : "viaggio"; };
@@ -3001,21 +3250,22 @@
   }
 
   // ---------- consigli (calcolati solo quando cambia qualcosa) ----------
-  const sig = () => JSON.stringify([S.plan, rulesOf(S.cfg), data && data.loadedAt]);
+  // file, piano, regole e oggi: i consigli partono da domani, così a mezzanotte (app aperta) quelli di oggi se ne vanno
+  const sig = () => JSON.stringify([S.plan, rulesOf(S.cfg), data && data.loadedAt, todayIso()]);
   function advice() {
     const s = sig();
-    if (memo.adv.sig !== s) memo.adv = { sig: s, list: C.advise(data, S.plan, S.cfg, current()) };
+    if (memo.adv.sig !== s) memo.adv = { sig: s, list: C.advise(data, S.plan, S.cfg, current(), todayIso()) };
     return memo.adv.list;
   }
-  // una card per soggiorno (Anno: le prime 3, Consigli: le prime 8)
+  // una card per soggiorno, in ordine di mese da gennaio a dicembre (Anno: 3, Consigli: tutte, divise per mese)
   function cards() {
     const s = sig();
-    if (memo.cards.sig !== s) memo.cards = { sig: s, list: C.adviceCards(advice()) };
+    if (memo.cards.sig !== s) memo.cards = { sig: s, list: C.byMonth(C.adviceCards(advice())) };
     return memo.cards.list;
   }
   function suggested() {
     const s = sig();
-    if (memo.plan.sig !== s) memo.plan = { sig: s, res: C.suggestPlan(data, S.plan, S.cfg), after: null };
+    if (memo.plan.sig !== s) memo.plan = { sig: s, res: C.suggestPlan(data, S.plan, S.cfg, todayIso()), after: null };
     return memo.plan.res;
   }
   // il modello con il piano consigliato applicato (per le barre di "Tutti insieme")
@@ -3074,25 +3324,56 @@
     const wd = list.map(d => `<span class="adv-wd">${d ? WD1[C.wdOf(d)] : ""}</span>`).join("");
     return `<div class="adv-strip full" aria-hidden="true" style="--n:${list.length}">${wd}${sq}<span class="adv-brk">${a.stay.days} giorni</span></div>`;
   }
-  // compact: Anno (≤ 12 parole) · full: Consigli, con il guadagno, i giorni della settimana e "Vedi"
-  function adviceCardHTML(a, compact) {
-    const key = keyOf(a), names = usesOf(a), rol = a.pay === "ROL";
+  // compact: Anno (≤ 12 parole) · full: Consigli, con il guadagno, i giorni della settimana e "Vedi".
+  // first: la card che il telefono mostra (l'unica sopra il calendario) · 🆕 Nuovo sulle card nate da un cambio dei turni
+  function adviceCardHTML(a, compact, first) {
+    const key = keyOf(a), names = usesOf(a), rol = a.pay === "ROL", nu = isFresh(a);
     const lead = rol ? "1 ROL" : `${a.L} ferie`;
     let head, cap, gain = "";
     if (compact) {
       head = `${lead} → ${a.stay.days} giorni`;
       cap = rangeTxt(a.days) + (names.length ? ` · ${names[0]}` : "");
-      if (wordCount(`${head} ${cap}`) + 1 > 12) cap = rangeTxt(a.days);
+      if (wordCount(`${head} ${cap}`) + 1 + (nu ? 1 : 0) > 12) cap = rangeTxt(a.days);
     } else {
       head = `${lead} → ${a.stay.days} ${LBL.days()}`;
-      gain = `+${a.gain} ${LBL.days()}` + (a.trips > 0 ? ` · +1 ${LBL.one()}` : "");
+      const fe = C.moveFare(M, S.cfg, a);
+      gain = `+${a.gain} ${LBL.days()}` + (a.trips > 0 ? ` · +1 ${LBL.one()}` : "") + (fe ? ` · ${eurSgn(fe)}` : "");
       cap = (rol ? `ROL ${rangeTxt(a.days)} (${num(a.hours)} h)` : `Ferie ${rangeTxt(a.days)}`) + (names.length ? ` · sfrutti ${andList(names)}` : "");
     }
-    return `<article class="adv-card${compact ? "" : " full"}" data-key="${esc(key)}" data-leave="${a.L}" data-stay="${a.stay.days}" data-gain="${a.gain}" data-resa="${a.resa.toFixed(2)}"`
-      + ` data-stay-from="${a.stay.start}" data-stay-to="${a.stay.end}" data-uses="${esc(names.join(", "))}" aria-label="${esc(`${head} · ${cap}`)}">`
-      + `<div class="adv-head">${esc(head)}</div>${gain ? `<div class="adv-gain">${esc(gain)}</div>` : ""}${stripHTML(a, compact ? "compact" : "full")}`
+    return `<article class="adv-card${compact ? "" : " full"}${first ? " lead" : ""}${nu ? " fresh" : ""}" data-key="${esc(key)}" data-leave="${a.L}" data-stay="${a.stay.days}" data-gain="${a.gain}" data-resa="${a.resa.toFixed(2)}"`
+      + ` data-stay-from="${a.stay.start}" data-stay-to="${a.stay.end}" data-uses="${esc(names.join(", "))}" aria-label="${esc(`${nu ? "Nuovo · " : ""}${head} · ${cap}`)}">`
+      + `<div class="adv-head">${nu ? '<span class="adv-new">🆕 Nuovo</span> ' : ""}${esc(head)}</div>${gain ? `<div class="adv-gain">${esc(gain)}</div>` : ""}${stripHTML(a, compact ? "compact" : "full")}`
       + `<div class="adv-foot"><div class="adv-cap">${esc(cap)}</div><div class="adv-btns"><button type="button" class="btn btn-primary" data-apply="${esc(key)}">Applica</button>`
       + `${compact ? "" : `<button type="button" class="btn" data-see="${esc(key)}">Vedi</button>`}</div></div></article>`;
+  }
+  // 🆕 consigli nuovi. Ogni disegno confronta le card con quelle di prima; se nel frattempo sono cambiati i turni (un file nuovo
+  // dalla cartella, a mano o dal cloud, uno scambio, un turno cambiato, una chiusura) quelle che prima non c'erano hanno «🆕 Nuovo»
+  // e l'avviso in basso le dice. Nuova = una mossa che prima non c'era, o la stessa che ora dà più giorni a casa (una che ne dà meno
+  // no). Ferie, ROL, viaggi, regole, ↩️ e ↪️ cambiano i consigli senza segnalarli; un'altra persona o un altro anno ripartono da zero.
+  // Il segno resta finché l'app resta aperta (sparisce da sé quando il consiglio non c'è più, per esempio applicato).
+  const cardId = a => `${keyOf(a)}|${a.stay.start}|${a.stay.end}`;
+  const isFresh = a => ADV.fresh.has(cardId(a));
+  function shiftSig() {
+    const e = S.plan.edits, own = Object.keys(e).filter(d => !/^(FE|ROL)$/.test(e[d].kind)).sort().map(d => [d, e[d]]);
+    return JSON.stringify([data.loadedAt, own, S.plan.col, S.plan.cover, S.cfg.closed || {}, S.cfg.extraClosed || []]);
+  }
+  function trackAdvice() {
+    let list;
+    try { list = cards(); } catch (e) { return; }   // consigli rotti: lo dicono le schede
+    const who = JSON.stringify([S.cfg.me, data.year, M.gid]), shifts = shiftSig();
+    if (ADV.who !== who) ADV.fresh.clear();
+    else if (ADV.keys && shifts !== ADV.shifts && !ADV.quiet) {
+      const born = list.filter(a => !(ADV.keys.get(keyOf(a)) >= a.stay.days));
+      born.forEach(a => ADV.fresh.add(cardId(a)));
+      if (born.length) {
+        const a = born[0];
+        ADV.note = born.length === 1 ? `💡 Nuovo consiglio: ${a.pay === "ROL" ? "1 ROL" : `${a.L} ferie`} → ${a.stay.days} giorni, ${rangeTxt(a.days)}`
+          : `💡 ${born.length} nuovi consigli: ${born.slice(0, 3).map(x => rangeTxt(x.days)).join(", ")}${born.length > 3 ? "…" : ""}`;
+        // l'avviso di chi ha cambiato i turni (file letto, scambio…) arriva subito dopo il disegno e se lo porta dietro; se no va da solo
+        setTimeout(() => { if (ADV.note) toast(""); }, 0);
+      }
+    }
+    Object.assign(ADV, { who, shifts, keys: new Map(list.map(a => [keyOf(a), a.stay.days])), quiet: false });
   }
   function applyAdvice(key) {
     const [pay, days] = key.split("|");
@@ -3136,6 +3417,13 @@
   function renderAll() {
     const theme = S.theme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
+    // barra di stato (Android, Safari) del colore della barra in alto, chiara o scura come il tema
+    const meta = document.querySelector('meta[name="theme-color"]'), bar = document.querySelector(".topbar");
+    if (meta && bar) { const rgb = (getComputedStyle(bar).backgroundColor.match(/\d+/g) || []).slice(0, 3); if (rgb.length === 3) meta.setAttribute("content", "#" + rgb.map(v => (+v).toString(16).padStart(2, "0")).join("")); }
+    // dito o mouse: le frasi d'aiuto dicono «tocca» o «clicca»
+    $("excelSub").textContent = `${touchUI() ? "Tocca" : "Clicca"} una tua casella per cambiarla, quella di un collega per provare uno scambio.`;
+    $("dropMain").textContent = touchUI() ? "Tocca qui e scegli il file .xlsx" : "Trascina qui il file .xlsx";
+    $("dropOr").hidden = touchUI();
     document.body.classList.toggle("shift-colors", S.colors);
     $("btnTheme").setAttribute("aria-checked", String(theme === "dark"));
     document.querySelectorAll("[data-pref]").forEach(b => b.setAttribute("aria-checked", String(!!S[b.dataset.pref])));
@@ -3159,6 +3447,7 @@
     const today = todayIso();
     M = C.build(data, S.plan, S.cfg, false, today); M.sig = sig(); M.today = today;
     B = fileModel();
+    trackAdvice();
     // nessun giorno scelto finché non lo clicchi (#sel= e #sels= lo scelgono per le prove)
     if (S.sel && !inYear(S.sel)) S.sel = null;
     S.selSet = selList();
@@ -3198,19 +3487,28 @@
     $("whoGrid").innerHTML = C.teams(data).map(g => `<div class="who-group" role="group" aria-labelledby="whoG-${g.id}"><div class="who-title" id="whoG-${g.id}">${G_ICON[g.id] || "👤"} ${esc(g.label)}</div>`
       + `<div class="who-btns">${g.people.map(p => `<button class="btn" data-who="${esc(p)}">👤 ${esc(p)}</button>`).join("")}</div></div>`).join("");
   }
+  // 💶 stima dei rientri con le regole salvate: null senza prezzo o senza rientro a casa (e allora niente costo da nessuna parte)
+  const eurTot = v => `${Math.round(v).toLocaleString("it-IT")} €`;   // stime: all'euro
+  const eurSgn = v => `${v < 0 ? "−" : "+"}${eurTot(Math.abs(v))}`;
+  const costsOf = m => C.tripCosts(m || M, S.cfg, todayIso());
   function catText(r) {
     if (r.away) return `✈️ In ${esc(labelName(r.tag))}`;
     if (r.trip) { const t = M.trips[r.trip - 1]; return `${home() ? `🏠 A ${esc(home())}: rientro` : "😴 Riposo lungo"} di ${t.days} giorni, ${fmt(t.start)} → ${fmt(t.end)}`; }
     return { "ferie-ct": `🏖️ ${cap(LBL.feOther())}`, rol: "⏱️ ROL", catania: `⬜ ${cap(LBL.restShort())}`, chiuso: "🔒 Chiuso per festività", swap: "🔁 Turno cambiato", lavoro: r.f === "N" ? "🌙 Notte" : "💼 Lavoro" }[r.cat] || "";
   }
-  const leaveState = r => (r.f === "F" || r.f === "R" ? (r.ok ? "✅ approvata" : "⏳ da approvare") : "");
+  const leaveState = r => (r.f === "F" || r.f === "R" || r.rh ? (r.ok ? "✅ approvata" : "⏳ da approvare") : "");
+  // ⏱️ ROL a ore: "esci alle 19:30" / "entri alle 08", e la riga breve "ROL 3 h, esci alle 19:30"
+  const partTxt = r => (!r.part ? "" : r.ra === "s" ? `entri alle ${hhmm(r.part[0])}` : `esci alle ${hhmm(r.part[1])}`);
+  const partLine = r => `ROL ${num(r.rh)} h${r.part ? ", " + partTxt(r) : ""}`;
 
   function cellClasses(r, sel, kind) {
     const work = C.WORK.has(r.f);
     return [kind || "day-cell", "cell", "cat-" + r.cat, r.away ? "tc" + r.tc : "", work ? "sh-" + r.f : "", r.inYear && r.trip ? "home" : "", sel.has(r.d) ? "selected" : "",
-      r.src === "edit" || r.src === "swap" ? "edited" : "", (r.f === "F" || r.f === "R") && !r.ok ? "pending" : "", r.uncovered ? "uncovered" : "",
-      r.closed ? "closed" : ""].filter(Boolean).join(" ");
+      r.src === "edit" || r.src === "swap" ? "edited" : "", (r.f === "F" || r.f === "R" || r.rh) && !r.ok ? "pending" : "", r.uncovered ? "uncovered" : "",
+      r.closed ? "closed" : "", r.rh ? "rolh" : ""].filter(Boolean).join(" ");
   }
+  // ⏱️ la parte del turno lasciata con le ROL: barretta in basso, lunga come le ore (a destra = esci prima, a sinistra = entri dopo)
+  const rolhBar = r => (r.rh ? `<span class="rolh-bar${r.ra === "s" ? " s" : ""}" style="width:calc((100% - 6px) * ${round2(r.rh / (C.hoursOf(r.code, S.cfg) || S.cfg.shiftHours))})"></span>` : "");
   const bar = (id, used, tot) => { $(id).style.width = Math.max(0, Math.min(100, Math.round(100 * used / Math.max(1, tot)))) + "%"; };
   function renderKpis() {
     const k = M.k;
@@ -3228,9 +3526,12 @@
     $("kpiRolTile").title = `${num(k.rolH)} h usate su ${num(lg.rolTot)} h · da usare ROL ${n2(lg.roEnd)} h, ex festività ${n2(lg.exfEnd)} h · si perdono il 31/12`;
     bar("barRol", k.rolH, lg.rolTot);
     $("kpiAwayTile").hidden = !k.away;
+    $("kpiAwayTile").parentNode.classList.toggle("five", !!k.away);
     $("kpiAway").textContent = k.away;
     $("kpiAwayLbl").textContent = awayLabel();
-    $("kpiLine").textContent = `${k.N} notti · ${k.weFree} weekend liberi`;
+    const cs = costsOf();
+    $("kpiLine").textContent = `${k.N} notti · ${k.weFree} weekend liberi` + (cs ? ` · 💶 ≈ ${eurTot(cs.tot)}` : "");
+    $("kpiLine").title = cs ? `Rientri ${M.year}: ≈ ${eurTot(cs.tot)}` + (cs.spent > 0 ? ` · già spesi ${eurTot(cs.spent)}, da spendere ${eurTot(cs.todo)}` : "") : "";
     renderWarn();
   }
   // avvisi solo quando servono: sono pulsanti che portano dove si sistemano (poi quelli della 📂 cartella condivisa)
@@ -3264,7 +3565,8 @@
     if (has(r => r.cat === "catania")) out.push(it("catania", "cat-catania", "riposo"));
     M.travels.filter(t => t.away && t.days.length).forEach(t => out.push(it("trip:" + t.id, `cat-giappone tc${t.idx % 4}`, t.name)));
     if (has(r => r.fake)) out.push(it("fake", "lg-fake", "notte la sera"));
-    if (has(r => (r.f === "F" || r.f === "R") && !r.ok)) out.push(it("pending", "lg-pending", "da approvare"));
+    if (has(r => r.rh)) out.push(it("rolh", "lg-rolh", "ROL a ore"));
+    if (has(r => (r.f === "F" || r.f === "R" || r.rh) && !r.ok)) out.push(it("pending", "lg-pending", "da approvare"));
     if (has(r => r.uncovered)) out.push(it("uncovered", "lg-unc", "scoperto"));
     if (has(r => r.src === "edit" || r.src === "swap")) out.push(it("edited", "lg-ed", "modificato"));
     $("legendBar").innerHTML = out.join("");
@@ -3274,14 +3576,14 @@
     const code = r.code !== r.base ? `${short(r.base)} → ${short(r.code)}` : short(r.code);
     const note = r.closed || r.hol || (r.note || "").trim() || (r.tag ? labelName(r.tag) : "");
     const state = [leaveState(r), r.uncovered ? "⚠️ scoperto" : "", r.closed ? "🔒 chiuso" : ""].filter(Boolean).join(", ");
-    return [fmt(r.d), code, note, state].filter(Boolean).join(" · ");
+    return [fmt(r.d), code, r.rh ? "⏱️ " + partLine(r) : "", note || r.rw, state].filter(Boolean).join(" · ");
   }
 
   function renderOverview() {
     renderKpis();
     renderFileNews();
     renderLegend();
-    const sel = new Set(S.selSet), fk = focusKey();
+    const sel = new Set(S.selSet), fk = focusKey(), cs = costsOf();
     // tastiera: un solo giorno nel giro del Tab (quello scelto, se no il 1° gennaio), le frecce spostano tra i giorni
     const tabDay = S.sel && inYear(S.sel) ? S.sel : `${M.year}-01-01`;
     let html = "";
@@ -3292,10 +3594,10 @@
       let cells = '<div class="day-cell empty"></div>'.repeat(days[0].wd);
       days.forEach(r => {
         const mini = S.codes && r.f !== "X" && r.f !== "H" ? `<span class="day-shift-mini">${esc(short(r.code))}</span>` : "";
-        cells += `<div class="${cellClasses(r, sel)}" data-date="${r.d}" role="button" tabindex="${r.d === tabDay ? 0 : -1}"${sel.has(r.d) ? ' aria-pressed="true"' : ""} title="${esc(cellTip(r))}">${r.hol || r.note ? '<span class="holiday-dot"></span>' : ""}${r.closed ? '<span class="lock">🔒</span>' : ""}<span>${r.day}</span>${mini}`
-          + `${r.f === "N" && !S.codes ? '<span class="moon">☾</span>' : ""}${r.fake ? '<span class="fake-bar"></span>' : ""}</div>`;
+        cells += `<div class="${cellClasses(r, sel)}" data-date="${r.d}" role="button" tabindex="${r.d === tabDay ? 0 : -1}"${sel.has(r.d) ? ' aria-pressed="true"' : ""} title="${esc(cellTip(r))}">${r.hol || r.note ? '<span class="holiday-dot"></span>' : ""}${r.closed ? '<span class="lock">🔒</span>' : ""}<span class="dn">${r.day}</span>${mini}`
+          + `${r.f === "N" && !S.codes ? '<span class="moon">☾</span>' : ""}${r.fake ? '<span class="fake-bar"></span>' : ""}${rolhBar(r)}</div>`;
       });
-      html += `<div class="month-card" data-m="${m}"><div class="month-title zoomable" data-zoom="${m}" role="button" tabindex="0" aria-label="Ingrandisci ${MESI[m - 1]}" title="${pal ? `${pal} ${esc(LBL.days())} · clicca per ingrandire` : `Clicca per ingrandire ${MESI[m - 1]}`}">${MES[m - 1]} ${pal ? `<span class="month-meta">${home() ? "🏠" : "😴"} ${pal}</span>` : ""}</div>`
+      html += `<div class="month-card" data-m="${m}"><div class="month-title zoomable" data-zoom="${m}" role="button" tabindex="0" aria-label="Ingrandisci ${MESI[m - 1]}" title="${pal ? `${pal} ${esc(LBL.days())}${cs && cs.months[m - 1] ? ` · 💶 ≈ ${eurTot(cs.months[m - 1])}` : ""} · clicca per ingrandire` : `Clicca per ingrandire ${MESI[m - 1]}`}">${MES[m - 1]} ${pal ? `<span class="month-meta">${home() ? "🏠" : "😴"} ${pal}</span>` : ""}</div>`
         + `<div class="dow-row">${DOW.map(w => `<div class="dow-cell">${w}</div>`).join("")}</div><div class="days-grid">${cells}</div></div>`;
     }
     $("monthsGrid").innerHTML = html;
@@ -3307,16 +3609,54 @@
     panelAria($("inspector"), "inspDate");
     renderAdviceMini();
     refocus(fk);
+    fitCells();
   }
+
+  // caselle piccole (telefono, testo di sistema grande, mesi stretti): il codice, ☾, 🔒 o il punto della festa che non sta
+  // intero nella casella o copre il numero non si mostra; il turno resta nel colore, nel giorno aperto e nel mese ingrandito.
+  // Prima i codici, poi i simboli (senza il codice il numero torna al centro).
+  function fitCells() {
+    const g = $("monthsGrid");
+    if (!g || !g.getClientRects().length) return;
+    const pass = sel => {
+      const els = [...g.querySelectorAll(sel)];
+      els.forEach(e => e.classList.remove("fit-off"));
+      const off = els.filter(e => {
+        const c = e.parentNode, n = c.querySelector(".dn");
+        if (!n) return false;
+        const cr = c.getBoundingClientRect(), r = e.getBoundingClientRect(), nr = n.getBoundingClientRect();
+        const l = cr.left + c.clientLeft, t = cr.top + c.clientTop, rr = l + c.clientWidth, b = t + c.clientHeight;
+        const inside = r.left >= l - 0.5 && r.right <= rr + 0.5 && r.top >= t - 0.5 && r.bottom <= b + 0.5;
+        const hit = Math.min(r.right, nr.right) - Math.max(r.left, nr.left) > 0.5 && Math.min(r.bottom, nr.bottom) - Math.max(r.top, nr.top) > 0.5;
+        return !inside || hit || e.scrollWidth > e.clientWidth + 1;
+      });
+      off.forEach(e => e.classList.add("fit-off"));
+    };
+    pass(".day-shift-mini");
+    pass(".moon, .lock, .holiday-dot");
+  }
+  let fitQueued = false;
+  const fitSoon = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitCells(); fitZoom(); }); };
+  if (window.ResizeObserver) new ResizeObserver(fitSoon).observe($("monthsGrid"));
+  window.addEventListener("resize", fitSoon);
 
   // ---------- zoom su un mese (si apre dal mese cliccato e ci torna) ----------
   const TIME_TXT = { A: "06–14", C: "09–17", P: "14:30–22:30" };
   let zoomSlide = null, zoomBusy = false;
   const reduceMotion = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const hasMonth = m => !!M && M.days.some(r => r.inYear && r.m === m);
+  // nel mese ingrandito su caselle strette le parole lunghe diventano la sigla (fitZoom)
+  const MZ_SHORT = { Chiuso: "CH", Ferie: "FE", Riposo: "Rip.", Libero: "Lib." };
+  function fitZoom() {
+    const z = $("monthZoom");
+    if (!z || z.hidden) return;
+    const els = [...z.querySelectorAll(".mz-code[data-s]")];
+    els.forEach(e => { e.textContent = e.dataset.l; });
+    els.filter(e => e.scrollWidth > e.clientWidth + 1).forEach(e => { e.textContent = e.dataset.s; });
+  }
   function zoomCell(r, sel) {
     const omNight = r.f === "N" && opOn({ ...r, bf: "N" }).length > 0;
-    const icons = [r.closed ? "🔒" : "", r.away ? "✈️" : "", r.src === "edit" || r.src === "swap" ? "✏️" : "", r.uncovered ? "⚠️" : "",
+    const icons = [r.closed ? "🔒" : "", r.away ? "✈️" : "", r.src === "edit" || r.src === "swap" ? "✏️" : "", r.rh ? "⏱️" : "", r.uncovered ? "⚠️" : "",
       omNight ? '<span title="Operation Manager in notte">👔</span>' : ""].filter(Boolean).join("");
     let code, time = "";
     if (r.closed) code = "Chiuso";
@@ -3324,26 +3664,28 @@
     else if (r.f === "R") code = "ROL";
     else if (r.f === "X") code = r.away ? "Libero" : "Riposo";
     else { code = short(r.code); time = r.f === "N" ? `dalle 23 di ${G3[C.wdOf(C.addDays(r.d, -1))]}` : TIME_TXT[r.f] || ""; }
+    if (r.part) time = r.f === "N" && r.part[0] < 0 ? `fino alle ${hhmm(r.part[1])}` : `${hhmm(r.part[0])}–${hhmm(r.part[1])}`;
     let note = r.hol || (r.away ? labelName(r.tag) : r.trip ? (home() || "riposo lungo") : r.tag ? labelName(r.tag) : "") || (r.note || "").trim();
-    if ((r.f === "F" || r.f === "R") && !r.ok) note = (note ? note + " · " : "") + "da approvare";
+    if (r.rh) note = `ROL ${num(r.rh)} h` + (note ? " · " + note : "");
+    if ((r.f === "F" || r.f === "R" || r.rh) && !r.ok) note = (note ? note + " · " : "") + "da approvare";
     if (r.fake && !note) note = "stasera notte";
     if (r.uncovered) note = "non coperto";
-    const tip = [cap(fmtLong(r.d)), `Excel: ${r.base}`, r.code !== r.base ? `ora: ${r.code}` : "", leaveState(r)].filter(Boolean).join(" · ");
+    const tip = [cap(fmtLong(r.d)), `Excel: ${r.base}`, r.code !== r.base ? `ora: ${r.code}` : "", r.rh ? "⏱️ " + partLine(r) : "", r.rw, leaveState(r)].filter(Boolean).join(" · ");
     return `<div class="${cellClasses(r, sel, "mz-cell")}" data-date="${r.d}" role="button" tabindex="0"${sel.has(r.d) ? ' aria-pressed="true"' : ""} title="${esc(tip)}">`
       + `<div class="mz-top"><span class="mz-num">${r.day}</span><span class="mz-icons">${icons}</span></div>`
-      + `<div class="mz-mid"><div class="mz-code">${esc(code)}</div>${time ? `<div class="mz-time">${time}</div>` : ""}</div><div class="mz-note">${esc(note)}</div>`
-      + `${r.fake ? '<span class="fake-bar"></span>' : ""}</div>`;
+      + `<div class="mz-mid"><div class="mz-code"${MZ_SHORT[code] ? ` data-l="${esc(code)}" data-s="${MZ_SHORT[code]}"` : ""}>${esc(code)}</div>${time ? `<div class="mz-time">${time}</div>` : ""}</div><div class="mz-note">${esc(note)}</div>`
+      + `${r.fake ? '<span class="fake-bar"></span>' : ""}${rolhBar(r)}</div>`;
   }
   function zoomHTML(m, slide) {
     const days = M.days.filter(r => r.inYear && r.m === m), sel = new Set(S.selSet);
     const lead = days[0].wd, tail = (7 - ((lead + days.length) % 7)) % 7;
     const cells = '<div class="mz-cell empty"></div>'.repeat(lead) + days.map(r => zoomCell(r, sel)).join("") + '<div class="mz-cell empty"></div>'.repeat(tail);
-    const n = f => days.filter(r => r.f === f).length, pal = days.filter(r => r.trip).length;
+    const n = f => days.filter(r => r.f === f).length, pal = days.filter(r => r.trip).length, cs = costsOf();
     const we = days.filter(r => r.wd === 5 && C.OFF.has(r.f) && M.days[r.i + 1] && C.OFF.has(M.days[r.i + 1].f) && !(M.days[r.i + 2] && M.days[r.i + 2].f === "N")).length;
     const chips = [chip(`🌙 ${n("N")} notti`, ""), chip(`${n("A")} AM`, ""), chip(`${n("P")} PM`, ""), n("C") ? chip(`${n("C")} CS`, "") : "",
       chip(`${pal} ${esc(LBL.days())}`, "good"), chip(`${we} weekend liberi`, "good"), n("F") ? chip(`${n("F")} ferie`, "cost") : "", n("R") ? chip(`${n("R")} ROL`, "rol") : "",
       n("H") ? chip(`🔒 ${n("H")} chiusi`, "") : ""].join("");
-    return `<div class="mz-inner"><div class="mz-head"><div class="mz-title">${cap(MESI[m - 1])} ${M.year}</div>`
+    return `<div class="mz-inner"><div class="mz-head"><div class="mz-title">${cap(MESI[m - 1])} ${M.year}${cs && cs.months[m - 1] ? `<small>💶 ≈ ${eurTot(cs.months[m - 1])}</small>` : ""}</div>`
       + `<div class="mz-nav"><button class="btn" data-znav="-1" ${hasMonth(m - 1) ? "" : "disabled"} aria-label="Mese prima" title="Mese prima (←)">‹</button>`
       + `<button class="btn" data-znav="1" ${hasMonth(m + 1) ? "" : "disabled"} aria-label="Mese dopo" title="Mese dopo (→)">›</button>`
       + `<button class="btn" data-zclose="1" aria-label="Torna all'anno" title="Torna all'anno (Esc)">✕</button></div></div>`
@@ -3359,6 +3701,7 @@
     z.innerHTML = zoomHTML(S.zoom, zoomSlide);
     zoomSlide = null;
     z.hidden = false;
+    fitZoom();
     wrap.classList.add("zoomed");
     $("monthsGrid").setAttribute("inert", "");
   }
@@ -3426,7 +3769,11 @@
         + `<span class="wm-list">${l.length ? l.map(person).join(" · ") : '<span class="wm-none">nessuno</span>'}</span></div>`;
     }).join("");
     const edgeTxt = edge.length ? `<div class="wm-edge">Al cambio turno: ${edge.map(x => `${esc(nick(x.name))} (${esc(short(x.code))})`).join(", ")}</div>` : "";
-    return `<div class="with-me"><div class="wm-title">👥 Con te ${hhmm(w.mine[0])}–${hhmm(w.mine[1])}</div>${rows}${edgeTxt}</div>`;
+    // ⏱️ ROL a ore: chi del tuo gruppo c'è nelle ore che lasci (solo da sapere: il turno resta tuo, nessun avviso di turno scoperto)
+    const seen = new Set(), stay = (w.stay || []).filter(x => !seen.has(x.name) && seen.add(x.name));
+    const leftTxt = w.left ? `<div class="wm-left">⏱️ Nelle ore che lasci, ${hhmm(w.left[0])}–${hhmm(w.left[1])}: ${stay.length ? stay.map(x => `<b title="${esc(x.name)}">${esc(nick(x.name))}</b> (${esc(short(x.code))})`).join(", ")
+      : `⚠️ nessun altro ${esc(M.gid === "l3" ? "L3" : "UTR")}`}</div>` : "";
+    return `<div class="with-me"><div class="wm-title">👥 Con te ${hhmm(w.mine[0])}–${hhmm(w.mine[1])}</div>${rows}${edgeTxt}${leftTxt}</div>`;
   }
   // l'Operation Manager quel giorno (per le notti: solo per sapere se c'è, non copre il turno)
   function opOn(r) {
@@ -3478,18 +3825,24 @@
   // ✕: sul desktop toglie la selezione e torna il segnaposto; nel foglio chiude il foglio e la selezione resta
   const closeBtns = () => '<button type="button" class="btn panel-x x-desel" data-act="DESEL" aria-label="Chiudi" title="Chiudi (Esc)">✕</button>'
     + '<button type="button" class="btn panel-x x-sheet" data-act="SHEETCLOSE" aria-label="Chiudi">✕</button>';
-  const PLACEHOLDER = '<div class="insp-empty">👆 Clicca un giorno · Maiusc+clic per più giorni</div>';
-  const rangeBar = () => '<div class="range-bar"><span>↔️ Tocca l\'ultimo giorno</span><button type="button" class="btn" data-act="RANGECANCEL">Annulla</button></div>';
+  const placeholder = () => `<div class="insp-empty">${touchUI() ? "👆 Tocca un giorno · ↔️ Più giorni per un intervallo" : "👆 Clicca un giorno · Maiusc+clic per più giorni"}</div>`;
+  const rangeBar = () => `<div class="range-bar"><span>↔️ ${touchUI() ? "Tocca" : "Clicca"} l'ultimo giorno</span><button type="button" class="btn" data-act="RANGECANCEL">Annulla</button></div>`;
   const moreBtn = () => `<button type="button" class="action-btn more${S.more ? " btn-pill-active" : ""}" data-act="MORE" aria-label="Altro" aria-expanded="${S.more}">⋯</button>`;
   const actBtn = (act, label, cls, off) => `<button type="button" class="action-btn${cls ? " " + cls : ""}" data-act="${act}"${off ? " disabled" : ""}>${label}</button>`;
   // le righe di stato, ognuna solo quando vale
   function dayLines(r) {
     const l = [];
     if (r.away) l.push(`✈️ In ${esc(labelName(r.tag))}`);
-    else if (r.trip) { const t = M.trips[r.trip - 1]; l.push(`${home() ? `🏠 A ${esc(home())}: rientro` : "😴 Riposo lungo"} di ${t.days} giorni, ${fmt(t.start)} → ${fmt(t.end)}`); }
+    else if (r.trip) {
+      const t = M.trips[r.trip - 1], cs = costsOf(), c = cs && cs.trips[r.trip - 1];
+      l.push(`${home() ? `🏠 A ${esc(home())}: rientro` : "😴 Riposo lungo"} di ${t.days} giorni, ${fmt(t.start)} → ${fmt(t.end)}`);
+      if (c) l.push(`💶 ≈ ${eurTot(c.eur)} · andata ${fmt(c.out)} ${eurTot(c.outEur)}, ritorno ${fmt(c.back)} ${eurTot(c.backEur)}`);
+    }
     if (r.closed) l.push(`🔒 Chiuso: ${esc(r.closed)} · libero senza ferie${C.WORK.has(r.bf) ? ` · nel file: ${esc(r.base)}` : ""}`);
+    else if (r.f === "N" && r.part) l.push(r.part[0] < 0 ? `🌙 Notte · da ${fmt(C.addDays(r.d, -1))} alle ${hhmm(r.part[0])} a ${fmt(r.d)} alle ${hhmm(r.part[1])}` : `🌙 Notte · ${fmt(r.d)} ${hhmm(r.part[0])}–${hhmm(r.part[1])}`);
     else if (r.f === "N") l.push(`🌙 Notte · da ${fmt(C.addDays(r.d, -1))} alle 23 a ${fmt(r.d)} alle 7`);
-    else if (C.WORK.has(r.f)) l.push(`💼 ${esc(short(r.code))}${TIME_TXT[r.f] ? ` · ${TIME_TXT[r.f]}` : ""}`);
+    else if (C.WORK.has(r.f)) l.push(`💼 ${esc(short(r.code))}${r.part ? ` · ${hhmm(r.part[0])}–${hhmm(r.part[1])}` : TIME_TXT[r.f] ? ` · ${TIME_TXT[r.f]}` : ""}`);
+    if (r.rh) l.push(`⏱️ ${esc(partLine(r))}${r.rw ? ` · ${esc(r.rw)}` : ""} · ${r.ok ? "✅ approvata" : "⏳ da approvare"}`);
     else if (!r.trip && !r.away && r.f === "X") l.push(`⬜ ${esc(cap(LBL.restShort()))}`);
     else if (!r.trip && !r.away && r.f === "F") l.push(`🏖️ ${esc(cap(LBL.feOther()))}`);
     if (!r.closed && r.code !== r.base) l.push(`🔁 Nel file: ${esc(r.base)}`);
@@ -3536,12 +3889,14 @@
     if (own) row = actBtn("UNCLOSE", "🔓 Riapri");
     else if (r.closed) row = hol && hol.closed ? actBtn("HOLTOGGLE", "🏢 Si lavora") : "";
     else {
-      if (work) row = actBtn("FE", "🏖️ Ferie") + actBtn("ROL", `⏱️ ROL ${num(C.hoursOf(r.code, S.cfg) || S.cfg.shiftHours)} h`);
+      if (work) row = actBtn("FE", "🏖️ Ferie") + actBtn("ROL", `⏱️ ROL ${num(C.hoursOf(r.code, S.cfg) || S.cfg.shiftHours)} h`)
+        + (r.rh ? actBtn("APPR", r.ok ? "✅ Approvata" : "⏳ Da approvare", r.ok ? "ok" : "wait") : "");
       else if (leave) row = actBtn("APPR", r.ok ? "✅ Approvata" : "⏳ Da approvare", r.ok ? "ok" : "wait") + (r.src === "edit" ? actBtn("RESET", "↩️ Togli") : "");
       if (hol && !hol.closed) row += actBtn("HOLTOGGLE", "🔒 Chiuso");
-      else if (work || rest) row += actBtn("CLOSE", "🔒 Chiuso…");
+      else if ((work && !r.rh) || rest) row += actBtn("CLOSE", "🔒 Chiuso…");
     }
-    let box = S.closing ? closeForm() : "";
+    let box = work && !own && !r.closed ? rolhRow(r) : "";
+    if (S.closing) box += closeForm();
     if (S.more) {
       const items = [];
       if (!r.away && !r.closed) items.push(`<select class="inline-select" data-act="SHIFT" aria-label="Cambia turno">${SHIFT_OPTS()}</select>`);
@@ -3553,12 +3908,25 @@
     } else if (S.newTag) box += `<div class="more-box">${newTagForm()}</div>`;
     return `<div class="action-row">${row}${moreBtn()}</div>${box}`;
   }
+  // ⏱️ ROL a ore nel riquadro del giorno: una tendina (esci prima / entri dopo, a passi di mezz'ora; tutto il turno = ROL) e,
+  // con le ore scelte, il motivo (facoltativo)
+  function rolhRow(r) {
+    const full = C.hoursOf(r.code, S.cfg) || S.cfg.shiftHours, t = C.shiftTimes(r.code), cur = r.rh ? `${r.ra}:${r.rh}` : "";
+    const opt = (v, txt) => `<option value="${v}"${v === cur ? " selected" : ""}>${txt}</option>`, hs = [];
+    for (let h = C.ROLH_STEP; h < full - 1e-9; h += C.ROLH_STEP) hs.push(h);
+    const grp = (at, lbl, f) => `<optgroup label="${lbl}">${hs.map(h => opt(`${at}:${h}`, `${num(h)} h${t ? " · " + f(h) : ""}`)).join("")}</optgroup>`;
+    const sel = `<select class="inline-select" data-act="ROLH" aria-label="Ore di ROL in questo turno">${r.rh ? "" : opt("", "⏱️ Ore di ROL… (esci prima)")}`
+      + grp("e", "Esci prima", h => `esci alle ${hhmm(t[1] - h)}`) + grp("s", "Entri dopo", h => `entri alle ${hhmm(t[0] + h)}`)
+      + opt("full", `${num(full)} h · tutto il turno (ROL)`) + (r.rh ? opt("-", "✖ Togli le ore di ROL") : "") + "</select>";
+    const why = r.rh ? `<input class="form-input" data-rolwhy="${r.d}" value="${esc(r.rw)}" placeholder="Motivo (facoltativo)" maxlength="40" autocomplete="off" aria-label="Motivo delle ore di ROL">` : "";
+    return `<div class="rolh-row">${sel}${why}</div>`;
+  }
   function inspectorHTML(xl) {
     if (S.rangeAnchor) return rangeBar();
     const list = S.selSet.filter(inYear).sort();
     if (list.length > 1) return multiHTML(list);
     const r = list.length ? M.byDate[list[0]] : null;
-    if (!r) return PLACEHOLDER;
+    if (!r) return placeholder();
     const badge = r.code === r.base ? esc(short(r.code)) : `${esc(short(r.base))} → ${esc(short(r.code))}`;
     const lines = dayLines(r);
     return `<div class="inspector-header panel-head"><span class="inspector-date">${cap(fmtLong(r.d))}</span><span class="badge-shift">${badge}</span>${closeBtns()}</div>`
@@ -3595,8 +3963,10 @@
   function renderAdviceMini() {
     const el = $("adviceMini"), title = t => `<div class="inspector-header"><span class="inspector-date">${t}</span></div>`;
     try {
-      const list = cards().slice(0, 3);
-      el.innerHTML = title("💡 Consigli") + (list.length ? `<div class="adv-list">${list.map(a => adviceCardHTML(a, true)).join("")}</div>` : `<div class="insp-status">${ADV_EMPTY}</div>`);
+      // i prossimi 3 da domani, in ordine di mese; quelli 🆕 nuovi entrano per primi (sul telefono si vede il primo nuovo)
+      const all = cards(), pick = [...all.filter(isFresh), ...all.filter(a => !isFresh(a))].slice(0, 3), list = all.filter(a => pick.includes(a));
+      const first = list.find(isFresh) || list[0];
+      el.innerHTML = title("💡 Consigli") + (list.length ? `<div class="adv-list">${list.map(a => adviceCardHTML(a, true, a === first)).join("")}</div>` : `<div class="insp-status">${ADV_EMPTY}</div>`);
     } catch (e) { console.error("turni: consigli", e); el.innerHTML = title(ADV_KO); }
   }
 
@@ -3626,10 +3996,10 @@
         if (cnt[f] !== undefined) cnt[f]++;
         const cls = ["code", xlClass(code), mine && r.away ? "xt tc" + r.tc : "", mine ? "mine" : "", mine && (r.src === "edit" || r.src === "swap") ? "edited" : "",
           !mine && S.plan.col[r.d] && S.plan.col[r.d][p] !== undefined ? "edited" : "",
-          mine && (r.f === "F" || r.f === "R") && !r.ok ? "pending" : "", mine && r.uncovered ? "uncovered" : "",
+          mine && (r.f === "F" || r.f === "R" || r.rh) && !r.ok ? "pending" : "", mine && r.uncovered ? "uncovered" : "", mine && r.rh ? "rolh" : "",
           mine && sel.has(r.d) ? "selcell" : "", !mine && S.peer === p && S.sel === r.d ? "peer" : ""].filter(Boolean).join(" ");
-        const tip = mine ? [r.base !== r.code ? `nel file: ${r.base}` : "", r.tag ? "✈️ " + labelName(r.tag) : "", leaveState(r), r.uncovered ? "non coperto da nessun altro" : ""].filter(Boolean).join(" · ") : C.lastWord(p);
-        return `<td class="${cls}" data-xd="${r.d}" data-xp="${esc(p)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(code === "X" && !mine ? "X" : code)}</td>`;
+        const tip = mine ? [r.base !== r.code ? `nel file: ${r.base}` : "", r.tag ? "✈️ " + labelName(r.tag) : "", r.rh ? "⏱️ " + partLine(r) : "", r.rw, leaveState(r), r.uncovered ? "non coperto da nessun altro" : ""].filter(Boolean).join(" · ") : C.lastWord(p);
+        return `<td class="${cls}" data-xd="${r.d}" data-xp="${esc(p)}"${tip ? ` title="${esc(tip)}"` : ""}>${esc(code === "X" && !mine ? "X" : code)}${mine && r.rh ? `<small class="xl-rolh">⏱${num(r.rh)}</small>` : ""}</td>`;
       }).join("");
       const opCells = ops.map(p => { const c = r.closed ? "CH" : C.clean((data.days[r.i].x || {})[p]); return `<td class="code ro ${xlClass(c)}" title="Operation Manager · solo da vedere">${esc(c)}</td>`; }).join("");
       const omN = ops.some(p => !r.closed && C.fam((data.days[r.i].x || {})[p]) === "N");
@@ -3645,7 +4015,12 @@
     panelAria($("inspector2"), "insp2Date");
     refocus(fk);
     // alla prima apertura la griglia va al giorno scelto (se c'è)
-    if (!xlScrolled) { xlScrolled = true; $("xlMonth").value = String(S.sel ? mon(S.sel) + 1 : 1); if (S.sel) requestAnimationFrame(() => jump("sel")); }
+    if (!xlScrolled) { xlScrolled = true; $("xlMonth").value = String(S.sel ? mon(S.sel) + 1 : 1); requestAnimationFrame(() => { if (S.sel) jump("sel"); mineInView(); }); }
+  }
+  // schermo stretto: la tua colonna fuori vista → la griglia scorre di lato fino a lei (la data resta ferma a sinistra)
+  function mineInView() {
+    const wrap = $("excelWrap"), th = wrap.querySelector("thead th.me"), dt = wrap.querySelector("#xlBody td.dt");
+    if (th && dt && th.offsetLeft + th.offsetWidth > wrap.scrollLeft + wrap.clientWidth) wrap.scrollLeft = Math.max(0, th.offsetLeft - dt.offsetWidth - 2);
   }
   function jump(to) {
     const wrap = $("excelWrap");
@@ -3658,8 +4033,10 @@
   function renderConsigli() {
     $("consigliSub").textContent = `Solo mosse che rendono: almeno 3 ${LBL.days()} ogni 2 di ferie o ROL, con il turno coperto da un collega.`;
     try {
-      const list = cards().slice(0, 8);
-      $("adviceList").innerHTML = list.length ? list.map(a => adviceCardHTML(a, false)).join("") : `<div class="insp-status">${ADV_EMPTY}</div>`;
+      // tutti, da gennaio a dicembre, ognuno con il nome del suo mese sopra (i mesi senza consigli non ci sono); la griglia
+      // si legge da sinistra a destra e dall'alto in basso
+      const html = cards().map(a => `<div class="adv-cell"><h3 class="adv-month">${cap(MESI[mon(a.days[0])])}</h3>${adviceCardHTML(a, false)}</div>`).join("");
+      $("adviceList").innerHTML = html || `<div class="insp-status">${ADV_EMPTY}</div>`;
       $("planBox").innerHTML = planBoxHTML();
     } catch (e) {
       console.error("turni: consigli", e);
@@ -3671,7 +4048,7 @@
   function planBoxHTML() {
     const res = suggested(), title = '<div class="card-title"><span>🧭 Tutti insieme</span></div>';
     if (!res.picks.length) return `${title}<div class="insp-status">${ADV_EMPTY}</div>`;
-    const P = suggestedModel(), k = M.k;
+    const P = suggestedModel(), k = M.k, ca = costsOf(), cb = ca && costsOf(P);
     const row = (cls, lbl, a, b, max, unit, tot) => {
       const w = v => Math.max(0, Math.min(100, Math.round(100 * v / Math.max(1, max))));
       return `<div class="pb-row ${cls}"><div class="pb-top"><span class="pb-lbl">${esc(lbl)}</span><span class="pb-num">${num(a)}${unit} → <b>${num(b)}${unit}</b>${tot === undefined ? "" : ` di ${num(tot)}`}</span></div>`
@@ -3681,6 +4058,7 @@
     return title
       + row("pal", cap(LBL.days()), M.palDays, P.palDays, Math.max(M.palDays, P.palDays), "")
       + row("trips", cap(LBL.many()), M.trips.length, P.trips.length, Math.max(M.trips.length, P.trips.length), "")
+      + (ca && cb ? row("cost", "💶 Costo rientri", Math.round(ca.tot), Math.round(cb.tot), Math.max(ca.tot, cb.tot), " €") : "")
       + row("fe", "Ferie usate", k.F, P.k.F, Math.max(k.ferieTot, P.k.F), "", k.ferieTot)
       + row("rol", "ROL + ex fest. usate", k.rolH, P.k.rolH, Math.max(k.rolTot, P.k.rolH), " h", k.rolTot)
       + `<button type="button" class="btn btn-primary" data-act="PLAN">✅ Applica tutti (${res.picks.length})</button>`
@@ -3695,22 +4073,26 @@
     renderProjection(lg);
     $("ledgerCard").open = !!S.ledgerOpen;
     renderLedger(lg);
-    const rows = M.days.filter(r => r.inYear && (r.f === "F" || r.f === "R"));
+    const rows = M.days.filter(r => r.inYear && (r.f === "F" || r.f === "R" || r.rh));
+    // ⏱️ ROL a ore: chi del tuo gruppo c'è nelle ore che lasci
+    const stayOf = r => { const w = C.withMe(data, M, r.i), n = [...new Set(((w && w.stay) || []).map(x => C.lastWord(x.name)))];
+      return n.length ? `<span class="tag tag-green">👥 ${esc(n.join(", "))}</span>` : '<span class="tag tag-amber">nessun altro nelle ore che lasci</span>'; };
     const src = r => (r.src === "base" ? "già nel file" : r.src === "trip" ? `✈️ ${esc(labelName(r.why))}` : r.tag ? `🏷️ ${esc(labelName(r.tag))}` : "aggiunta da te");
-    $("ferieList").innerHTML = !rows.length ? '<div class="insp-status">Nessuna ferie o ROL. Clicca un giorno di lavoro nel calendario (anche più giorni con Ctrl+clic) e scegli 🏖️ Ferie o ⏱️ ROL, oppure guarda i 💡 Consigli.</div>'
+    $("ferieList").innerHTML = !rows.length ? `<div class="insp-status">Nessuna ferie o ROL. ${touchUI() ? "Tocca un giorno di lavoro nel calendario (anche più giorni con ↔️ Più giorni)" : "Clicca un giorno di lavoro nel calendario (anche più giorni con Ctrl+clic)"} e scegli 🏖️ Ferie o ⏱️ ROL, oppure guarda i 💡 Consigli.</div>`
       : `<table class="data-table"><thead><tr><th>Giorno</th><th>Tipo</th><th>Da</th><th>Stato</th><th>Copertura</th><th></th></tr></thead><tbody>`
-      + rows.map(r => `<tr><td data-goday="${r.d}" style="cursor:pointer"><b>${fmt(r.d)}</b></td><td>${r.f === "R" ? '<span class="tag tag-amber">ROL</span>' : '<span class="tag tag-teal">FE</span>'}</td><td>${src(r)}</td>`
+      + rows.map(r => `<tr><td data-goday="${r.d}" style="cursor:pointer"><b>${fmt(r.d)}</b></td><td>${r.rh ? `<span class="tag tag-amber">ROL ${num(r.rh)} h</span>` : r.f === "R" ? '<span class="tag tag-amber">ROL</span>' : '<span class="tag tag-teal">FE</span>'}</td>`
+        + `<td>${r.rh ? `${esc(short(r.code))}, ${esc(partTxt(r))}${r.rw ? ` · ${esc(r.rw)}` : ""}` : src(r)}</td>`
         + `<td><button class="btn" data-appr="${r.d}" title="Clicca per cambiare">${r.ok ? "✅ approvata" : "⏳ da approvare"}</button></td>`
-        + `<td>${r.removed ? (r.uncovered ? '<span class="tag tag-red">⚠️ non coperto da nessun altro</span>' : r.coveredBy.length ? `<span class="tag tag-green">✅ ${esc(r.coveredBy.map(c => C.lastWord(c.name)).join(", "))}</span>`
+        + `<td>${r.rh ? stayOf(r) : r.removed ? (r.uncovered ? '<span class="tag tag-red">⚠️ non coperto da nessun altro</span>' : r.coveredBy.length ? `<span class="tag tag-green">✅ ${esc(r.coveredBy.map(c => C.lastWord(c.name)).join(", "))}</span>`
           : '<span class="tag">nessun altro · avviso chiuso</span>') : "—"}</td>`
-        + `<td>${r.src === "edit" ? `<button class="btn" data-reset="${r.d}" title="Togli">✕</button>` : ""}</td></tr>`).join("")
+        + `<td>${r.rh ? `<button class="btn" data-rolhdel="${r.d}" title="Togli le ore di ROL">✕</button>` : r.src === "edit" ? `<button class="btn" data-reset="${r.d}" title="Togli">✕</button>` : ""}</td></tr>`).join("")
       + "</tbody></table>";
 
     // viaggi e motivi definiti da te
     const T = M.travels;
     $("tripBadge").textContent = T.length ? `${T.length}` : "";
     $("tripBox").innerHTML = !T.length
-      ? `<div class="insp-status">Nessun viaggio. Nel calendario seleziona i giorni (Maiusc+clic per un intervallo), poi in <b>✈️ Viaggio o motivo</b> scegli <b>➕ Nuovo…</b> e scrivi il nome, per esempio Giappone. L'app mette in ferie i turni di quei giorni e anche la notte che parte la sera dell'ultimo giorno.</div>`
+      ? `<div class="insp-status">Nessun viaggio. Nel calendario seleziona i giorni (${touchUI() ? "↔️ Più giorni" : "Maiusc+clic"} per un intervallo), poi in <b>✈️ Viaggio o motivo</b> scegli <b>➕ Nuovo…</b> e scrivi il nome, per esempio Giappone. L'app mette in ferie i turni di quei giorni e anche la notte che parte la sera dell'ultimo giorno.</div>`
       : T.map(travelCard).join("");
     renderHolidays();
     renderSwapCard();
@@ -4051,7 +4433,7 @@
         if (mi.tagName === "LABEL") setTimeout(() => closeMenu(back), 0); else closeMenu(back);
       }
     }
-    const t = ev.target.closest("[data-who],[data-goto],[data-goday],[data-open],[data-apply],[data-see],[data-reset],[data-swap],[data-cover],[data-uncover],[data-pick],[data-appr],[data-tagdel],[data-tagok],[data-hol],[data-holdel],[data-zoom],[data-znav],[data-zclose],[data-unit],[data-act],[data-pref],[data-close],[data-xd],.nav-tab,.day-cell,.mz-cell");
+    const t = ev.target.closest("[data-who],[data-goto],[data-goday],[data-open],[data-apply],[data-see],[data-reset],[data-swap],[data-cover],[data-uncover],[data-pick],[data-appr],[data-rolhdel],[data-tagdel],[data-tagok],[data-hol],[data-holdel],[data-zoom],[data-znav],[data-zclose],[data-unit],[data-act],[data-pref],[data-close],[data-xd],.nav-tab,.day-cell,.mz-cell");
     if (!t || t.tagName === "SELECT") return;
     if (t.dataset.pref) { const k = t.dataset.pref; S[k] = !S[k]; save(); renderAll(); return; }
     if (t.dataset.unit) { const u = t.dataset.unit; if (u !== S.cfg.ferieUnit) { S.cfg.ferieUnit = u; save(); paint("ferie", renderFerie); } return; }
@@ -4088,6 +4470,7 @@
     if (t.dataset.apply) { applyAdvice(t.dataset.apply); return; }
     if (t.dataset.see) { seeAdvice(t.dataset.see); return; }
     if (t.dataset.reset) { const iso = t.dataset.reset; change(() => clearEdit(iso), `↩️ Ripristinato ${fmt(iso)}`); return; }
+    if (t.dataset.rolhdel) { const iso = t.dataset.rolhdel; change(() => dropPart(iso), `↩️ ${fmt(iso)}: tolte le ore di ROL`); return; }
     if (t.dataset.appr) { const iso = t.dataset.appr, r = M.byDate[iso]; change(() => { S.plan.appr[iso] = !r.ok; }, r.ok ? `⏳ ${fmt(iso)} da approvare` : `✅ ${fmt(iso)} approvata`); return; }
     if (t.dataset.swap) {
       const p = t.dataset.swap, iso = S.sel, r = iso && M.byDate[iso];
@@ -4141,6 +4524,18 @@
     if (t.matches("select[data-act='SHIFT']") && t.value) {
       const code = t.value, list = S.selSet.filter(d => inYear(d) && !M.byDate[d].away);
       change(() => list.forEach(d => setShift(d, code)), `🔁 ${list.length === 1 ? fmt(list[0]) : list.length + " giorni"}: ${short(code)}`);
+    } else if (t.matches("select[data-act='ROLH']") && t.value) {
+      const iso = S.selSet.length === 1 ? S.sel : null, r = iso && M.byDate[iso], v = t.value;
+      if (!r || !isWork(iso)) return;
+      if (v === "full") change(() => setLeave(iso, "ROL"), `⏱️ ROL su ${what(r.code, iso)} (da approvare)`);
+      else if (v === "-") change(() => dropPart(iso), `↩️ ${fmt(iso)}: tolte le ore di ROL`);
+      else {
+        const at = v[0], h = +v.slice(2), tm = C.partTimes(r.code, h, at);
+        change(() => setPart(iso, h, at), `⏱️ ROL ${num(h)} h su ${what(r.code, iso)}${tm ? `: ${at === "s" ? `entri alle ${hhmm(tm[0])}` : `esci alle ${hhmm(tm[1])}`}` : ""} (da approvare)`);
+      }
+    } else if (t.matches("input[data-rolwhy]")) {
+      const iso = t.dataset.rolwhy, v = t.value.trim().slice(0, 40), e = (S.plan.rolh || {})[iso];
+      if (e) change(() => { const n = { ...e }; if (v) n.why = v; else delete n.why; S.plan.rolh = { ...S.plan.rolh, [iso]: n }; }, v ? `✏️ Motivo: ${v}` : "✏️ Motivo tolto");
     } else if (t.matches("select[data-act='TAG']") && t.value) {
       const v = t.value, list = S.selSet.filter(inYear).sort();
       if (v === "+") { S.newTag = true; rerenderSelection(); setTimeout(() => { const el = panelEl("newTagName"); if (el) el.focus(); }, 0); }
@@ -4272,6 +4667,7 @@
     $("cfgHours").value = c.shiftHours; $("cfgMin").value = c.minDays;
     $("homeOn").checked = c.homeOn !== false; $("homeName").value = c.homeName || "";
     ["A", "N", "P", "C"].forEach(x => { $("dep" + x).checked = !!c.depart[x]; });
+    fareFill(c.fare);
     homeFields();
     renderLinkBox();
     openModal("settingsModal");
@@ -4281,8 +4677,69 @@
       if (b) b.focus({ preventScroll: true });
     }
   }
-  function homeFields() { const on = $("homeOn").checked; ["homeName", "depA", "depN", "depP", "depC"].forEach(id => { $(id).disabled = !on; }); $("departBox").style.opacity = on ? 1 : 0.5; }
+  function homeFields() {
+    const on = $("homeOn").checked;
+    ["homeName", "depA", "depN", "depP", "depC"].forEach(id => { $(id).disabled = !on; }); $("departBox").style.opacity = on ? 1 : 0.5;
+    $("fareBox").querySelectorAll("input, button").forEach(el => { el.disabled = !on; }); $("fareBox").style.opacity = on ? 1 : 0.5;
+    fareView();
+  }
   $("homeOn").addEventListener("change", homeFields);
+
+  // 💶 costo dei rientri: un prezzo per viaggio e i cambi «dal giorno», scritti qui e salvati con Salva (↩️ li riporta indietro)
+  const fareRow = (d, v) => `<div class="fare-row"><span>dal</span><input type="date" class="form-input" data-fare-d value="${esc(d || "")}" aria-label="Nuovo prezzo dal giorno (compreso)">`
+    + `<input type="text" inputmode="decimal" class="form-input fare-eur" data-fare-eur value="${v == null ? "" : numIn(v)}" autocomplete="off" aria-label="Nuovo prezzo di un viaggio, in euro"><span>€</span>`
+    + `<button type="button" class="btn icon" data-fare-del aria-label="Togli questo cambio di prezzo" title="Togli">✕</button></div>`;
+  function fareFill(f) {
+    $("fareEur").value = f ? numIn(f.eur) : "";
+    $("fareList").innerHTML = f ? f.ch.map(x => fareRow(x.d, x.eur)).join("") : "";
+  }
+  // i campi → { fare, fixed }: senza prezzo fare = null (i cambi vanno via con lui); fixed = sistemato un numero non valido o fuori
+  // da 0–9999 €, un cambio a metà (senza giorno o senza prezzo) o due cambi nello stesso giorno (vale l'ultimo)
+  function fareRead() {
+    let fixed = false;
+    const price = s => {
+      const v = parseNum(s);
+      if (v === null) return null;
+      if (!isFinite(v)) { fixed = true; return undefined; }
+      const c = Math.min(C.FARE_MAX, Math.max(0, round2(v)));
+      if (c !== v) fixed = true;
+      return c;
+    };
+    let base = price($("fareEur").value);
+    if (base === undefined) base = S.cfg.fare ? S.cfg.fare.eur : null;
+    if (base === null) return { fare: null, fixed };
+    const ch = [];
+    $("fareList").querySelectorAll(".fare-row").forEach(row => {
+      const d = row.querySelector("[data-fare-d]").value, v = price(row.querySelector("[data-fare-eur]").value);
+      if (!d && v === null) return;
+      if (!d || v == null) { fixed = true; return; }
+      ch.push({ d, eur: v });
+    });
+    const fare = C.cleanFare({ eur: base, ch });
+    if (fare.ch.length !== ch.length) fixed = true;
+    return { fare, fixed };
+  }
+  // i cambi e la regola solo con un prezzo; la stima dell'anno con i rientri delle regole salvate (nessuna senza rientro a casa)
+  function fareView() {
+    const has = $("fareEur").value.trim() !== "", n = $("fareList").children.length;
+    $("fareList").hidden = $("fareAdd").hidden = !has;
+    $("fareHint").hidden = !has || !n;
+    const c = M && $("homeOn").checked ? C.tripCosts(M, { ...S.cfg, fare: fareRead().fare }, todayIso()) : null;
+    $("fareSum").textContent = !c ? "" : `💶 ${M.year}: ≈ ${eurTot(c.tot)} per ${M.trips.length} ${M.trips.length === 1 ? LBL.one() : LBL.many()}`
+      + (c.spent > 0 && c.todo > 0 ? ` · già spesi ${eurTot(c.spent)}, da spendere ${eurTot(c.todo)}` : "");
+  }
+  $("fareBox").addEventListener("input", fareView);
+  $("fareBox").addEventListener("click", ev => {
+    if (ev.target.closest("#fareAdd")) {
+      $("fareList").insertAdjacentHTML("beforeend", fareRow("", null));
+      fareView();
+      $("fareList").lastElementChild.querySelector("[data-fare-d]").focus();
+    } else if (ev.target.closest("[data-fare-del]")) {
+      ev.target.closest(".fare-row").remove();
+      fareView();
+      $("fareAdd").focus();
+    }
+  });
   $("btnSettings").addEventListener("click", () => { S.welcome = false; openRules(); });
   // le ferie e i ROL si scrivono in 🏖️ Ferie e ROL; qui ore di un turno 4–12, giorni di fila 1–7, città fino a 30 lettere
   $("btnSaveRules").addEventListener("click", () => {
@@ -4296,8 +4753,10 @@
     };
     const typed = $("homeName").value.trim(), name = typed.slice(0, 30);
     if (name !== typed) fixed = true;
+    const fr = fareRead();
+    if (fr.fixed) fixed = true;
     const cfg = { ...S.cfg, me: $("cfgMe").value || S.cfg.me, meOk: S.cfg.meOk || !!data, shiftHours: clamp("cfgHours", 4, 12, S.cfg.shiftHours), minDays: clamp("cfgMin", 1, 7, S.cfg.minDays, true),
-      homeOn: $("homeOn").checked && !!name, homeName: name,
+      homeOn: $("homeOn").checked && !!name, homeName: name, fare: fr.fare,
       depart: { A: $("depA").checked, N: $("depN").checked, P: $("depP").checked, C: $("depC").checked } };
     closeModal("settingsModal");
     const meChanged = cfg.me !== S.cfg.me;
@@ -4334,9 +4793,12 @@
   $("btnJson").addEventListener("click", () => download(`Piano_turni_${M.year}_${C.lastWord(M.me)}.json`, JSON.stringify({ app: "turni", v: 2, year: M.year, file: data.source, cfg: S.cfg, plan: S.plan }, null, 2), "application/json"));
   $("btnCsv").addEventListener("click", () => {
     const m = C.build(data, S.plan, S.cfg, false, todayIso()), q = s => `"${String(s).replace(/"/g, '""')}"`;
-    const lines = ["Data;Giorno;Festività;Chiuso;Turno Excel;Il mio piano;Dove;Viaggio o motivo;Ferie/ROL;Blocco libero;Non coperto"];
+    // 💶 solo con un prezzo: il costo di andata e ritorno sul primo giorno libero del rientro (come i totali del mese)
+    const cs = costsOf(m), tripEur = r => (r.trip && m.trips[r.trip - 1].start === r.d ? String(cs.trips[r.trip - 1].eur).replace(".", ",") : "");
+    const lines = ["Data;Giorno;Festività;Chiuso;Turno Excel;Il mio piano;Dove;Viaggio o motivo;Ferie/ROL;Blocco libero;Non coperto" + (cs ? ";Costo rientro €" : "")];
     m.days.filter(r => r.inYear).forEach(r => lines.push([r.d, G3[r.wd], q(r.hol || r.note), r.closed ? "SI" : "", r.base, r.code, q(catText(r).replace(/<[^>]+>/g, "")),
-      q(r.why || r.tag ? labelName(r.why || r.tag) : ""), r.f === "F" || r.f === "R" ? (r.ok ? "approvata" : "da approvare") : "", r.trip || "", r.uncovered ? "SI" : ""].join(";")));
+      q(r.why || r.tag ? labelName(r.why || r.tag) : r.rw), r.f === "F" || r.f === "R" ? (r.ok ? "approvata" : "da approvare") : r.rh ? q(`${partLine(r)} · ${r.ok ? "approvata" : "da approvare"}`) : "",
+      r.trip || "", r.uncovered ? "SI" : ""].concat(cs ? [tripEur(r)] : []).join(";")));
     download(`Calendario_${m.year}_${C.lastWord(m.me)}.csv`, "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
   });
   $("jsonInput").addEventListener("change", ev => {
@@ -4912,6 +5374,8 @@
   renderAll();
   if (loadWarn) toast(loadWarn);
   if (h.get("sheet")) openSheet();
+  // tablet con o senza mouse, tema del sistema che cambia: le frasi d'aiuto e la barra di stato seguono
+  if (window.matchMedia) ["(pointer: coarse)", "(prefers-color-scheme: dark)"].forEach(q => { const mq = matchMedia(q); if (mq.addEventListener) mq.addEventListener("change", () => renderAll()); });
   linkInit();   // 📂 la cartella collegata su questo dispositivo (Chrome, Edge): primo controllo
   // l'app rimasta aperta: tornandoci in un altro giorno si ridisegna, così gli avvisi dei giorni passati finiscono
   document.addEventListener("visibilitychange", () => { if (!document.hidden && M && data && M.today !== todayIso()) renderAll(); });
