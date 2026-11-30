@@ -380,6 +380,19 @@ se quest'anno le vuoi farti pagare, lasciale lì.
 - ⚙️ Regole è divisa in riquadri: 👋 Chi sei, 🧭 Cosa ti serve, 🏠 Rientro a casa e 🚌 Viaggio e parcheggio (solo se torni a casa), 📂 Cartella condivisa e 🧹 Valori iniziali (chiusi, si aprono con un tocco).
 - Sul computer le finestre restano al centro, come prima.
 
+## 24. 🧰 XMDO
+
+Se nella riga 2 del file dei turni c'è l'intestazione **XMDOs** (o «XMDO»), l'app legge i nomi sotto, nella riga 3 (per
+esempio Giuseppe Mendola, Mauro Vitale).
+- **Copertura**: valgono come gli OTR. Per un UTR un XMDO in **PM o CS** copre il PM o il CS che lasci: niente «!» e nel
+  riquadro del giorno «✅ Coperto da 🧰 XMDO Mendola (PM), Vitale (CS)». AM e notti restano coperti solo dagli UTR; un OPS L3
+  si confronta solo con gli L3. I consigli seguono la stessa regola.
+- **Dove li vedi**: riquadro del giorno; «👥 Con te» (la riga 🧰 XMDO); 🏖️ Ferie e ROL (colonna Copertura); Excel (le colonne
+  XMDO da vedere e 🧰 nella copertura PM o CS); CSV (colonna «Copertura XMDO», o «Copertura OTR e XMDO» se il file ha tutti e due).
+- Gli XMDO non si scelgono in «Chi sei».
+- **Dati già salvati** (sul dispositivo o nel cloud): non hanno il gruppo XMDO, si aprono come prima e senza errori. Gli XMDO
+  compaiono quando ricarichi il file dei turni.
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
