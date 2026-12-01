@@ -33,5 +33,46 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Oggi",
+      "short_name": "Oggi",
+      "description": "L'anno con il giorno di oggi aperto",
+      "url": "./?da=icona#tab=overview&sel=oggi",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Consigli",
+      "short_name": "Consigli",
+      "description": "I consigli per ferie e ROL",
+      "url": "./?da=icona#tab=consigli",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ferie e ROL",
+      "short_name": "Ferie e ROL",
+      "description": "Quante ferie e ROL ti restano e cosa è da approvare",
+      "url": "./?da=icona#tab=ferie",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

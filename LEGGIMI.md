@@ -233,7 +233,7 @@ telefono, anche con il testo di sistema più grande.
 - **Un mese per riga**, con caselle grandi da toccare (almeno 44 px). L'anno si scorre dall'alto in basso; il nome del mese apre il mese ingrandito come prima.
 - **I numeri in alto** stanno in una riga sola (4, o 5 con un viaggio). Se non c'è posto, per esempio con il testo di sistema grande, vanno su due righe (2 + 2 o 3 + 2), mai uno da solo.
 - **Il consiglio sopra il calendario** è più basso: «Applica» sta a destra. Così sul primo schermo si vede tutto gennaio.
-- **Parole per il dito**: sul telefono e sul tablet l'app dice «Tocca» invece di «Clicca». Per scegliere più giorni usa «↔ Più giorni» nel riquadro del giorno, poi tocca l'ultimo giorno.
+- **Parole per il dito**: sul telefono e sul tablet l'app dice «Tocca» invece di «Clicca». Per scegliere più giorni tieni premuto il primo e muovi il dito fino all'ultimo (passo 25); c'è ancora «↔ Più giorni» nel riquadro del giorno, poi un tocco sull'ultimo giorno.
 - **📊 Excel**: la griglia parte dalla tua colonna, e la data resta ferma a sinistra quando scorri di lato.
 - **La barra di stato** (l'orario e la batteria in alto) ha il colore della barra dell'app: bianca nel tema chiaro, scura nel tema scuro. Prima era arancione anche nel tema scuro.
   - Android: cambia subito, anche quando scegli ☰ → 🌙 Tema scuro. All'apertura dell'app installata, per un attimo, può essere ancora chiara.
@@ -393,6 +393,40 @@ esempio Giuseppe Mendola, Mauro Vitale).
 - **Dati già salvati** (sul dispositivo o nel cloud): non hanno il gruppo XMDO, si aprono come prima e senza errori. Gli XMDO
   compaiono quando ricarichi il file dei turni.
 
+## 25. 👆 Gesti sul telefono
+
+Sul telefono e sul tablet l'app risponde al dito come un'app del telefono. Con il mouse, sul PC, tutto resta come prima.
+- **Toccare fuori per chiudere**: un tocco sulla parte scura intorno a una finestra (⚙ Regole, ⚙ Quanto maturi, 💶 Spese,
+  ☁ Cloud) la chiude. Sul telefono in verticale le finestre prendono tutto lo schermo e non c'è una parte scura: lì si
+  tirano giù (punto dopo). Il riquadro del giorno si abbassa con un tocco **sullo stesso giorno** o su un punto vuoto fuori
+  dal riquadro; un tocco su **un altro giorno** lo cambia, come prima.
+- **Tirare giù per chiudere**: prendi il riquadro del giorno dalla lineetta grigia in alto, o una finestra dal titolo (anche
+  lì ora c'è la lineetta), e tiralo giù. Oltre un quarto della sua altezza, o con un colpo veloce, si chiude; se lo lasci
+  prima torna al suo posto. Va anche dal contenuto, ma solo se è già in cima: se il contenuto è sceso, il dito lo fa scorrere.
+- **Mese ingrandito**: scorri di lato, verso sinistra per il mese dopo e verso destra per quello prima. Sul telefono tiralo
+  giù per tornare all'anno.
+- **Più giorni insieme**: tieni il dito fermo su un giorno per mezzo secondo (su Android il telefono vibra appena), poi
+  muovilo: si scelgono tutti i giorni dal primo a quello sotto il dito, anche su più settimane, anche nel mese ingrandito;
+  vicino al bordo alto o basso l'anno scorre da solo. Se muovi il dito subito l'anno scorre come sempre.
+- **Vibrazione leggera** quando applichi un consiglio, quando segni ferie e ROL approvate (o di nuovo da approvare) e quando
+  un gesto va a segno. Solo su Android: l'iPhone non fa vibrare le pagine web.
+- Il tasto indietro, ✕ ed Esc chiudono come prima. Con «Riduci movimento» acceso nel telefono i gesti funzionano uguale,
+  senza animazioni.
+- Non c'è lo scorrimento di lato tra le schede in basso: si confonderebbe con lo scorrimento del calendario.
+
+## 26. Scorciatoie dell'icona (il «widget» che si può avere)
+
+Un'app installata dal browser non può mettere widget nella schermata Home. Può avere **scorciatoie**:
+- **Android**: tieni premuta l'icona di Turni e scegli **Oggi**, **Consigli** o **Ferie e ROL**. Una scorciatoia si può
+  anche trascinare nella schermata Home, come un'icona a sé.
+- **Windows** (app installata con Chrome o Edge): tasto destro sull'icona nella barra delle applicazioni o nel menu Start.
+- **iPhone**: non ci sono, iOS non le dà alle app web.
+- **Oggi** apre l'📅 Anno con il giorno di oggi scelto e il suo riquadro aperto (se oggi non è nell'anno del file, apre l'Anno
+  e basta). **Consigli** e **Ferie e ROL** aprono quelle schede (senza 💡 Consigli nel tuo profilo, l'Anno). Vanno anche
+  senza rete e anche con l'app già aperta.
+- Arrivano con questa versione: su un'app già installata compaiono quando il telefono o il PC aggiornano l'app (di solito
+  nei giorni dopo, aprendola con internet).
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
@@ -419,3 +453,5 @@ esempio Giuseppe Mendola, Mauro Vitale).
 - **🔄 Aggiorna**: `build-pwa.cjs` scrive in `index.html` `"build": <impronta>` (le 10 cifre esadecimali alla fine del nome della cache in `sw.js`). L'app chiama `registration.update()` all'apertura, al ritorno (`visibilitychange`, al massimo ogni 10 s) e ogni 30 minuti; il service worker nuovo si installa e prende il controllo da solo (`skipWaiting`, `clients.claim`), poi alla domanda `"turni-build?"` risponde con il nome della sua cache. Se l'impronta non è quella della pagina compare il pulsante; Aggiorna = `location.reload()` (prima manda al cloud il piano se stava per farlo). Nessuna chiave localStorage e nessun campo Firestore nuovo. `#upd=1` mostra il pulsante (solo per prove e foto).
 - **Spese in grafico**: i numeri sono quelli di `TurniCore.tripCosts` (`tot`, `parts`, `spent`/`todo`, `months`); il bus di ogni mese è la somma di `outEur + backEur` dei rientri di quel mese, il parcheggio il resto. Stili suoi (`.cbars`, `.cost-split`), non quelli di Ferie e ROL.
 - **ROL che restano il 31/12**: nessuna regola nuova, nessuna chiave localStorage e nessun campo Firestore nuovo. `TurniCore.rolAdvice(data, plan, cfg, model, oggi)` → `{ now, end, spare, cards, rest, plan }`: `end` = ROL + ex festività il 31/12 dopo i consigli, `spare = end` (niente da parte), le card sono giorni di ROL con resa ≥ 1 e < `minEff`, il primo per data (così si usano man mano che maturano), fuori dai soggiorni delle card dei consigli e solo se non ne cambiano nessuna, una card per rientro; `plan` = tutte applicate («Applica i N giorni di ROL»). `suggestPlan` = solo i consigli. Il `cfg.rolKeep` che la versione c7d09e9 salvava (8 di base) resta nelle regole ma non conta più, anche se scritto a mano: quella versione non è mai uscita e senza il campo non si vedrebbe né cambierebbe.
+- **Gesti col dito**: solo eventi touch, che il mouse non genera (per questo il PC resta com'era): `touchstart` passivo sul documento, `touchmove` non passivo solo su calendario, mese ingrandito, riquadro del giorno e finestre (altrove lo scorrimento non aspetta lo script), `touchend` per i tocchi fuori (con `preventDefault`, così il clic non arriva a quello che c'è sotto). Soglie: tocco fermo entro 10 px; pressione lunga 450 ms (o il `contextmenu` della pressione lunga di Android); chiude oltre ¼ dell'altezza (tra 80 e 180 px) o con un colpo ≥ 0,5 px/ms e ≥ 40 px (velocità sugli ultimi 120 ms); mese con ≥ 60 px di lato o un colpo ≥ 30 px. La direzione si decide al primo movimento: uno scorrimento non diventa un gesto. Vibrazione `navigator.vibrate(15)` solo con il dito come puntatore principale (`pointer: coarse`) e dopo un primo tocco (attivazione dell'utente: senza, Chrome scrive un avviso). Nessuna chiave localStorage e nessun campo Firestore nuovo.
+- **Scorciatoie**: `shortcuts` nel manifest, URL `./?da=icona#tab=overview&sel=oggi`, `./?da=icona#tab=consigli`, `./?da=icona#tab=ferie`, icona `icons/icon-192.png`. `#sel=oggi` è un valore nuovo dell'aggancio `#sel=` (il giorno di oggi, se è nell'anno del file). L'app toglie l'indirizzo della scorciatoia appena letto (`history.replaceState`): con l'app già aperta Android ricarica la pagina solo se l'indirizzo cambia, e così la stessa scorciatoia toccata di nuovo è sempre un indirizzo diverso. Il service worker serve `index.html` anche con `?da=icona`, anche senza rete.
