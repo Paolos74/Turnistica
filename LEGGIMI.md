@@ -431,48 +431,37 @@ Un'app installata dal browser non può mettere widget nella schermata Home. Può
 
 ## 27. 📨 Ferie degli OPS L3 nella cartella condivisa (sul PC)
 
-Gli OPS L3 vedono nel 📊 Excel le ferie ✅ approvate che gli altri OPS L3 segnano nell'app, man mano che le segnano. Serve la
-cartella condivisa collegata (passo 7), quindi Chrome o Edge sul computer: l'app scaricata (il file `.html`) e quella
-installata fanno le stesse cose.
+Chi usa l'app con la cartella condivisa collegata vede nel 📊 Excel le ferie ✅ approvate che gli OPS L3 segnano nell'app, man
+mano che le segnano. Serve la cartella collegata (passo 7), quindi Chrome o Edge sul computer: l'app scaricata (il file `.html`)
+e quella installata fanno le stesse cose.
 
 **Per un OPS L3: condividere le tue**
-1. ☰ → **🔗 Cartella condivisa** → spunta **📨 Condivido le mie ferie con gli altri OPS L3**. Il browser chiede il permesso
-   di scrivere nella cartella: rispondi sì.
-2. L'app scrive nella cartella, dentro `turni-ferie-L3`, un file con il tuo nome: i tuoi giorni di ferie e di ROL interi.
-   - Le ✅ **approvate** le vedono gli altri OPS L3.
-   - Le ⏳ **da approvare** le vede solo l'amministratore, cifrate per lui. Finché nella cartella non c'è la sua chiave non si
-     scrivono.
+1. ☰ → **🔗 Cartella condivisa** → spunta **📨 Condivido le mie ferie con i colleghi**. Il browser chiede il permesso di
+   scrivere nella cartella: rispondi sì.
+2. L'app scrive nella cartella, dentro `turni-ferie-L3`, un file con il tuo nome: solo i tuoi giorni di ferie e di ROL interi
+   ✅ **approvati**. Li vedono tutti quelli che usano l'app con la cartella.
+   - Le ⏳ **da approvare** restano solo tue: non vanno nel file. Una ferie entra nel file quando la approvi ed esce se togli
+     l'approvazione o la ferie.
    - Niente motivi, viaggi, ore di ROL, spese o rientri.
 3. Il file si aggiorna da solo poco dopo ogni tua modifica e a ogni controllo della cartella. Togli la spunta e il file va via.
-4. ⚙ Regole mostra l'impronta della chiave dell'amministratore (4 gruppi di 4 caratteri): confrontala con la sua. Se cambia,
-   l'app smette di scrivere i giorni ⏳ e lo dice («⚠️ La chiave dell'amministratore è cambiata») finché non premi
-   **👑 Confermo la nuova chiave**.
-5. Senza rete o senza il permesso di scrivere, ⚙ Regole lo dice e l'app riprova al controllo dopo (🔄 Controlla ora chiede di
+4. Senza rete o senza il permesso di scrivere, ⚙️ Regole lo dice e l'app riprova al controllo dopo (🔄 Controlla ora chiede di
    nuovo il permesso).
 
 **Le ferie dei colleghi**
-- Nel 📊 Excel, nella colonna del collega, **FE 📨** dove il file dei turni ha ancora un suo turno. 🆕 = nuove; nell'📅 Anno
-  c'è la riga «📨 N nuove ferie dei colleghi L3», e **Sì, lo so** toglie il 🆕.
-- Contano come assenze nelle tue coperture: il «!» e i colleghi che ti coprono tengono conto che il collega è in ferie.
+- Un OPS L3 le vede nella colonna del collega: **FE 📨** dove il file dei turni ha ancora un suo turno. Contano come assenze
+  nelle sue coperture: il «!» e i colleghi che lo coprono tengono conto che il collega è in ferie.
+- Un UTR Manager, appena un OPS L3 condivide le sue, ha nel 📊 Excel anche le colonne degli OPS L3, solo da vedere, con le
+  stesse **FE 📨**. I suoi numeri, il «!» e i consigli non cambiano.
+- 🆕 = nuove; nell'📅 Anno c'è la riga «📨 N nuove ferie dei colleghi L3» («degli OPS L3» per un UTR), e **Sì, lo so** toglie
+  il 🆕.
 - Dove il file dei turni dice già FE non cambia niente.
-- Sul telefono, e nei browser che non collegano la cartella, non si vedono: le date dei colleghi non vanno nel ☁ cloud.
-
-**👑 Amministratore**
-1. Sul PC con la cartella: ☰ → 🔗 Cartella condivisa → **👑 Amministratore delle ferie degli OPS L3** → **Diventa
-   amministratore**: un'email (serve solo al browser per ricordare la password) e una password lunga, due volte. Il browser
-   offre di ricordarla.
-2. Le volte dopo, **👑 Accedi come amministratore** con la password (il browser la propone). Nel 📊 Excel arrivano le colonne
-   degli OPS L3 con le ferie ✅ approvate e ⏳ da approvare, solo da vedere; i tuoi numeri non cambiano. Ricaricando la pagina
-   serve di nuovo la password.
+- Sul telefono, e nei browser che non collegano la cartella, non si vedono: le date dei colleghi non vanno nel ☁️ cloud.
 
 **Da sapere**
-- I giorni ⏳ senza la password non si leggono, nemmeno aprendo il file.
-- Password dimenticata = chiave nuova (**Password dimenticata** → Diventa amministratore): i giorni ⏳ di prima non si leggono
-  più e ogni OPS L3 conferma la chiave nuova.
-- Usa una password forte: la chiave chiusa con la password sta nella cartella.
 - I giorni ✅ li legge chiunque apra la cartella, come il file dei turni: la cartella va aperta solo alla squadra.
 - Il file `.html` aperto dal disco e l'app installata collegano la cartella ognuno per conto suo: per condividere le tue ferie
   usane uno solo.
+- Se in `turni-ferie-L3` ci sono `admin.pub.json` e `admin.key.json` (della versione di prima) si possono cancellare: l'app non li usa più.
 
 ## 28. 💡 Consigli che non allungano lo stesso rientro all'infinito
 
@@ -489,6 +478,10 @@ Ora:
 - **⏱️ ROL che restano il 31/12** resta com'era: ogni giorno dà un giorno a casa in più e quelle ore a fine anno restano,
   quindi può allungare anche un rientro con ferie (vedi il titolo).
 
+## 29. 🟨 Chi ha il nome in giallo nel file non si vede
+
+Dopo l'aggiornamento carica di nuovo il file dei turni (☰ → 📂 Carica il file dei turni, o 🔄 Controlla ora con la cartella collegata): da lì chi ha il nome su sfondo giallo non compare più in «Chi sei», 📊 Excel, 👥 Con te, CSV e coperture (tu resti, anche se il tuo nome è in giallo).
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
@@ -502,7 +495,7 @@ Ora:
 - **OPS L3**: stessa regola di copertura degli UTR dentro il gruppo di chi sei; i dati salvati dalle versioni di prima hanno già il gruppo L3 e i suoi codici, quindi un L3 si sceglie senza ricaricare il file.
 - **Cartella condivisa**: `showDirectoryPicker` (Chrome ed Edge sul computer). Il collegamento sta in IndexedDB `turni_app_link`, solo su quel dispositivo; avvisi e storico in `cfg.fileLog`, la cartella vista dagli altri dispositivi in `cfg.fileLink`. Al massimo 30 versioni e 40 tuoi giorni per versione: 37,7 KB nel documento `state` nel caso peggiore (il limite è 1 MB). Nessuna chiave localStorage e nessun campo Firestore nuovo.
 - **File nel cloud**: `cfg.cloudData` spento di base per chi installa adesso; una scelta già salvata resta.
-- **📨 Ferie degli OPS L3**: `cfg.share = null | { on, who, fp }` nelle regole di sempre (in `KEEP`: ↩ ↪ e una copia riaperta non lo toccano). File `turni-ferie-L3/<nome come nel file>.json` = `{ v: 1, name, year, days: [giorni ✅], at, pend? }`, con `pend = { fp, key, iv, ct }`: una chiave AES-GCM 256 nuova a ogni scrittura, chiusa con RSA-OAEP 3072 (SHA-256) per la chiave di `admin.pub.json`, i dati legati a nome, anno e impronta (additional data), il testo allungato a multipli di 256 caratteri. `admin.key.json` = la chiave privata (pkcs8) chiusa con AES-GCM sotto PBKDF2-SHA-256, 600 000 giri, sale di 16 byte; aperta resta solo in memoria. Le date dei colleghi stanno solo in memoria (`PEER`, `fd()` per le coperture di un L3); in IndexedDB `turni_app_link` le chiavi `seen` (L3) e `seenAdmin` (segni HMAC-SHA-256 con una chiave che viene dalla password) per il 🆕. Nessuna chiave localStorage, nessun campo Firestore, nessuna libreria: solo WebCrypto, che chiede un contesto sicuro (https, localhost, e `file://` in Chrome ed Edge).
+- **📨 Ferie degli OPS L3**: `cfg.share = null | { on, who }` nelle regole di sempre (in `KEEP`: ↩️ ↪️ e una copia riaperta non lo toccano; il `fp` delle versioni di prima lo toglie `migrateCfg`). File `turni-ferie-L3/<nome come nel file>.json` = `{ v: 1, name, year, days: [giorni ✅], at }`, scritto solo da un OPS L3 con la condivisione accesa; i giorni ⏳ non si scrivono mai. Lo legge chiunque abbia la cartella collegata (`TurniCore.readShared`): il blocco `pend` delle versioni di prima si ignora e la scrittura dopo del suo OPS L3 lo toglie; gli altri file della sottocartella non si leggono né si toccano. Le date dei colleghi stanno solo in memoria (`PEER`; `fd()` le conta nelle coperture di un L3, un UTR le vede nelle colonne OPS L3 dell'Excel e i suoi numeri non cambiano); in IndexedDB `turni_app_link` la chiave `seen` (i giorni già visti, per persona) per il 🆕. Nessuna chiave localStorage, nessun campo Firestore, nessuna libreria.
 - **ROL ed ex festività**: `cfg.rolMonth` resta ROL + ex festività (il vecchio valore unico) e `cfg.exfMonth` è la parte di ex festività; un mese della busta paga è `{ rol, exf }`, con `exf` solo se scritto. Così le copie vecchie leggono il totale giusto.
 - **Turno scoperto**: `TurniCore.build(data, plan, cfg, raw, oggi)`; l'avviso finisce con l'approvazione (`plan.appr`, il campo di sempre) o dal giorno dopo.
 - **ROL a ore**: `plan.rolh[giorno] = { h, at?, why? }` nel piano di sempre (dentro lo stato): `h` a passi di 0,5 da 0,5 al turno meno 0,5, `at: "s"` = a inizio turno, `why` ≤ 40 caratteri. L'approvazione è `plan.appr[giorno]`, come per le ferie. Nessuna chiave localStorage e nessun campo Firestore nuovo; le copie vecchie copiano il piano così com'è e tengono `rolh`.

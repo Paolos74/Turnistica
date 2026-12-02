@@ -7,7 +7,7 @@
 // - 🔄 Aggiorna: la pagina chiede "turni-build?" e riceve il nome della cache, che finisce con l'impronta della build; se non è
 //   la sua, l'app mostra il pulsante. La pagina si chiede alla rete come "no-cache" (il server conferma o manda quella nuova),
 //   così dopo Aggiorna non torna una copia vecchia dalla cache del browser.
-const CACHE = "turni-app-2027.11.27-d08be5a7ad";
+const CACHE = "turni-app-2027.11.27-2d1d3bd188";
 const SDK_CACHE = "turni-sdk-v1";
 const FILES = ["index.html","manifest.webmanifest","firebase-config.js","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png"];
 
