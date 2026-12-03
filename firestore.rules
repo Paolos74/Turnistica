@@ -1,10 +1,46 @@
 rules_version = '2';
-// Turni: ogni utente legge e scrive solo i suoi due documenti users/{suo uid}/turni/state e users/{suo uid}/turni/data.
-// Tutto il resto del database è chiuso. Incolla questo testo in Firebase → Firestore Database → Regole → Pubblica.
+// Turni · regole del database (LEGGIMI.md, passi 1.6 e 30).
+// - users/{uid}/turni/state e data: il piano (e il file) di un account. Li legge e li scrive solo quell'account, come prima.
+// - turniAmmessi/{uid}: gli account della squadra. Li crea solo Francesco nella console di Firebase: nessun account li può scrivere.
+//   Campi: nome (testo, serve solo a lui); file = true per chi manda il file dei turni a tutta la squadra.
+// - turniSquadra/file: il file dei turni della squadra. Lo leggono gli account della squadra; lo scrive solo un account con
+//   file = true, e mai con un file più vecchio (mod = data del file .xlsx) di quello che c'è.
+// - turniFerie/{uid}: le ferie ✅ approvate che un OPS L3 condivide. Le leggono gli account della squadra; ognuno scrive e
+//   cancella solo le sue. Le ⏳ da approvare restano nel suo piano.
+// Il resto del database resta chiuso.
+// Progetto nuovo: Firestore → Regole, cancella tutto, incolla questo testo, Pubblica.
+// Progetto che serve anche a un'altra app: non toccare le sue regole. Togli il blocco di Turni che c'era
+// (match /users/{uid}/turni/{doc} { … }) e al suo posto incolla le righe tra «Turni: inizio» e «Turni: fine»,
+// dentro match /databases/{database}/documents { … }. Poi Pubblica.
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ---- Turni: inizio ----
+    function turniAmmesso() {
+      return request.auth != null && exists(/databases/$(database)/documents/turniAmmessi/$(request.auth.uid));
+    }
+    function turniPubblica() {
+      return turniAmmesso() && get(/databases/$(database)/documents/turniAmmessi/$(request.auth.uid)).data.get('file', false) == true;
+    }
+    function turniFileOk() {
+      return request.resource.data.by == request.auth.uid && request.resource.data.mod is number && request.resource.data.json is string;
+    }
     match /users/{uid}/turni/{doc} {
       allow read, write: if request.auth != null && request.auth.uid == uid && doc in ['state', 'data'];
     }
+    match /turniAmmessi/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /turniSquadra/file {
+      allow get: if turniAmmesso();
+      allow create: if turniPubblica() && turniFileOk();
+      allow update: if turniPubblica() && turniFileOk() && request.resource.data.mod >= resource.data.mod;
+    }
+    match /turniFerie/{uid} {
+      allow read: if turniAmmesso();
+      allow create, update: if turniAmmesso() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['v', 'name', 'year', 'days', 'at']);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    // ---- Turni: fine ----
   }
 }

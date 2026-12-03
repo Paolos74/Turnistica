@@ -1,8 +1,8 @@
 # Turni · app installabile (PWA)
 
 Questa cartella è l'app Turni pronta da mettere su internet e da installare su PC, Android e iPhone.
-Funziona anche senza rete. Il ☁️ cloud (facoltativo) tiene uguali PC e telefono. Sul PC l'app può prendere da sola il file
-dei turni dalla cartella condivisa (passo 7).
+Funziona anche senza rete. Il ☁️ cloud (facoltativo) tiene uguali PC e telefono e può portare a tutta la squadra il file dei
+turni e le ferie ✅ degli OPS L3 (passo 30). Sul PC l'app può prendere da sola il file dei turni dalla cartella condivisa (passo 7).
 
 | File | A cosa serve |
 |---|---|
@@ -10,7 +10,7 @@ dei turni dalla cartella condivisa (passo 7).
 | `sw.js` | la fa funzionare senza rete e porta gli aggiornamenti |
 | `manifest.webmanifest`, `icons/` | nome, colori e icone dell'app installata |
 | `firebase-config.js` | **il tuo** collegamento al cloud: nello zip preparato per Francesco è già compilato (vuoto = cloud spento) |
-| `firestore.rules` | le regole del database: entra solo il tuo account |
+| `firestore.rules` | le regole del database: il tuo piano solo al tuo account, i dati della squadra solo agli account della squadra (passo 30) |
 
 ## 1. Il cloud Firebase (facoltativo, una volta sola)
 
@@ -18,10 +18,12 @@ Senza questo passo l'app va lo stesso, ma il piano resta sul dispositivo dove lo
 
 **Usi un progetto Firebase che serve già a un'altra app?** Va bene: salta 1.1, 1.5 e 1.7 (progetto, database e app web ci
 sono già) e non cambiare le impostazioni che servono all'altra app (il passo 1.4 fallo solo se l'altra app non fa
-registrare gli utenti da soli). Nelle regole (1.6) **non cancellare niente**: aggiungi solo il blocco
-`match /users/{uid}/turni/{doc} { … }` di `firestore.rules` dentro `match /databases/{database}/documents { … }`, accanto
-alle regole che ci sono, poi Pubblica. Le regole si sommano: il blocco apre solo i due documenti di Turni del tuo account e
-non toglie niente all'altra app.
+registrare gli utenti da soli). Nelle regole (1.6) **non cancellare niente**: aggiungi solo le righe di `firestore.rules` tra
+`// ---- Turni: inizio ----` e `// ---- Turni: fine ----` (al posto del blocco di Turni di prima) dentro
+`match /databases/{database}/documents { … }`, accanto alle regole che ci sono, poi Pubblica. Le regole si sommano: le righe
+di Turni aprono solo i documenti di Turni e non tolgono niente all'altra app. Se una regola dell'altra app apre già tutto il
+database (`match /{document=**}` con `allow read` per chi ha fatto l'accesso), apre anche i dati della squadra: in quel caso
+non usare la squadra (passo 30).
 
 1. Apri <https://console.firebase.google.com> con il tuo account Google e crea un progetto (per esempio `turni`). Google Analytics non serve.
 2. **Authentication** → Inizia → **Metodo di accesso** → **Email/password** → Attiva → Salva.
@@ -35,7 +37,9 @@ non toglie niente all'altra app.
 
 ## 2. Pubblicare su https (Netlify, gratis)
 
-L'app installabile ha bisogno di un indirizzo `https://`. Qui usiamo Netlify perché basta trascinare la cartella.
+L'app installabile ha bisogno di un indirizzo `https://`. L'app di Francesco è su GitHub Pages, gratis:
+<https://paolos74.github.io/Turnistica/> (repository `Turnistica`). Per aggiornarla si caricano nel repository i file della
+nuova cartella `pwa`, allo stesso indirizzo. I passi qui sotto sono un'alternativa con Netlify, per chi parte da zero.
 
 1. Crea un account gratuito su <https://app.netlify.com>.
 2. **Add new site** → **Deploy manually** e trascina la cartella `pwa` (quella con il tuo `firebase-config.js`).
@@ -54,7 +58,7 @@ Va bene anche un altro hosting statico con https (GitHub Pages, Firebase Hosting
 **iPhone (Safari)**
 1. Apri l'indirizzo in **Safari**.
 2. Tasto **Condividi** → **Aggiungi alla schermata Home** → Aggiungi.
-3. Apri Turni dall'icona. Su iPhone l'app installata ha una memoria sua, separata da Safari: la prima volta carica il file dei turni oppure accedi al ☁️ cloud (il file dei turni arriva dal cloud solo se lo salvi lì, passo 8).
+3. Apri Turni dall'icona. Su iPhone l'app installata ha una memoria sua, separata da Safari: la prima volta carica il file dei turni oppure accedi al ☁️ cloud (il file dei turni arriva dal cloud se il tuo account è nella squadra, passo 30, o se lo salvi lì, passo 8).
 
 **PC (Chrome o Edge)**: icona di installazione a destra nella barra dell'indirizzo → Installa.
 
@@ -88,7 +92,7 @@ Il browser tiene il piano e il file dei turni **per indirizzo** e per dispositiv
 
 - **Stesso indirizzo** (aggiornamenti del passo 4): non devi fare niente, ritrovi tutto.
 - **Indirizzo nuovo** (altro nome del sito, altro hosting, oppure passi dal vecchio file `Turni-2027.html` all'app): per il browser è un'app nuova e vuota. Due modi per portare il piano:
-  1. **Con il cloud**: sul nuovo indirizzo ☰ → ☁ Accedi. Il piano arriva da solo. Il file dei turni arriva solo se è acceso «Salva nel cloud anche il file dei turni» (passo 8); se no caricalo o collega la cartella (passo 7).
+  1. **Con il cloud**: sul nuovo indirizzo ☰ → ☁ Accedi. Il piano arriva da solo. Il file dei turni arriva se sei nella squadra (passo 30) o con «Salva nel cloud anche il file dei turni» acceso (passo 8); se no caricalo o collega la cartella (passo 7).
   2. **Senza cloud**: sul vecchio indirizzo ☰ → **⬇ Salva una copia del piano** (scarica un file `.json`). Sul nuovo indirizzo carica il file dei turni `.xlsx` e rispondi a «👋 Chi sei?», poi ☰ → **⬆ Riapri una copia** e scegli quel `.json`.
 - Dopo il passaggio, disinstalla la vecchia app e installa quella del nuovo indirizzo (passo 3).
 
@@ -130,7 +134,7 @@ Più versioni non ancora viste compaiono insieme. Anche un file caricato a mano 
 - Non è stato provato con una vera cartella di rete o sincronizzata (per esempio OneDrive). Se non va, il file si carica sempre a mano.
 
 **Sul telefono e sugli altri dispositivi**
-- Il file nuovo arriva dal ☁️ cloud solo con «Salva nel cloud anche il file dei turni» acceso (passo 8).
+- Il file nuovo arriva dal ☁️ cloud della squadra (passo 30), o con «Salva nel cloud anche il file dei turni» acceso (passo 8).
 - L'avviso dei cambi arriva comunque, perché sta nel tuo piano (solo i tuoi giorni, nessun nome). Se lì c'è ancora il file di prima, l'avviso dice **«📱 Qui c'è ancora il file di prima…»**: caricalo a mano.
 - ⚙️ Regole dice su quale computer è collegata la cartella e quando è stata controllata. Dopo più di 24 ore senza controlli nell'Anno compare **📂 Cartella controllata ieri** (o «… n giorni fa»): apri l'app sul PC.
 
@@ -139,6 +143,7 @@ Più versioni non ancora viste compaiono insieme. Anche un file caricato a mano 
 Il file dei turni contiene **i nomi e i turni dei colleghi** e dati dell'azienda. Per questo il cloud salva di base **solo
 il tuo piano**: regole, ferie, scambi, «Chi sei», avvisi dei cambi del file.
 
+- Se il tuo account è nella squadra (passo 30) questa scelta non c'è: il file arriva dalla squadra.
 - Il file va nel cloud solo se in ☰ → ☁ Cloud accendi **«Salva nel cloud anche il file dei turni»**. Sotto c'è l'avviso «⚠️ Il file contiene i turni dei colleghi e dati dell'azienda: accendilo solo se puoi tenerli nel tuo account.» Accendilo solo se le regole della tua azienda lo permettono.
 - Se usavi già l'app, la tua scelta resta com'era. Le versioni di prima la salvavano accesa: resta accesa finché non la togli.
 - Quando la spegni l'app chiede se togliere il file dal cloud; il piano resta sincronizzato e gli altri dispositivi non rimettono il file.
@@ -150,6 +155,7 @@ il tuo piano**: regole, ferie, scambi, «Chi sei», avvisi dei cambi del file.
 L'app va bene per ogni UTR Manager e OPS L3 del file. Ognuno usa la sua copia, sul suo dispositivo, con il suo piano.
 
 **Cosa dargli, a scelta**
+- **Con il tuo cloud** (il modo più comodo): crei tu il suo account e lo metti nella squadra (passo 30). Il suo piano resta suo.
 - **Senza cloud**, il modo più semplice: il file `Turni-2027.html`, da aprire con doppio clic, oppure l'indirizzo del tuo sito, da installare come al passo 3. L'app gira sul suo dispositivo, con il suo piano. Il ☁ cloud del tuo sito è il tuo progetto: senza un account non può entrarci.
 - **Con un cloud suo**: fa lui i passi 1 e 2 con **il suo** account Google (il suo progetto Firebase, il suo `firebase-config.js`, il suo indirizzo). Così il suo piano, e il file se lo accende, stanno nel suo account e non nel tuo.
 - **Non dargli la tua email e password del cloud.** Con lo stesso account vedrebbe e cambierebbe il tuo piano, e il suo «Chi sei» diventerebbe anche il tuo su tutti i tuoi dispositivi.
@@ -432,14 +438,15 @@ Un'app installata dal browser non può mettere widget nella schermata Home. Può
 ## 27. 📨 Ferie degli OPS L3 nella cartella condivisa (sul PC)
 
 Chi usa l'app con la cartella condivisa collegata vede nel 📊 Excel le ferie ✅ approvate che gli OPS L3 segnano nell'app, man
-mano che le segnano. Serve la cartella collegata (passo 7), quindi Chrome o Edge sul computer: l'app scaricata (il file `.html`)
-e quella installata fanno le stesse cose.
+mano che le segnano. Serve la cartella collegata (passo 7) (o la squadra del ☁️ cloud, passo 30, anche sul telefono), quindi
+Chrome o Edge sul computer: con la cartella l'app scaricata (il file `.html`) e quella installata fanno le stesse cose.
 
 **Per un OPS L3: condividere le tue**
-1. ☰ → **🔗 Cartella condivisa** → spunta **📨 Condivido le mie ferie con i colleghi**. Il browser chiede il permesso di
-   scrivere nella cartella: rispondi sì.
+1. ☰ → **🔗 Cartella condivisa** → spunta **📨 Condivido le mie ferie con i colleghi**. Con la cartella collegata il browser
+   chiede il permesso di scrivere nella cartella: rispondi sì.
 2. L'app scrive nella cartella, dentro `turni-ferie-L3`, un file con il tuo nome: solo i tuoi giorni di ferie e di ROL interi
-   ✅ **approvati**. Li vedono tutti quelli che usano l'app con la cartella.
+   ✅ **approvati**. Li vedono tutti quelli che usano l'app con la cartella. Nella squadra del ☁️ cloud (passo 30) gli stessi
+   giorni vanno anche lì.
    - Le ⏳ **da approvare** restano solo tue: non vanno nel file. Una ferie entra nel file quando la approvi ed esce se togli
      l'approvazione o la ferie.
    - Niente motivi, viaggi, ore di ROL, spese o rientri.
@@ -455,7 +462,7 @@ e quella installata fanno le stesse cose.
 - 🆕 = nuove; nell'📅 Anno c'è la riga «📨 N nuove ferie dei colleghi L3» («degli OPS L3» per un UTR), e **Sì, lo so** toglie
   il 🆕.
 - Dove il file dei turni dice già FE non cambia niente.
-- Sul telefono, e nei browser che non collegano la cartella, non si vedono: le date dei colleghi non vanno nel ☁️ cloud.
+- Sul telefono e nei browser senza cartella si vedono se il tuo account è nella squadra del ☁️ cloud (passo 30).
 
 **Da sapere**
 - I giorni ✅ li legge chiunque apra la cartella, come il file dei turni: la cartella va aperta solo alla squadra.
@@ -482,20 +489,79 @@ Ora:
 
 Dopo l'aggiornamento carica di nuovo il file dei turni (☰ → 📂 Carica il file dei turni, o 🔄 Controlla ora con la cartella collegata): da lì chi ha il nome su sfondo giallo non compare più in «Chi sei», 📊 Excel, 👥 Con te, CSV e coperture (tu resti, anche se il tuo nome è in giallo).
 
+## 30. 👥 La squadra nel cloud: file dei turni e ferie ✅ su tutti i dispositivi
+
+Ogni collega della squadra entra con il suo account, su PC e telefono, e trova da solo il file dei turni e le ferie ✅
+approvate che gli OPS L3 condividono: niente da caricare, niente cartella. Ognuno ha il suo piano nel suo account e gli
+altri non lo vedono. Le ferie e i ROL ⏳ da approvare restano solo nel piano di chi li mette.
+
+**Per Francesco, una volta (console di Firebase, progetto `moneyflow-661e7`)**
+1. **Regole**: Firestore Database → **Regole**. Togli il blocco di Turni di prima (`match /users/{uid}/turni/{doc} { … }`) e al suo
+   posto incolla le righe di `firestore.rules` tra `// ---- Turni: inizio ----` e `// ---- Turni: fine ----`, dentro
+   `match /databases/{database}/documents { … }`. Le regole dell'altra app restano come sono. **Pubblica**.
+2. **Gli account**: Authentication → **Utenti** → **Aggiungi utente**: l'email del collega e una password provvisoria.
+3. **Chi è nella squadra**: copia l'**UID utente** dell'account dalla tabella degli utenti. Firestore Database → **Dati** →
+   **+ Avvia raccolta** → ID raccolta `turniAmmessi` → ID documento: incolla l'UID → campo `nome`, tipo *string*, valore il nome
+   del collega (serve solo a te) → **Salva**. Per gli altri: apri `turniAmmessi` → **+ Aggiungi documento**. Metti anche il tuo account.
+4. **Chi manda il file a tutti**: nel tuo documento di `turniAmmessi` aggiungi il campo `file`, tipo *boolean*, valore `true`. Il file
+   che la tua app legge dalla cartella condivisa, o che carichi a mano, va a tutta la squadra. Puoi darlo anche a un collega con la
+   cartella, per quando non ci sei.
+5. **Pubblica la cartella `pwa` dove la pubblichi adesso, allo stesso indirizzo**: <https://paolos74.github.io/Turnistica/>, il
+   repository GitHub `Turnistica` (il `firebase-config.js` dello zip è già il tuo). Non mettere mai nel repository il file dei turni
+   `.xlsx`, i CSV o le copie del piano: l'indirizzo è pubblico.
+6. Apri l'app sul PC con la cartella collegata e accedi: ☰ → ☁ Cloud dice **👥 Sei nella squadra**.
+7. Manda a ogni collega l'indirizzo dell'app, la sua email e la password provvisoria.
+
+Togliere qualcuno: cancella il suo documento in `turniAmmessi` (e, se vuoi, disattiva l'account in Authentication → Utenti). Da lì
+non legge più niente della squadra; il suo piano resta suo.
+
+**Per un collega**
+1. Apri l'indirizzo dell'app sul telefono e sul PC; se vuoi installala (passo 3).
+2. Tocca **Accedi al cloud** (o ☰ → ☁ Cloud) e scrivi l'email e la password che ti ha dato Francesco. **Password dimenticata?** ti
+   manda l'email per cambiarla.
+3. Il file dei turni arriva da solo. Rispondi a **👋 Chi sei?** e a **🧭 Cosa ti serve?** (una volta sola).
+4. Sugli altri tuoi dispositivi accedi con lo stesso account: arriva anche il tuo piano.
+5. **OPS L3**: ☰ → 🔗 Cartella condivisa → **📨 Condivido le mie ferie con i colleghi**. Le ferie ✅ approvate e i ROL di un giorno li
+   vedono i colleghi della squadra, anche sul telefono; le ⏳ restano tue.
+
+**Da sapere**
+- **Vince il file più nuovo**, per la data del file `.xlsx`. Un file più vecchio di quello della squadra non lo prende nessun
+  dispositivo, né dalla cartella né caricato a mano, e l'app lo dice. Per rimettere un file più vecchio aprilo in Excel e salvalo:
+  diventa il più nuovo.
+- Solo un account con `file: true` manda il file a tutti; il file che un collega carica a mano resta sul suo dispositivo.
+- **Un account fuori dalla squadra** (non in `turniAmmessi`, anche uno che si è registrato da solo nell'altra app): ☁ Cloud dice
+  **👥 Questo account non è nella squadra** con il suo codice (UID). Il suo piano si salva come prima; il file della squadra e le
+  ferie dei colleghi no.
+- Per chi è nella squadra non c'è più «Salva nel cloud anche il file dei turni» (passo 8): il file arriva dalla squadra.
+- La cartella condivisa sul PC va come prima. Le ferie 📨 della cartella (di chi usa ancora `Turni-2027.html`) e quelle del cloud si
+  vedono insieme; per ogni collega vale la più recente.
+- **Gratis**: Firebase resta nel piano Spark, senza carta e senza Blaze; servono solo Authentication (email e password) e Firestore.
+  Per 20 persone con 2 dispositivi la stima è circa 5.500 letture su 50.000 al giorno, 350 scritture su 20.000, meno di 25 MB su
+  1 GiB e circa 2,6 GB su 10 GiB al mese di traffico (dipende da quanto è grande il file dei turni). Se una quota finisce il cloud
+  si ferma, **senza costi**: letture e scritture ripartono verso le 9 del mattino (la mezzanotte della California), il traffico il
+  mese dopo. Intanto l'app va sul dispositivo; quando il cloud torna, ☁ → 🔄 Sincronizza ora. I numeri veri sono in Firestore
+  Database → **Utilizzo**.
+- **Chiave API con restrizioni**: se in Google Cloud console → API e servizi → Credenziali la tua chiave ha restrizioni «Referrer
+  HTTP», aggiungi l'indirizzo attuale dell'app, `https://paolos74.github.io/*`, se no l'accesso al cloud non va.
+- **Regole dell'altra app**: le regole di Firestore si sommano. Se tra quelle dell'altra app c'è un blocco che apre tutto il
+  database a chiunque abbia fatto l'accesso (per esempio `match /{document=**} { allow read, write: if request.auth != null; }`),
+  vale anche per i documenti di Turni e la squadra non serve più a niente: restringilo alle raccolte dell'altra app.
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
 - **Manifest**: nome "Turni · ferie e ROL", nome breve "Turni", `display: standalone`, `orientation: any` (l'app ha anche la vista PC e tablet), `id` e `start_url` = `./` (vale in qualsiasi cartella del sito), `theme_color` `#ffffff` (la barra di stato finché la pagina non mette il suo colore: `meta theme-color` segue il tema, `#ffffff` chiaro, `#1f1f1d` scuro) e sfondo `#faf9f5`; le icone restano terracotta `#d97757`.
 - **Icone**: calendario bianco su terracotta, 192 e 512 px, 512 px "maskable" per Android, 180 px per iPhone.
 - **Cache**: l'app prima dalla rete e poi dalla cache (aggiornamenti all'apertura; la pagina si chiede alla rete come `no-cache`, così non torna una copia vecchia dalla cache del browser); `firebase-config.js` sempre prima dalla rete, così una configurazione nuova vale subito. I file del Firebase SDK si salvano in cache al primo uso: il cloud riparte anche offline. Le chiamate a Firebase Auth e Firestore non passano dalla cache.
-- **Hosting**: Netlify (trascini la cartella, https gratis, aggiornamento sullo stesso indirizzo).
+- **Hosting**: GitHub Pages, <https://paolos74.github.io/Turnistica/> (https gratis, aggiornamento sullo stesso indirizzo). Manifest, scorciatoie e service worker usano indirizzi relativi (`./`), quindi l'app va anche in una sottocartella del sito. Netlify resta un'alternativa (passo 2).
 - **Tasto ☁ Cloud**: ultima voce del menu ☰ (con il pallino di stato), più "Accedi al cloud" nella schermata iniziale di un dispositivo nuovo. Nessun tasto in più sulla schermata principale.
 - **Rete**: l'app contatta solo il Firebase SDK (`www.gstatic.com/firebasejs/`) e i servizi Firebase, e solo con il cloud configurato. La cartella condivisa si legge sul PC, senza rete in più.
 - **«Chi sei»**: `cfg.meOk` nelle regole salvate (anche nel cloud), `false` su un dispositivo nuovo o dopo regole illeggibili. Le regole salvate dalle versioni di prima hanno il nome ma non `meOk`: contano come scelta già fatta, così Francesco non deve rispondere. OP MGR non si sceglie: non ha un gruppo di copertura.
 - **OPS L3**: stessa regola di copertura degli UTR dentro il gruppo di chi sei; i dati salvati dalle versioni di prima hanno già il gruppo L3 e i suoi codici, quindi un L3 si sceglie senza ricaricare il file.
 - **Cartella condivisa**: `showDirectoryPicker` (Chrome ed Edge sul computer). Il collegamento sta in IndexedDB `turni_app_link`, solo su quel dispositivo; avvisi e storico in `cfg.fileLog`, la cartella vista dagli altri dispositivi in `cfg.fileLink`. Al massimo 30 versioni e 40 tuoi giorni per versione: 37,7 KB nel documento `state` nel caso peggiore (il limite è 1 MB). Nessuna chiave localStorage e nessun campo Firestore nuovo.
-- **File nel cloud**: `cfg.cloudData` spento di base per chi installa adesso; una scelta già salvata resta.
-- **📨 Ferie degli OPS L3**: `cfg.share = null | { on, who }` nelle regole di sempre (in `KEEP`: ↩️ ↪️ e una copia riaperta non lo toccano; il `fp` delle versioni di prima lo toglie `migrateCfg`). File `turni-ferie-L3/<nome come nel file>.json` = `{ v: 1, name, year, days: [giorni ✅], at }`, scritto solo da un OPS L3 con la condivisione accesa; i giorni ⏳ non si scrivono mai. Lo legge chiunque abbia la cartella collegata (`TurniCore.readShared`): il blocco `pend` delle versioni di prima si ignora e la scrittura dopo del suo OPS L3 lo toglie; gli altri file della sottocartella non si leggono né si toccano. Le date dei colleghi stanno solo in memoria (`PEER`; `fd()` le conta nelle coperture di un L3, un UTR le vede nelle colonne OPS L3 dell'Excel e i suoi numeri non cambiano); in IndexedDB `turni_app_link` la chiave `seen` (i giorni già visti, per persona) per il 🆕. Nessuna chiave localStorage, nessun campo Firestore, nessuna libreria.
+- **File nel cloud**: `cfg.cloudData` spento di base per chi installa adesso; una scelta già salvata resta; per la squadra non si usa (passo 30).
+- **📨 Ferie degli OPS L3**: `cfg.share = null | { on, who }` nelle regole di sempre (in `KEEP`: ↩️ ↪️ e una copia riaperta non lo toccano; il `fp` delle versioni di prima lo toglie `migrateCfg`). File `turni-ferie-L3/<nome come nel file>.json` = `{ v: 1, name, year, days: [giorni ✅], at }`, scritto solo da un OPS L3 con la condivisione accesa; i giorni ⏳ non si scrivono mai. Lo legge chiunque abbia la cartella collegata (`TurniCore.readShared`): il blocco `pend` delle versioni di prima si ignora e la scrittura dopo del suo OPS L3 lo toglie; gli altri file della sottocartella non si leggono né si toccano. Le date dei colleghi stanno solo in memoria (`PEER`; `fd()` le conta nelle coperture di un L3, un UTR le vede nelle colonne OPS L3 dell'Excel e i suoi numeri non cambiano); in IndexedDB `turni_app_link` la chiave `seen` (i giorni già visti, per persona) per il 🆕. Con la squadra anche `turniFerie/{uid}` nel cloud, stessa forma; per collega vale il più recente (`at`). Nessuna chiave localStorage, nessuna libreria.
+- **👥 Squadra**: documenti nuovi solo con il nome `turni…`, il resto del database non cambia. `turniAmmessi/{uid}` = `{ nome, file? }`, scritto solo nella console (le regole non lo fanno scrivere a nessun account); l'app legge solo il suo. `turniSquadra/file` = `{ v: 1, json, source, loadedAt, mod, size, by, device, savedAt }`, lo leggono gli account in `turniAmmessi` e lo scrive solo uno con `file: true`. `turniFerie/{uid}` = `{ v: 1, name, year, days, at }` (come il file della cartella), lo leggono gli account in `turniAmmessi` e lo scrive solo il suo. `users/{uid}/turni/state` resta il piano di ognuno. `mod` (la data del `.xlsx`) è anche nel file salvato, `turni_app_data_v1`: un campo in più, che `fileKey` e le copie vecchie non guardano. Vince `mod`, poi `loadedAt`; le regole rifiutano un `mod` più vecchio. `users/{uid}/turni/data` (`pushData`) solo per gli account fuori dalla squadra. Regole provate solo con il Firebase finto di `tests/pwa/`, non con quello vero.
 - **ROL ed ex festività**: `cfg.rolMonth` resta ROL + ex festività (il vecchio valore unico) e `cfg.exfMonth` è la parte di ex festività; un mese della busta paga è `{ rol, exf }`, con `exf` solo se scritto. Così le copie vecchie leggono il totale giusto.
 - **Turno scoperto**: `TurniCore.build(data, plan, cfg, raw, oggi)`; l'avviso finisce con l'approvazione (`plan.appr`, il campo di sempre) o dal giorno dopo.
 - **ROL a ore**: `plan.rolh[giorno] = { h, at?, why? }` nel piano di sempre (dentro lo stato): `h` a passi di 0,5 da 0,5 al turno meno 0,5, `at: "s"` = a inizio turno, `why` ≤ 40 caratteri. L'approvazione è `plan.appr[giorno]`, come per le ferie. Nessuna chiave localStorage e nessun campo Firestore nuovo; le copie vecchie copiano il piano così com'è e tengono `rolh`.
