@@ -115,15 +115,33 @@ passare all'anno nuovo lo carichi a mano) né i file `~$…` che Excel crea ment
 quando premi **🔄 Controlla ora** (☰ → 🔗 Cartella condivisa). Se il file non è cambiato non lo rilegge.
 
 **Cosa ti segnala.** Nell'📅 Anno, sopra il riquadro del giorno, compare **📂 Il file dei turni è cambiato** con:
+- **✍️ Ultima modifica di Mario Rossi**: chi ha salvato il file, come lo scrive il file stesso (in Excel è File → Informazioni →
+  «Ultima modifica di»). Se il file non lo dice: **✍️ Il file non dice chi l'ha modificato**. Con più versioni insieme:
+  **✍️ Ultime modifiche di …** con i nomi, e «1 senza nome» per ogni versione senza un nome da mostrare (il file non lo dice,
+  nome in giallo, versione letta prima di questo aggiornamento): il nome di una versione non passa mai a un'altra;
 - i tuoi giorni cambiati, prima → dopo; toccane uno per aprirlo;
 - **✏️ c'è una tua modifica** quando il file cambia un giorno dove hai ferie, uno scambio, una copertura o un viaggio. L'app non cambia e non toglie niente del tuo piano: controlla tu quel giorno;
 - **⚠️ nessuno ti copre** o **✅ ora sei coperto** per le ferie e le ROL che hai messo;
 - quanti turni dei colleghi sono cambiati («3 turni dei colleghi»), senza nomi: i loro turni li vedi in 📊 Excel.
 
-Più versioni non ancora viste compaiono insieme. Anche un file caricato a mano viene confrontato così.
+Più versioni non ancora viste compaiono insieme. Anche un file caricato a mano viene confrontato così. Il messaggio in basso
+dice quanti tuoi turni sono cambiati e chi ha salvato il file («… · ✍️ Mario Rossi»).
 
 **«Sì, lo so».** L'avviso sparisce, anche sugli altri dispositivi collegati al ☁️ cloud, e i cambi vanno in ☰ → ⚙️ Regole
-→ 📂 Cartella condivisa → **🕘 Storico dei cambi del file**. Lo storico tiene le ultime 30 versioni.
+→ 📂 Cartella condivisa → **🕘 Storico dei cambi del file**, ogni versione con il suo nome («… · ✍️ Mario Rossi»). Lo storico
+tiene le ultime 30 versioni.
+
+**Chi l'ha cambiato: da sapere**
+- Il nome è uno per versione: chi ha salvato il file per ultimo. Il file non dice chi ha cambiato ogni casella: se tra due
+  controlli l'hanno salvato in due, l'app vede i cambi di tutti e due insieme e solo il nome dell'ultimo. Per questo il nome
+  non sta accanto a ogni giorno.
+- Con OneDrive o SharePoint il nome è quello dell'account Office di chi ha salvato, anche da Excel nel browser. La colonna
+  «Modificato da» di SharePoint non è dentro il file e l'app non la vede.
+- Un file scritto da un programma (un'esportazione) spesso non ha il nome, e l'app lo dice; qualche programma ricopia quello del
+  modello da cui parte. L'app mostra quello che c'è nel file, come Excel; non indovina mai un nome.
+- Chi ha il nome in giallo nel file (passo 29) non compare neanche qui.
+- Il nome va nel tuo piano, uno per versione, così lo vedi anche sul telefono e nello storico. Nessun altro nome dei colleghi.
+- Le versioni lette prima di questo aggiornamento restano senza nome.
 
 **Limiti del browser**
 - Serve **Chrome o Edge su un computer**. Firefox, Safari, Android e iPhone non sanno collegare una cartella: ⚙️ Regole lo dice, e il file si carica a mano da ☰ → 📂 Carica il file dei turni, come prima.
@@ -135,13 +153,14 @@ Più versioni non ancora viste compaiono insieme. Anche un file caricato a mano 
 
 **Sul telefono e sugli altri dispositivi**
 - Il file nuovo arriva dal ☁️ cloud della squadra (passo 30), o con «Salva nel cloud anche il file dei turni» acceso (passo 8).
-- L'avviso dei cambi arriva comunque, perché sta nel tuo piano (solo i tuoi giorni, nessun nome). Se lì c'è ancora il file di prima, l'avviso dice **«📱 Qui c'è ancora il file di prima…»**: caricalo a mano.
+- L'avviso dei cambi arriva comunque, perché sta nel tuo piano (solo i tuoi giorni e chi ha salvato il file). Se lì c'è ancora il file di prima, l'avviso dice **«📱 Qui c'è ancora il file di prima…»**: caricalo a mano.
+- Ad app chiusa non arriva niente: un avviso sul telefono con l'app chiusa vorrebbe un server che manda le notifiche, fuori dal piano gratuito di Firebase. Appena apri l'app il file nuovo arriva in pochi secondi, con il messaggio in basso e l'avviso nell'Anno; un avviso non ancora visto resta lì finché non premi «Sì, lo so».
 - ⚙️ Regole dice su quale computer è collegata la cartella e quando è stata controllata. Dopo più di 24 ore senza controlli nell'Anno compare **📂 Cartella controllata ieri** (o «… n giorni fa»): apri l'app sul PC.
 
 ## 8. ☁️ Il file dei turni nel cloud: prima di accenderlo
 
 Il file dei turni contiene **i nomi e i turni dei colleghi** e dati dell'azienda. Per questo il cloud salva di base **solo
-il tuo piano**: regole, ferie, scambi, «Chi sei», avvisi dei cambi del file.
+il tuo piano**: regole, ferie, scambi, «Chi sei», avvisi dei cambi del file (con il nome di chi ha salvato ogni versione).
 
 - Se il tuo account è nella squadra (passo 30) questa scelta non c'è: il file arriva dalla squadra.
 - Il file va nel cloud solo se in ☰ → ☁ Cloud accendi **«Salva nel cloud anche il file dei turni»**. Sotto c'è l'avviso «⚠️ Il file contiene i turni dei colleghi e dati dell'azienda: accendilo solo se puoi tenerli nel tuo account.» Accendilo solo se le regole della tua azienda lo permettono.
@@ -525,6 +544,9 @@ non legge più niente della squadra; il suo piano resta suo.
    vedono i colleghi della squadra, anche sul telefono; le ⏳ restano tue.
 
 **Da sapere**
+- **Chi ha cambiato il file**: quando arriva un file nuovo, ognuno vede i suoi giorni cambiati e ✍️ chi ha salvato il file
+  (passo 7), anche sul telefono e anche un OPS L3: il nome viaggia dentro il file della squadra. Il `by` del documento
+  `turniSquadra/file` è un'altra cosa: è l'account che l'ha mandato al cloud (di solito il tuo).
 - **Vince il file più nuovo**, per la data del file `.xlsx`. Un file più vecchio di quello della squadra non lo prende nessun
   dispositivo, né dalla cartella né caricato a mano, e l'app lo dice. Per rimettere un file più vecchio aprilo in Excel e salvalo:
   diventa il più nuovo.
@@ -558,7 +580,8 @@ non legge più niente della squadra; il suo piano resta suo.
 - **Rete**: l'app contatta solo il Firebase SDK (`www.gstatic.com/firebasejs/`) e i servizi Firebase, e solo con il cloud configurato. La cartella condivisa si legge sul PC, senza rete in più.
 - **«Chi sei»**: `cfg.meOk` nelle regole salvate (anche nel cloud), `false` su un dispositivo nuovo o dopo regole illeggibili. Le regole salvate dalle versioni di prima hanno il nome ma non `meOk`: contano come scelta già fatta, così Francesco non deve rispondere. OP MGR non si sceglie: non ha un gruppo di copertura.
 - **OPS L3**: stessa regola di copertura degli UTR dentro il gruppo di chi sei; i dati salvati dalle versioni di prima hanno già il gruppo L3 e i suoi codici, quindi un L3 si sceglie senza ricaricare il file.
-- **Cartella condivisa**: `showDirectoryPicker` (Chrome ed Edge sul computer). Il collegamento sta in IndexedDB `turni_app_link`, solo su quel dispositivo; avvisi e storico in `cfg.fileLog`, la cartella vista dagli altri dispositivi in `cfg.fileLink`. Al massimo 30 versioni e 40 tuoi giorni per versione: 37,7 KB nel documento `state` nel caso peggiore (il limite è 1 MB). Nessuna chiave localStorage e nessun campo Firestore nuovo.
+- **Cartella condivisa**: `showDirectoryPicker` (Chrome ed Edge sul computer). Il collegamento sta in IndexedDB `turni_app_link`, solo su quel dispositivo; avvisi e storico in `cfg.fileLog`, la cartella vista dagli altri dispositivi in `cfg.fileLink`. Al massimo 30 versioni e 40 tuoi giorni per versione: 37,7 KB nel documento `state` nel caso peggiore, circa 40 KB con i nomi di chi ha salvato (80 caratteri al massimo per versione; il limite è 1 MB). Nessuna chiave localStorage e nessun campo Firestore nuovo.
+- **✍️ Chi ha salvato il file**: `parseXlsx` legge `cp:lastModifiedBy` di `docProps/core.xml` (la parte che Excel riscrive a ogni salvataggio; `dc:creator` no, è chi l'ha creato) e lo mette in `data.savedBy` (`""` se il file non lo dice o non si legge). Non entra in `fileKey`: lo stesso contenuto salvato da un altro resta la stessa versione. `takeFile` mette `by` in fondo alla voce di `cfg.fileLog` con `TurniCore.authorOf`: niente `by` per un nome in giallo (stesse parole in qualsiasi ordine, o almeno due parole dell'uno tutte nell'altro; una sola parola in comune non basta) o per un file letto da una versione di prima, `""` se il file non lo dice. È l'unico nome nello stato, uno per versione, mai per giorno. Con più versioni nell'avviso, quelle senza un nome da mostrare contano tutte in «N senza nome»: il nome di una versione non passa a un'altra. Sul telefono della squadra arriva dentro il `json` di `turniSquadra/file`. Nessuna chiave localStorage, nessun campo Firestore nuovo e nessuna regola cambiata; le copie vecchie ignorano `savedBy` e tolgono `by` quando riscrivono lo storico (`mergeLog` lo tiene da chi ce l'ha).
 - **File nel cloud**: `cfg.cloudData` spento di base per chi installa adesso; una scelta già salvata resta; per la squadra non si usa (passo 30).
 - **📨 Ferie degli OPS L3**: `cfg.share = null | { on, who }` nelle regole di sempre (in `KEEP`: ↩️ ↪️ e una copia riaperta non lo toccano; il `fp` delle versioni di prima lo toglie `migrateCfg`). File `turni-ferie-L3/<nome come nel file>.json` = `{ v: 1, name, year, days: [giorni ✅], at }`, scritto solo da un OPS L3 con la condivisione accesa; i giorni ⏳ non si scrivono mai. Lo legge chiunque abbia la cartella collegata (`TurniCore.readShared`): il blocco `pend` delle versioni di prima si ignora e la scrittura dopo del suo OPS L3 lo toglie; gli altri file della sottocartella non si leggono né si toccano. Le date dei colleghi stanno solo in memoria (`PEER`; `fd()` le conta nelle coperture di un L3, un UTR le vede nelle colonne OPS L3 dell'Excel e i suoi numeri non cambiano); in IndexedDB `turni_app_link` la chiave `seen` (i giorni già visti, per persona) per il 🆕. Con la squadra anche `turniFerie/{uid}` nel cloud, stessa forma; per collega vale il più recente (`at`). Nessuna chiave localStorage, nessuna libreria.
 - **👥 Squadra**: documenti nuovi solo con il nome `turni…`, il resto del database non cambia. `turniAmmessi/{uid}` = `{ nome, file? }`, scritto solo nella console (le regole non lo fanno scrivere a nessun account); l'app legge solo il suo. `turniSquadra/file` = `{ v: 1, json, source, loadedAt, mod, size, by, device, savedAt }`, lo leggono gli account in `turniAmmessi` e lo scrive solo uno con `file: true`. `turniFerie/{uid}` = `{ v: 1, name, year, days, at }` (come il file della cartella), lo leggono gli account in `turniAmmessi` e lo scrive solo il suo. `users/{uid}/turni/state` resta il piano di ognuno. `mod` (la data del `.xlsx`) è anche nel file salvato, `turni_app_data_v1`: un campo in più, che `fileKey` e le copie vecchie non guardano. Vince `mod`, poi `loadedAt`; le regole rifiutano un `mod` più vecchio. `users/{uid}/turni/data` (`pushData`) solo per gli account fuori dalla squadra. Regole provate solo con il Firebase finto di `tests/pwa/`, non con quello vero.
