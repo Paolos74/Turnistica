@@ -118,28 +118,50 @@ quando premi **🔄 Controlla ora** (☰ → 🔗 Cartella condivisa). Se il fil
 - **✍️ Ultima modifica di Mario Rossi**: chi ha salvato il file, come lo scrive il file stesso (in Excel è File → Informazioni →
   «Ultima modifica di»). Se il file non lo dice: **✍️ Il file non dice chi l'ha modificato**. Con più versioni insieme:
   **✍️ Ultime modifiche di …** con i nomi, e «1 senza nome» per ogni versione senza un nome da mostrare (il file non lo dice,
-  nome in giallo, versione letta prima di questo aggiornamento): il nome di una versione non passa mai a un'altra;
+  versione letta prima di questo aggiornamento): il nome di una versione non passa mai a un'altra;
 - i tuoi giorni cambiati, prima → dopo; toccane uno per aprirlo;
+- **💬** quando su un tuo giorno cambia solo il commento del file (nuovo, cambiato o tolto): «mar 1 giu AM · 💬 esce alle 12:00» (passo 31);
 - **✏️ c'è una tua modifica** quando il file cambia un giorno dove hai ferie, uno scambio, una copertura o un viaggio. L'app non cambia e non toglie niente del tuo piano: controlla tu quel giorno;
 - **⚠️ nessuno ti copre** o **✅ ora sei coperto** per le ferie e le ROL che hai messo;
 - quanti turni dei colleghi sono cambiati («3 turni dei colleghi»), senza nomi: i loro turni li vedi in 📊 Excel.
 
 Più versioni non ancora viste compaiono insieme. Anche un file caricato a mano viene confrontato così. Il messaggio in basso
-dice quanti tuoi turni sono cambiati e chi ha salvato il file («… · ✍️ Mario Rossi»).
+dice quanti tuoi turni sono cambiati e chi ha salvato il file («… · ✍️ Mario Rossi»). Con la 👥 squadra (passo 30) il file
+della cartella va da solo a tutti, uno caricato a mano solo se rispondi «Sì».
 
-**«Sì, lo so».** L'avviso sparisce, anche sugli altri dispositivi collegati al ☁️ cloud, e i cambi vanno in ☰ → ⚙️ Regole
-→ 📂 Cartella condivisa → **🕘 Storico dei cambi del file**, ogni versione con il suo nome («… · ✍️ Mario Rossi»). Lo storico
-tiene le ultime 30 versioni.
+**Segnati nel calendario.** Ogni giorno dell'avviso ha l'**angolo in basso a sinistra piegato** (prugna; rosa nel tema scuro),
+lo stesso dei giorni elencati nell'avviso, finché non premi «Sì, lo so»:
+- nell'📅 **Anno** la casella mostra il turno di adesso, con l'angolo; la legenda dice «cambiato nel file»;
+- nel **mese ingrandito** sopra il turno c'è anche il cambio, «AM→PM» (su caselle strette solo il turno di prima, barrato; se
+  in altezza non c'è posto, solo l'angolo);
+- nella **tua colonna di 📊 Excel** «AM→PM»; sopra la griglia «N tuoi giorni cambiati nel file» con un altro **Sì, lo so**;
+- toccando il giorno (o con il mouse sopra) il riquadro del giorno dice tutti i passaggi, per esempio **📂 Cambiato nel file:
+  AM → PM → NS**, e **✍️ file salvato da Mario Rossi, poi da Anna Bianchi**.
+
+Le colonne dei colleghi non hanno segni: l'avviso conta solo quanti loro turni cambiano. Con più versioni non viste lo stesso
+giorno mostra il turno di prima della prima e quello dopo l'ultima (AM → NS), il riquadro del giorno tutti i passaggi. Un giorno
+che una versione dopo rimette com'era non è più segnato (lo storico tiene le due versioni). Sulle caselle più piccole, se il
+codice del turno tocca l'angolo l'angolo si fa più piccolo; se non basta, il codice non si vede (il turno resta nel colore, nel
+giorno aperto e nel mese ingrandito). Le barrette in basso (notte la sera, ore di ROL) partono dopo l'angolo: quella delle ore di
+ROL resta lunga quanto le ore, sulla parte libera della casella. Su un OPS L3 i segni sono sui suoi giorni e nella sua colonna.
+
+**«Sì, lo so».** Vale per tutti i giorni insieme. L'avviso e i segni spariscono, anche sugli altri dispositivi collegati al ☁️
+cloud, e i cambi vanno in ☰ → ⚙️ Regole → 📂 Cartella condivisa → **🕘 Storico dei cambi del file**, ogni versione con il suo
+nome («… · ✍️ Mario Rossi»). Lo storico tiene le ultime 30 versioni.
+
+Ogni versione del file conta una volta sola, anche quando il PC e il telefono la confrontano con file diversi (per esempio sul
+PC c'è ancora un file caricato a mano a cui hai risposto «No», passo 30): l'avviso la conta una volta, il riquadro del giorno
+mostra il cambio una volta, e il «Sì, lo so» dato su un dispositivo vale anche sull'altro, anche se lo apri dopo.
 
 **Chi l'ha cambiato: da sapere**
 - Il nome è uno per versione: chi ha salvato il file per ultimo. Il file non dice chi ha cambiato ogni casella: se tra due
-  controlli l'hanno salvato in due, l'app vede i cambi di tutti e due insieme e solo il nome dell'ultimo. Per questo il nome
-  non sta accanto a ogni giorno.
+  controlli l'hanno salvato in due, l'app vede i cambi di tutti e due insieme e solo il nome dell'ultimo. Per questo accanto a
+  un giorno l'app scrive solo «file salvato da …» (chi ha salvato la versione che l'ha cambiato), mai «cambiato da …».
 - Con OneDrive o SharePoint il nome è quello dell'account Office di chi ha salvato, anche da Excel nel browser. La colonna
   «Modificato da» di SharePoint non è dentro il file e l'app non la vede.
 - Un file scritto da un programma (un'esportazione) spesso non ha il nome, e l'app lo dice; qualche programma ricopia quello del
   modello da cui parte. L'app mostra quello che c'è nel file, come Excel; non indovina mai un nome.
-- Chi ha il nome in giallo nel file (passo 29) non compare neanche qui.
+- Anche un interim (nome in giallo nel file, passo 29) compare qui con il suo nome, come gli altri.
 - Il nome va nel tuo piano, uno per versione, così lo vedi anche sul telefono e nello storico. Nessun altro nome dei colleghi.
 - Le versioni lette prima di questo aggiornamento restano senza nome.
 
@@ -153,7 +175,7 @@ tiene le ultime 30 versioni.
 
 **Sul telefono e sugli altri dispositivi**
 - Il file nuovo arriva dal ☁️ cloud della squadra (passo 30), o con «Salva nel cloud anche il file dei turni» acceso (passo 8).
-- L'avviso dei cambi arriva comunque, perché sta nel tuo piano (solo i tuoi giorni e chi ha salvato il file). Se lì c'è ancora il file di prima, l'avviso dice **«📱 Qui c'è ancora il file di prima…»**: caricalo a mano.
+- L'avviso dei cambi e i segni sui giorni arrivano comunque, perché stanno nel tuo piano (solo i tuoi giorni e chi ha salvato il file). Se lì c'è ancora il file di prima, l'avviso dice **«📱 Qui c'è ancora il file di prima…»**: caricalo a mano (fino ad allora la casella mostra il turno del file di prima, con l'angolo e il cambio nel riquadro del giorno).
 - Ad app chiusa non arriva niente: un avviso sul telefono con l'app chiusa vorrebbe un server che manda le notifiche, fuori dal piano gratuito di Firebase. Appena apri l'app il file nuovo arriva in pochi secondi, con il messaggio in basso e l'avviso nell'Anno; un avviso non ancora visto resta lì finché non premi «Sì, lo so».
 - ⚙️ Regole dice su quale computer è collegata la cartella e quando è stata controllata. Dopo più di 24 ore senza controlli nell'Anno compare **📂 Cartella controllata ieri** (o «… n giorni fa»): apri l'app sul PC.
 
@@ -181,7 +203,8 @@ L'app va bene per ogni UTR Manager e OPS L3 del file. Ognuno usa la sua copia, s
 
 **La prima volta (per il collega)**
 1. Carica il file dei turni, o collega la cartella condivisa (passo 7).
-2. **👋 Chi sei?** compare una volta sola su quel dispositivo, con due gruppi: **🧑‍💼 UTR Manager** e **🦺 OPS L3**. Scegli il tuo nome.
+2. **👋 Chi sei?** compare una volta sola su quel dispositivo, con due gruppi: **🧑‍💼 UTR Manager**, solo i manager che usano l'app (Francesco Paolo Schiavo e Jacopo Strino, come li scrive il file), e **🦺 OPS L3**, tutti. Scegli il tuo nome. Gli interim (nome in giallo nel file, passo 29) non ci sono mai.
+   **Un altro UTR Manager**, che non è in elenco: tocca **✍️ Non sei qui?**, scrivi nome e cognome come nel file (anche «Cognome Nome» o in maiuscolo) e tocca **Avanti**. Se il nome non è nel file, o è di un interim, l'app scrive «Nome non trovato: scrivi nome e cognome come nel file». A un nuovo manager basta dire: «in Chi sei tocca ✍️ Non sei qui? e scrivi il tuo nome».
 3. Poi compare **🧭 Cosa ti serve?**, anche questa una volta sola. Tre risposte:
    - **🏠 Torno a casa nei giorni liberi**: scrivi la città e tocca Avanti. Si apre ⚙️ Regole per i turni dopo cui parti e, se vuoi, i prezzi di bus e parcheggio.
    - **💡 Voglio consigli per allungare i giorni liberi**: l'app conta i «riposi lunghi» e ti dà i 💡 Consigli. Si apre subito 📅 Anno.
@@ -189,11 +212,13 @@ L'app va bene per ogni UTR Manager e OPS L3 del file. Ognuno usa la sua copia, s
    Fatto: da qui l'app è pronta.
 4. Per cambiare idea: ⚙️ Regole → **🧭 Cosa ti serve** (le caselle «torno a casa nei giorni liberi» e «consigli per avere più giorni liberi di fila»), poi Salva. ↩ annulla la scelta.
 5. In 🏖️ Ferie e ROL → **⚙️ Quanto maturi** controlla ferie, ROL ed ex festività (di base 28 giorni l'anno, ROL 3,33 h ed ex festività 2,67 h al mese). Se in busta paga ROL ed ex festività sono una voce sola, togli la spunta «ex festività separate dalle ROL».
-6. Persona sbagliata? ⚙️ Regole → **👋 Chi sei**.
+6. Persona sbagliata? ⚙️ Regole → **👋 Chi sei**. Se il tuo nome l'hai scritto con **✍️ Non sei qui?**, lì c'è solo finché
+   resta scelto: scegliendo un altro nome e salvando, per tornare al tuo serve ☰ → **⬆ Riapri una copia** di un piano salvato
+   prima (☰ → **⬇ Salva una copia del piano**).
 
 **Per un OPS L3**
 - I turni si confrontano solo con gli altri OPS L3: il tuo AM o PM è coperto se un altro L3 fa lo stesso turno o CS, la tua notte solo se un altro L3 fa la notte. UTR e OP MGR non contano. Vale per il «!» del turno scoperto e per i consigli.
-- 📊 Excel mostra le colonne OPS L3 (la tua con «(tu)»; tocca la casella di un collega per provare uno scambio), le colonne OP MGR solo da vedere e la riga «Copertura L3». Le colonne UTR non ci sono, come un UTR non vede quelle L3.
+- 📊 Excel mostra prima le colonne OPS L3 (la tua con «(tu)»; tocca la casella di un collega per provare uno scambio), poi quelle degli UTR MANAGER, degli OP MGR, degli OTR e degli XMDO, solo da vedere, e alla fine «Copertura L3». Un UTR vede allo stesso modo le colonne OPS L3 dopo le sue (passo 31).
 - Scambi e «🙋 Mi copre» solo con altri OPS L3, con lo stesso controllo delle 11 ore di riposo.
 - «👥 Con te» elenca tutti quelli in turno con te: UTR, L3 e OP MGR.
 - Le copie dell'app di prima di questa versione non conoscono gli L3 e chiedono di nuovo «Chi sei» tra gli UTR: dagli questa versione.
@@ -344,7 +369,7 @@ I costi di un rientro sono due: il **biglietto del bus** (il «prezzo di un viag
 - In ⚙️ Regole, sotto il prezzo del viaggio: **🅿️ Parcheggio ogni 24 ore [ ] €**. Conta ogni 24 ore iniziate da quando lasci
   l'auto: se la lasci venerdì alle 8, alle 8:01 di sabato inizia il secondo giorno.
 - **Quando lasci e riprendi l'auto**, se non lo scrivi tu: alla fine dell'ultimo turno (dopo un PM, che finisce alle 22:30, alle
-  8 del primo giorno libero) e all'inizio del turno dopo (la notte inizia alle 23 del giorno prima). È una stima per eccesso.
+  8 del primo giorno libero) e all'inizio del turno dopo (la notte inizia la sera prima: la NSa alle 23, la NS alle 23:30). È una stima per eccesso.
 - **Cambi di prezzo**: ➕ Cambio di prezzo, poi nella tendina **bus** o **parcheggio**. Vale «dal giorno scritto, compreso»:
   ogni periodo di 24 ore prende il prezzo del giorno in cui inizia.
 - **Un rientro con orari veri o uno sconto**: tocca un giorno del rientro, ⋯ Altro, **🅿️ Parcheggio di questo rientro**:
@@ -448,8 +473,8 @@ Un'app installata dal browser non può mettere widget nella schermata Home. Può
   anche trascinare nella schermata Home, come un'icona a sé.
 - **Windows** (app installata con Chrome o Edge): tasto destro sull'icona nella barra delle applicazioni o nel menu Start.
 - **iPhone**: non ci sono, iOS non le dà alle app web.
-- **Oggi** apre l'📅 Anno con il giorno di oggi scelto e il suo riquadro aperto (se oggi non è nell'anno del file, apre l'Anno
-  e basta). **Consigli** e **Ferie e ROL** aprono quelle schede (senza 💡 Consigli nel tuo profilo, l'Anno). Vanno anche
+- **Oggi** apre l'📅 Anno con il giorno di oggi scelto e il suo riquadro aperto, come un tocco sulla riga **📍 Oggi** (passo 31;
+  se oggi non è nell'anno del file, apre l'Anno e basta). **Consigli** e **Ferie e ROL** aprono quelle schede (senza 💡 Consigli nel tuo profilo, l'Anno). Vanno anche
   senza rete e anche con l'app già aperta.
 - Arrivano con questa versione: su un'app già installata compaiono quando il telefono o il PC aggiornano l'app (di solito
   nei giorni dopo, aprendola con internet).
@@ -504,9 +529,19 @@ Ora:
 - **⏱️ ROL che restano il 31/12** resta com'era: ogni giorno dà un giorno a casa in più e quelle ore a fine anno restano,
   quindi può allungare anche un rientro con ferie (vedi il titolo).
 
-## 29. 🟨 Chi ha il nome in giallo nel file non si vede
+## 29. 🟨 Gli interim (nome in giallo nel file)
 
-Dopo l'aggiornamento carica di nuovo il file dei turni (☰ → 📂 Carica il file dei turni, o 🔄 Controlla ora con la cartella collegata): da lì chi ha il nome su sfondo giallo non compare più in «Chi sei», 📊 Excel, 👥 Con te, CSV e coperture (tu resti, anche se il tuo nome è in giallo).
+Chi ha il nome su sfondo giallo nella riga dei nomi fa quel ruolo per un periodo: è un interim. Da questa versione si vede e conta
+come gli altri, in ogni gruppo: turni, coperture, consigli, 📊 Excel, 👥 Con te e CSV, così si capisce chi c'è quando chiedi le ferie.
+- Il nome ha **🟨** davanti in 📊 Excel (con il mouse sopra «… · interim (in giallo nel file)»), in «👥 Con te» e nella riga del
+  riquadro del giorno **✅ Coperto da 🟨 La Rosa (CS)**: chi ti copre lo fa per un periodo. Anche in 🏖 Ferie e ROL, dove decidi le
+  ferie: «✅ coperto da 🟨 Rosa» sul periodo e sul giorno, «👥 🟨 Rosa, … nelle ore che lasci» con le ROL a ore. Nel CSV,
+  nell'elenco degli scambi e in due righe del riquadro del giorno («👥 Colleghi: …» nei giorni che non lavori, «👔 OP MGR in
+  notte: …») il nome è senza 🟨.
+- Non compare mai in **👋 Chi sei?** né in ⚙️ Regole: non usa l'app. Su un dispositivo dove era già stato scelto resta com'era.
+- «✍️ Ultima modifica di …» mostra anche il nome di un interim (passo 7).
+- Il 🟨 viene dal colore del file: se non lo vedi, carica di nuovo il file dei turni (☰ → 📂 Carica il file dei turni, o 🔄 Controlla
+  ora con la cartella collegata).
 
 ## 30. 👥 La squadra nel cloud: file dei turni e ferie ✅ su tutti i dispositivi
 
@@ -523,8 +558,11 @@ altri non lo vedono. Le ferie e i ROL ⏳ da approvare restano solo nel piano di
    **+ Avvia raccolta** → ID raccolta `turniAmmessi` → ID documento: incolla l'UID → campo `nome`, tipo *string*, valore il nome
    del collega (serve solo a te) → **Salva**. Per gli altri: apri `turniAmmessi` → **+ Aggiungi documento**. Metti anche il tuo account.
 4. **Chi manda il file a tutti**: nel tuo documento di `turniAmmessi` aggiungi il campo `file`, tipo *boolean*, valore `true`. Il file
-   che la tua app legge dalla cartella condivisa, o che carichi a mano, va a tutta la squadra. Puoi darlo anche a un collega con la
-   cartella, per quando non ci sei.
+   che la tua app legge dalla cartella condivisa va da solo a tutta la squadra. Uno che carichi a mano va solo se, su quel
+   dispositivo, rispondi **Sì, mandalo** alla domanda **👥 Lo mando alla squadra?**; con **No, solo qui**, chiudendo la domanda o
+   non rispondendo resta solo lì. Per questo puoi dare `file: true` a ogni collega che ha la cartella collegata sul PC, per quando
+   non ci sei: una sua bozza o copia personale caricata a mano non va agli altri senza il suo «Sì». Vale da quando la sua app è
+   aggiornata: una copia vecchia dell'app manda ancora anche il file caricato a mano.
 5. **Pubblica la cartella `pwa` dove la pubblichi adesso, allo stesso indirizzo**: <https://paolos74.github.io/Turnistica/>, il
    repository GitHub `Turnistica` (il `firebase-config.js` dello zip è già il tuo). Non mettere mai nel repository il file dei turni
    `.xlsx`, i CSV o le copie del piano: l'indirizzo è pubblico.
@@ -550,7 +588,12 @@ non legge più niente della squadra; il suo piano resta suo.
 - **Vince il file più nuovo**, per la data del file `.xlsx`. Un file più vecchio di quello della squadra non lo prende nessun
   dispositivo, né dalla cartella né caricato a mano, e l'app lo dice. Per rimettere un file più vecchio aprilo in Excel e salvalo:
   diventa il più nuovo.
-- Solo un account con `file: true` manda il file a tutti; il file che un collega carica a mano resta sul suo dispositivo.
+- Solo un account con `file: true` manda il file a tutti: quello della cartella da solo, quello caricato a mano solo dopo «Sì» su
+  quel dispositivo. Il file che carica a mano un collega senza `file: true` resta sul suo dispositivo.
+- **Hai risposto No e poi vuoi mandarlo**: caricalo di nuovo a mano e rispondi **Sì, mandalo** (🔄 Sincronizza ora non lo manda).
+  Se nella cartella arriva lo stesso file, va da solo. La domanda c'è solo quando l'app sa già che sei nella squadra: un file
+  caricato prima di accedere al cloud resta sul dispositivo finché non lo ricarichi. Sugli altri tuoi dispositivi l'avviso dei
+  cambi arriva lo stesso (è nel tuo piano) e dice **📱 Qui c'è ancora il file di prima**.
 - **Un account fuori dalla squadra** (non in `turniAmmessi`, anche uno che si è registrato da solo nell'altra app): ☁ Cloud dice
   **👥 Questo account non è nella squadra** con il suo codice (UID). Il suo piano si salva come prima; il file della squadra e le
   ferie dei colleghi no.
@@ -569,6 +612,60 @@ non legge più niente della squadra; il suo piano resta suo.
   database a chiunque abbia fatto l'accesso (per esempio `match /{document=**} { allow read, write: if request.auth != null; }`),
   vale anche per i documenti di Turni e la squadra non serve più a niente: restringilo alle raccolte dell'altra app.
 
+## 31. 👥 Tutti in Excel, 👋 Chi sei, 📍 Oggi, 💬 commenti e orari giusti
+
+**📊 Excel: tutti vedono tutti.** Prima il tuo gruppo (le tue caselle si cambiano, «(tu)»), poi l'altro tra UTR MANAGER e OPS L3,
+poi OP MGR, OTR e XMDO, e alla fine la copertura del tuo gruppo («Copertura UTR» o «Copertura L3»: conta chi può coprirti).
+Sul telefono è uguale: la griglia scorre di lato, la data resta ferma e si apre sulla tua colonna. Le caselle degli altri gruppi
+sono solo da vedere: toccarle non sceglie niente (se hanno un commento, lo dice).
+
+**🟨 Interim.** Si vedono e contano, con 🟨 davanti al nome (passo 29).
+
+**👋 Chi sei.** Tra gli UTR Manager solo Francesco Paolo Schiavo e Jacopo Strino, come li scrive il file (anche «SCHIAVO
+FRANCESCO PAOLO» o «Strino Jacopo»; una parola sola come «Strino» non basta), più tutti gli OPS L3; mai gli interim. Se nel file
+non c'è nessuno dei due, l'elenco ha tutti gli UTR Manager, come prima. Un altro manager usa **✍️ Non sei qui?** (passo 9).
+⚙️ Regole → «La tua colonna nel file» ha gli stessi nomi, più quello già scelto.
+
+**📍 Oggi.** La prima riga della colonna a destra (sul telefono la prima sotto la barra in alto) dice che giorno è e cosa fai,
+senza toccare il calendario:
+- «📍 Oggi mar 1 giu · ☀️ AM 06–14» (🌇 per il PM, 💼 per CS e gli altri turni);
+- «📍 Oggi dom 10 gen · libero · 🌙 stanotte alle 23:30 attacchi la notte»: un giorno libero che finisce con una notte non si
+  confonde con un riposo (con la NSa «alle 23»);
+- «🌙 notte fino alle 07:30», «🏖️ ferie ✅» (⏳ se da approvare), «⏱️ ROL ✅», «⏱️ PM, esci alle 19:30 (ROL 3 h)», «🔒 chiuso ·
+  2 Giugno», «✈️ Giappone»;
+- « · 💬» in fondo se il file ha un commento sulla tua casella di oggi (il testo con il mouse sopra).
+
+Segue il tuo piano (ferie, ROL, scambi, chiusure). Toccala per aprire il giorno di oggi, come la scorciatoia **Oggi** (passo 26).
+A mezzanotte, con l'app aperta, passa al giorno dopo; tornando nell'app un altro giorno anche. Fuori dall'anno del file non c'è.
+
+**💬 I commenti del file.** Le note e i commenti di Excel sulle caselle dei turni (una persona, un giorno), con le risposte:
+- nel riquadro del giorno, sotto il turno: **💬 Nel file: esce alle 12:00 · di Mario Rossi**, le risposte sotto con «↳»;
+- nel riquadro di un collega (toccando la sua casella in 📊 Excel) i suoi;
+- in 📊 Excel un **angolo in basso a destra** della casella, del colore del testo, con il commento nel suggerimento; un tocco (o un
+  clic) su una casella solo da vedere lo scrive in basso;
+- un commento nuovo, cambiato o tolto su un **tuo** giorno è una versione nuova del file: arriva dalla cartella e dalla squadra e
+  va nell'avviso 📂 con l'angolo prugna, finché non premi «Sì, lo so» (passo 7). Quelli dei colleghi si aggiornano senza avviso.
+
+Non si leggono i commenti sui titoli, sui nomi, sui conteggi, sulla colonna Note e sulle date. Un commento lungo si vede fino a
+300 caratteri, al massimo 5 per casella.
+
+**🕐 Gli orari giusti.** Ogni orario sullo schermo viene dagli orari dei codici: AM7 06–13, PM7 14:30–21:30, NS 23:30–07:30, NS7
+23:30–06:30, NSa 23–07 (anche «Nsa»), AM 06–14, CS 09–17, PM 14:30–22:30. Il riquadro del giorno dice «🌙 Notte · da dom 10 gen
+alle 23:30 a lun 11 gen alle 07:30», il mese ingrandito «dalle 23:30 di dom», il giorno prima «▬ Stasera alle 23:30 parte la
+notte». Ore, ROL a ore, 👥 Con te e le 11 ore di riposo usavano già questi orari. I codici come TRN e MAL restano senza orario.
+
+**Da sapere**
+- Nessun dato nuovo da salvare: i commenti e gli interim stanno dentro il file dei turni salvato, che resta sotto i 950.000
+  caratteri anche con un commento su ogni casella. Nessuna regola di Firebase da cambiare.
+- **Subito dopo l'aggiornamento** il file salvato non ha ancora i commenti. Sul PC con la cartella collegata l'app rilegge da sola,
+  una volta, lo stesso file della cartella («📂 Letto … dalla cartella»), se ha i turni del file che hai: arrivano i commenti,
+  senza avviso, e con la squadra il file va anche ai telefoni. Un file caricato a mano (anche sul telefono senza squadra) va
+  caricato di nuovo: ☰ → 📂 Carica il file dei turni.
+- Le copie dell'app di prima (il file `.html` vecchio, una PWA non ancora aggiornata) aprono i dati senza errori e li tengono,
+  ma non mostrano commenti, 🟨, «📍 Oggi» e la nuova «Chi sei» (lì gli interim restano nascosti). Una versione che cambia solo un
+  tuo commento lì è un avviso vuoto («Nessun tuo turno cambiato»), e su un account con un dispositivo vecchio e uno aggiornato la
+  copia vecchia può contare due volte una versione con commenti («(2 volte)»): aggiorna l'app su tutti i dispositivi.
+
 ## Scelte fatte (per chi mantiene l'app)
 
 - **Un solo sorgente**: `Turni-2027.html` (con `"pwa": false` resta il file da aprire con doppio clic). Questa cartella la genera `node tools/build-pwa.cjs`, che mette `"pwa": true`, il manifest, l'icona per iPhone e `firebase-config.js` (quello di `tools/firebase-config.mio.js`, o vuoto se manca: `--config` ne sceglie un altro), scrive `sw.js` e le icone e crea `Turni-PWA.zip`.
@@ -578,13 +675,14 @@ non legge più niente della squadra; il suo piano resta suo.
 - **Hosting**: GitHub Pages, <https://paolos74.github.io/Turnistica/> (https gratis, aggiornamento sullo stesso indirizzo). Manifest, scorciatoie e service worker usano indirizzi relativi (`./`), quindi l'app va anche in una sottocartella del sito. Netlify resta un'alternativa (passo 2).
 - **Tasto ☁ Cloud**: ultima voce del menu ☰ (con il pallino di stato), più "Accedi al cloud" nella schermata iniziale di un dispositivo nuovo. Nessun tasto in più sulla schermata principale.
 - **Rete**: l'app contatta solo il Firebase SDK (`www.gstatic.com/firebasejs/`) e i servizi Firebase, e solo con il cloud configurato. La cartella condivisa si legge sul PC, senza rete in più.
-- **«Chi sei»**: `cfg.meOk` nelle regole salvate (anche nel cloud), `false` su un dispositivo nuovo o dopo regole illeggibili. Le regole salvate dalle versioni di prima hanno il nome ma non `meOk`: contano come scelta già fatta, così Francesco non deve rispondere. OP MGR non si sceglie: non ha un gruppo di copertura.
+- **«Chi sei»**: `cfg.meOk` nelle regole salvate (anche nel cloud), `false` su un dispositivo nuovo o dopo regole illeggibili. Le regole salvate dalle versioni di prima hanno il nome ma non `meOk`: contano come scelta già fatta, così Francesco non deve rispondere. OP MGR non si sceglie: non ha un gruppo di copertura. L'elenco è quello di `TurniCore.whoTeams` (sotto, «👋 Chi sei: chi è in elenco»).
 - **OPS L3**: stessa regola di copertura degli UTR dentro il gruppo di chi sei; i dati salvati dalle versioni di prima hanno già il gruppo L3 e i suoi codici, quindi un L3 si sceglie senza ricaricare il file.
 - **Cartella condivisa**: `showDirectoryPicker` (Chrome ed Edge sul computer). Il collegamento sta in IndexedDB `turni_app_link`, solo su quel dispositivo; avvisi e storico in `cfg.fileLog`, la cartella vista dagli altri dispositivi in `cfg.fileLink`. Al massimo 30 versioni e 40 tuoi giorni per versione: 37,7 KB nel documento `state` nel caso peggiore, circa 40 KB con i nomi di chi ha salvato (80 caratteri al massimo per versione; il limite è 1 MB). Nessuna chiave localStorage e nessun campo Firestore nuovo.
-- **✍️ Chi ha salvato il file**: `parseXlsx` legge `cp:lastModifiedBy` di `docProps/core.xml` (la parte che Excel riscrive a ogni salvataggio; `dc:creator` no, è chi l'ha creato) e lo mette in `data.savedBy` (`""` se il file non lo dice o non si legge). Non entra in `fileKey`: lo stesso contenuto salvato da un altro resta la stessa versione. `takeFile` mette `by` in fondo alla voce di `cfg.fileLog` con `TurniCore.authorOf`: niente `by` per un nome in giallo (stesse parole in qualsiasi ordine, o almeno due parole dell'uno tutte nell'altro; una sola parola in comune non basta) o per un file letto da una versione di prima, `""` se il file non lo dice. È l'unico nome nello stato, uno per versione, mai per giorno. Con più versioni nell'avviso, quelle senza un nome da mostrare contano tutte in «N senza nome»: il nome di una versione non passa a un'altra. Sul telefono della squadra arriva dentro il `json` di `turniSquadra/file`. Nessuna chiave localStorage, nessun campo Firestore nuovo e nessuna regola cambiata; le copie vecchie ignorano `savedBy` e tolgono `by` quando riscrivono lo storico (`mergeLog` lo tiene da chi ce l'ha).
+- **✍️ Chi ha salvato il file**: `parseXlsx` legge `cp:lastModifiedBy` di `docProps/core.xml` (la parte che Excel riscrive a ogni salvataggio; `dc:creator` no, è chi l'ha creato) e lo mette in `data.savedBy` (`""` se il file non lo dice o non si legge). Non entra in `fileKey`: lo stesso contenuto salvato da un altro resta la stessa versione. `takeFile` mette `by` in fondo alla voce di `cfg.fileLog` con `TurniCore.authorOf`: il nome come lo scrive il file, al massimo 80 caratteri (dal giro dei sei punti anche quello di un interim, in giallo; prima no), niente `by` per un file letto da una versione di prima, `""` se il file non lo dice. È l'unico nome nello stato, uno per versione, mai per giorno. Con più versioni nell'avviso, quelle senza un nome da mostrare contano tutte in «N senza nome»: il nome di una versione non passa a un'altra. Sul telefono della squadra arriva dentro il `json` di `turniSquadra/file`. Nessuna chiave localStorage, nessun campo Firestore nuovo e nessuna regola cambiata; le copie vecchie ignorano `savedBy` e tolgono `by` quando riscrivono lo storico (`mergeLog` lo tiene da chi ce l'ha).
+- **📂 Giorni cambiati segnati**: `TurniCore.changedDays(cfg.fileLog)` unisce le versioni non viste (`ack` 0) per giorno (prima della prima, dopo l'ultima, i segni dell'ultima, un passo per versione con il suo `by`): gli stessi giorni dell'avviso; un giorno tornato com'era senza segni non c'è. Il segno è `.chg-mark`, un triangolo in basso a sinistra (12 px, 13 sul telefono; 17 e 14 nel mese; 11 in Excel; 9 quando il codice lo tocca), `--c-chg` `#7d1259` con la piega `#ffffff` (scuro: `#ffb3e3` e `#141413`): almeno 3:1 su ogni colore di casella, con il riempimento o con la piega. Le barrette in basso partono dopo l'angolo (quella delle ore di ROL ha la parte del turno in `--f` e sui giorni segnati si misura sulla casella meno l'angolo); `fitCells` non nasconde mai 🔒, ☾ o il punto della festa per l'angolo, e il codice solo se tocca anche l'angolo piccolo. «Sì, lo so» è uno per tutti (un «visto» per giorno vorrebbe un campo nuovo nelle voci, che le copie vecchie toglierebbero riscrivendo lo storico). La stessa versione registrata da due dispositivi dell'account con file di prima diversi (dopo un «No» a un file caricato a mano) ha due id ma la stessa `lt`, la lettura del file (`TurniCore.versionOf`; dal giro dei sei punti conta solo `lt`, perché una copia di prima fa la chiave del file nuovo senza i commenti e questa con): `takeFile` non la registra se c'è già, `TurniCore.fileVersions` ne tiene una sola per l'avviso, i segni e lo storico (quella che parte dal file nuovo della versione prima), e `mergeLog` tiene tutte e due le voci ma dà a tutte e due il «Sì, lo so» dell'una (togliere una voce non basta: una copia vecchia dell'app la rimanderebbe ogni volta nel cloud). Niente di salvato in più: nessuna chiave localStorage, nessun campo Firestore, nessuna regola.
 - **File nel cloud**: `cfg.cloudData` spento di base per chi installa adesso; una scelta già salvata resta; per la squadra non si usa (passo 30).
 - **📨 Ferie degli OPS L3**: `cfg.share = null | { on, who }` nelle regole di sempre (in `KEEP`: ↩️ ↪️ e una copia riaperta non lo toccano; il `fp` delle versioni di prima lo toglie `migrateCfg`). File `turni-ferie-L3/<nome come nel file>.json` = `{ v: 1, name, year, days: [giorni ✅], at }`, scritto solo da un OPS L3 con la condivisione accesa; i giorni ⏳ non si scrivono mai. Lo legge chiunque abbia la cartella collegata (`TurniCore.readShared`): il blocco `pend` delle versioni di prima si ignora e la scrittura dopo del suo OPS L3 lo toglie; gli altri file della sottocartella non si leggono né si toccano. Le date dei colleghi stanno solo in memoria (`PEER`; `fd()` le conta nelle coperture di un L3, un UTR le vede nelle colonne OPS L3 dell'Excel e i suoi numeri non cambiano); in IndexedDB `turni_app_link` la chiave `seen` (i giorni già visti, per persona) per il 🆕. Con la squadra anche `turniFerie/{uid}` nel cloud, stessa forma; per collega vale il più recente (`at`). Nessuna chiave localStorage, nessuna libreria.
-- **👥 Squadra**: documenti nuovi solo con il nome `turni…`, il resto del database non cambia. `turniAmmessi/{uid}` = `{ nome, file? }`, scritto solo nella console (le regole non lo fanno scrivere a nessun account); l'app legge solo il suo. `turniSquadra/file` = `{ v: 1, json, source, loadedAt, mod, size, by, device, savedAt }`, lo leggono gli account in `turniAmmessi` e lo scrive solo uno con `file: true`. `turniFerie/{uid}` = `{ v: 1, name, year, days, at }` (come il file della cartella), lo leggono gli account in `turniAmmessi` e lo scrive solo il suo. `users/{uid}/turni/state` resta il piano di ognuno. `mod` (la data del `.xlsx`) è anche nel file salvato, `turni_app_data_v1`: un campo in più, che `fileKey` e le copie vecchie non guardano. Vince `mod`, poi `loadedAt`; le regole rifiutano un `mod` più vecchio. `users/{uid}/turni/data` (`pushData`) solo per gli account fuori dalla squadra. Regole provate solo con il Firebase finto di `tests/pwa/`, non con quello vero.
+- **👥 Squadra**: documenti nuovi solo con il nome `turni…`, il resto del database non cambia. `turniAmmessi/{uid}` = `{ nome, file? }`, scritto solo nella console (le regole non lo fanno scrivere a nessun account); l'app legge solo il suo. `turniSquadra/file` = `{ v: 1, json, source, loadedAt, mod, size, by, device, savedAt }`, lo leggono gli account in `turniAmmessi` e lo scrive solo uno con `file: true`. `turniFerie/{uid}` = `{ v: 1, name, year, days, at }` (come il file della cartella), lo leggono gli account in `turniAmmessi` e lo scrive solo il suo. `users/{uid}/turni/state` resta il piano di ognuno. `mod` (la data del `.xlsx`) è anche nel file salvato, `turni_app_data_v1`: un campo in più, che `fileKey` e le copie vecchie non guardano. Vince `mod`, poi `loadedAt`; le regole rifiutano un `mod` più vecchio. `users/{uid}/turni/data` (`pushData`) solo per gli account fuori dalla squadra. Un file caricato a mano ha `hand: 1` nel file salvato (`turni_app_data_v1`, come `mod`), solo su quel dispositivo: `pushData` lo toglie, `takeFile` lo toglie a un file della cartella o del cloud, e `pushSquad` non manda il file, da nessun chiamante (file nuovo, accesso, riavvio, 🔄 Sincronizza ora), finché `askSquad` (chiamata solo da `loadFile`, non dal file della squadra) non ha il «Sì» per quel file (`fileKey`). Un file della cartella con lo stesso contenuto toglie `hand` e va alla squadra; un file caricato a mano uguale a quello che c'è già ne tiene lo stato. Nessuna chiave localStorage, nessun campo Firestore, regole uguali; le copie vecchie ignorano `hand`. Regole provate solo con il Firebase finto di `tests/pwa/`, non con quello vero.
 - **ROL ed ex festività**: `cfg.rolMonth` resta ROL + ex festività (il vecchio valore unico) e `cfg.exfMonth` è la parte di ex festività; un mese della busta paga è `{ rol, exf }`, con `exf` solo se scritto. Così le copie vecchie leggono il totale giusto.
 - **Turno scoperto**: `TurniCore.build(data, plan, cfg, raw, oggi)`; l'avviso finisce con l'approvazione (`plan.appr`, il campo di sempre) o dal giorno dopo.
 - **ROL a ore**: `plan.rolh[giorno] = { h, at?, why? }` nel piano di sempre (dentro lo stato): `h` a passi di 0,5 da 0,5 al turno meno 0,5, `at: "s"` = a inizio turno, `why` ≤ 40 caratteri. L'approvazione è `plan.appr[giorno]`, come per le ferie. Nessuna chiave localStorage e nessun campo Firestore nuovo; le copie vecchie copiano il piano così com'è e tengono `rolh`.
@@ -601,3 +699,10 @@ non legge più niente della squadra; il suo piano resta suo.
 - **Rientri sensati**: nessuna regola salvata nuova, nessuna chiave localStorage e nessun campo Firestore nuovo. `evalMove` dà anche `had = { fe, rol }`, le ferie e ROL che il rientro ha già fuori dalla mossa (c'è anche sulle card e sulle ⏱); `advise` scarta una mossa se il rientro ha meno di `FREE_MIN` = 2 giorni liberi oltre alle ferie e ROL, o se `had` non è zero e la mossa porta meno di `cfg.minEff` giorni liberi per ogni giorno di ferie o ROL (`gain − L ≥ minEff × L`). `adviceCards` sceglie la card di un soggiorno con giorni ÷ (ferie e ROL nuove + `had`). Le ⏱ (`moves(…, lost)`) restano fuori da questa regola.
 - **Gesti col dito**: solo eventi touch, che il mouse non genera (per questo il PC resta com'era): `touchstart` passivo sul documento, `touchmove` non passivo solo su calendario, mese ingrandito, riquadro del giorno e finestre (altrove lo scorrimento non aspetta lo script), `touchend` per i tocchi fuori (con `preventDefault`, così il clic non arriva a quello che c'è sotto). Soglie: tocco fermo entro 10 px; pressione lunga 450 ms (o il `contextmenu` della pressione lunga di Android); chiude oltre ¼ dell'altezza (tra 80 e 180 px) o con un colpo ≥ 0,5 px/ms e ≥ 40 px (velocità sugli ultimi 120 ms); mese con ≥ 60 px di lato o un colpo ≥ 30 px. La direzione si decide al primo movimento: uno scorrimento non diventa un gesto. Vibrazione `navigator.vibrate(15)` solo con il dito come puntatore principale (`pointer: coarse`) e dopo un primo tocco (attivazione dell'utente: senza, Chrome scrive un avviso). Nessuna chiave localStorage e nessun campo Firestore nuovo.
 - **Scorciatoie**: `shortcuts` nel manifest, URL `./?da=icona#tab=overview&sel=oggi`, `./?da=icona#tab=consigli`, `./?da=icona#tab=ferie`, icona `icons/icon-192.png`. `#sel=oggi` è un valore nuovo dell'aggancio `#sel=` (il giorno di oggi, se è nell'anno del file). L'app toglie l'indirizzo della scorciatoia appena letto (`history.replaceState`): con l'app già aperta Android ricarica la pagina solo se l'indirizzo cambia, e così la stessa scorciatoia toccata di nuovo è sempre un indirizzo diverso. Il service worker serve `index.html` anche con `?da=icona`, anche senza rete.
+- **👋 Chi sei: chi è in elenco**: `TurniCore.WHO_MGR` = «Francesco Paolo Schiavo», «Jacopo Strino». `whoTeams(data, keep)` = `teams(data)` senza gli interim (`data.hide`), con gli UTR che `sameName` uno di `WHO_MGR` (nessuno → tutti gli UTR non interim, come prima), `keep` (il nome già scelto, in ⚙️ Regole) al suo posto nel file anche se interim; gruppi `{ id, label, people, more }`, `more` = qualche UTR non interim fuori elenco (allora c'è «✍️ Non sei qui?»). `whoFind(data, text)` = l'unico UTR o OPS L3 non interim che `sameName` il testo; se sono di più, l'unico con le stesse parole del testo in qualsiasi ordine («Maria Rossi» accanto ad «Anna Maria Rossi»); se no `null`. `sameName`: parole minuscole senza accenti né iniziali di una lettera; le stesse in qualsiasi ordine, o tutte quelle del nome più corto (almeno due) nell'altro. Per mettere un altro nome nell'elenco basta aggiungerlo a `WHO_MGR`; senza codice c'è «✍️ Non sei qui?». La scelta resta `cfg.me` / `cfg.meOk`; `meKnown` e «🧭 Cosa ti serve» guardano ancora `teams` (chi ha già scelto resta).
+- **🟨 Interim**: `data.hide` dal parser, come nel giro dei gialli. `shownFor` non c'è più: `build`, `fileDiff`, coperture, consigli e CSV contano tutti; `authorOf` non filtra più. Nell'app `yel(p)` mette 🟨 nelle intestazioni di 📊 Excel, in «👥 Con te», nella riga «Coperto da» e in 🏖 Ferie e ROL (`periodCover` e `dayRow`, anche i nomi delle ore che lasci; testo che passa da `esc()`). I dati salvati dalle versioni di prima del giro dei gialli non hanno `hide`: niente 🟨 finché il file non si carica di nuovo.
+- **📊 Excel con tutti**: `renderExcel` mette il tuo gruppo, poi l'altro tra UTR e OPS L3 (`th.l3col` / `th.utrcol`), OP MGR, OTR, XMDO, poi la copertura del tuo gruppo. Le caselle degli altri sono `td.code.ro` con `data-rp` / `data-rd` (quelle OPS L3 di un UTR anche `data-l3` / `data-l3d`, per le ferie 📨); non si scelgono.
+- **💬 Commenti**: `parseXlsx` legge le relazioni del foglio scelto (Type che finisce con `/comments` e `/threadedComment`) e le persone del workbook (`/person`), in un suo try/catch (una parte illeggibile = nessun commento). `data.cm = { "AAAA-MM-GG": { "<nome>": [[testo, autore], …] } }`, sempre presente (`{}` senza commenti), solo caselle persona/giorno (righe dei giorni × colonne delle persone, in ordine); il commento con le risposte prima della nota, la nota segnaposto di Excel (`tc=…`) saltata; testo su una riga, il prefisso «Autore:» tolto quando è l'autore, al massimo 300 caratteri a nota, 5 note a casella e 300.000 caratteri di commenti a file (nel caso peggiore il file salvato ha 428.368 caratteri, sotto 950.000). `fileKey` aggiunge `{ cm }` solo se ci sono commenti: un file senza commenti tiene la chiave di prima. `fileDiff`: un tuo giorno cambiato solo nel commento è la voce `[giorno, turno, stesso turno, ""]` (nessun segno nuovo); i commenti dei colleghi non fanno voci e non contano in `n`; tra due versioni lette da questa versione (`cm` in tutte e due). `changedDays` dà `m: true` a quel giorno. Le copie vecchie tengono la voce (`migrateCfg` toglie solo i segni sconosciuti) e la mostrano come un cambio vuoto: «Nessun tuo turno cambiato» nell'avviso (il loro `changedDays` la toglie, `pendingNews` no), «mar 1 giu AM» nello storico. Dopo l'aggiornamento `readFolder` rilegge una volta per avvio (`LINK.cmTry`) lo stesso file della cartella quando il file salvato non ha `cm`, e lo prende solo se ha gli stessi turni (`fileKey` con `cm: {}` e lo `hide` di qui uguale a quella del file salvato: un file caricato a mano diverso resta); senza commenti `takeFile` gli mette `cm: {}` e non si rilegge più. Nell'app `cmOf`, `cmTxt`, `cmMark`; il testo del file passa sempre da `esc()` o da `textContent` (CM-SAFE lo prova con un commento scritto come HTML).
+- **📍 Oggi**: `#todayLine`, un `<button>` primo figlio di `.summary-sidebar`; `renderToday()` dentro `renderOverview` con `textContent` e `title` (il testo del file non diventa mai HTML), nascosto fuori dall'anno del file. Un tocco = `openToday()`: scheda Anno, il giorno di oggi scelto, il mese ingrandito che segue, `todayInView()` (lo stesso scorrimento di `#sel=oggi`). `renderAll` arma un solo timer alla mezzanotte locale + 5 s (`armMidnight`), che ridisegna se oggi è cambiato; il ritorno nell'app è il `visibilitychange` di sempre. Niente di salvato.
+- **🕐 Orari**: `timeTxt(code)` = `TurniCore.shiftTimes` per AM, CS, PM e notti (i turni W senza orario), scritto con `hhmm`; la notte nel riquadro del giorno e nel mese con l'inizio e la fine di `shiftTimes`, «▬ Stasera alle …» e «🌙 stanotte alle …» con l'inizio della notte del giorno dopo (con le ore di ROL a inizio turno, `part[0]`). «🔁 Cambia turno…» ha gli stessi testi di prima. Il motore non cambia.
+- **Niente di nuovo da salvare** in questo giro: nessuna chiave localStorage, nessun documento o campo Firestore, `firestore.rules` uguale; commenti e interim viaggiano nel `json` del file (`data.cm`, `data.hide`).
